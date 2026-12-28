@@ -107,9 +107,13 @@ header .grow{flex:1;min-width:0}
 .ach svg circle{fill:none;stroke:var(--mute);stroke-width:2}.ach .got svg circle{fill:var(--lamp);stroke:var(--lampink)}.ach svg path{fill:none}.ach .got svg path{fill:var(--lampink)}
 dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:22px 26px;width:min(94vw,440px);max-height:90dvh;overflow:auto}dialog::backdrop{background:#08141bb0}dialog h2{font-size:1.3rem;margin-bottom:10px}dialog h3{font-size:1rem;margin:16px 0 4px}dialog p{color:var(--mute);margin:6px 0}
 .seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink);box-shadow:none}
+.acct{position:relative}.acct.in::after,.acct.warn::after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--good);border:2px solid var(--panel)}.acct.warn::after{background:var(--lamp)}
+.acctform label{display:block;font-weight:600;margin-top:12px}.acctform input{display:block;width:100%;height:48px;margin-top:4px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem/1 var(--text)}.acctform input[hidden]{display:none}.acctform input:focus{outline:0;border-color:var(--cos)}
+dialog .err{color:var(--bad);font-weight:600;min-height:1.4em}dialog .err.fine{color:var(--good)}dialog .who{color:var(--ink);font-weight:700;overflow-wrap:anywhere}.link{display:block;margin:0 auto;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:underline}.seg+form{margin-top:4px}.btn:disabled,.link:disabled{opacity:.6}
 #toasts{position:fixed;left:0;right:0;top:20px;display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:9}.toast{font-size:.95rem;background:var(--lamp);color:var(--lampink);border-radius:14px;padding:9px 18px;font-weight:600;box-shadow:0 4px 14px #0004;animation:drop .25s ease-out;text-align:center;max-width:92vw}.toast b{font-family:var(--round)}@keyframes drop{from{transform:translateY(-30px);opacity:0}}
 @media(max-width:1019px){.home{grid-template-columns:minmax(0,1fr);max-width:620px;gap:14px}.home .mid{order:-1;--ring:min(100vw - 36px,calc(100dvh - 160px),520px)}.home .modes{order:0}.home .worlds{order:1}.learn{grid-template-columns:minmax(0,1fr);gap:10px;max-width:620px}}
 @media(max-width:600px){header{padding:8px 12px;gap:8px}.brand small{display:none}.rank .bar{width:auto}.stage{padding:0 8px 10px}.boss>svg{width:66px;height:66px}.fb{padding:10px 12px}.fb .ans{font-size:1.25rem}.pips i{width:7px;height:7px}.pips{gap:2px}.hidesm{display:none}}
+@media(max-width:430px){.brand{display:none}.rank{flex:1;min-width:0;text-align:left}.rank b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-height:700px){.touch.playing .awning{display:none}.touch .stage{--off:338px}.touch .hasboss .stage{--off:404px}.touch .keys button{height:39px}.touch .entry input{height:48px}.touch .boss>svg{width:52px;height:52px}.touch .note{margin:3px}.touch .console{margin-top:6px}}
 @media(max-height:720px) and (min-width:1020px){body:not(.touch) .stage{--off:350px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -527,7 +531,7 @@ function merge(base, got) {
   return base;
 }
 function load() { try { const t = localStorage.getItem(STORE); if (t) S = merge(fresh(), JSON.parse(t)); } catch (e) { S = fresh(); } }
-function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* private mode: play on without saving */ } }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* private mode: play on without saving */ } touched(); }
 
 /* ============ 8. LEARNING ENGINE ============ */
 const SOLID = 2;                                               // right answers needed per fact
@@ -698,6 +702,278 @@ function trackSkills(q, right, hinted) {
   if (litCount() === 17) won.push('wheel');
   return won;
 }
+
+/* ============ 9b. ACCOUNT AND SYNC ============ */
+// Firebase web config. The key only names the project, it is not a secret: the database rules protect the saves.
+const FB = { key: 'AIzaSyDSwIS-tXo7aebZHFvYh4o1MCmJVgvbEFY', project: 'unit-circle-game-c81dd' };
+const AUTH = 'https://identitytoolkit.googleapis.com/v1/accounts:', TOKEN = 'https://securetoken.googleapis.com/v1/token', STOREDB = 'https://firestore.googleapis.com/v1';
+const ACCT = 'big-wheel-account', STASH = 'big-wheel-stash-';
+const alike = (a, b) => stable(a) === stable(b), copy = x => JSON.parse(JSON.stringify(x));
+function stable(x) {
+  if (Array.isArray(x)) return '[' + x.map(stable).join() + ']';
+  if (x && typeof x === 'object') return '{' + Object.keys(x).filter(k => x[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(x[k])).join() + '}';
+  return JSON.stringify(x === undefined ? null : x);
+}
+// What goes online: everything except sound and appearance, which belong to the device.
+function cloud(s) { const c = copy(s); delete c.set.mute; delete c.set.theme; return c; }
+function fromCloud(c, dev) { const s = merge(fresh(), copy(c)); s.set.mute = dev.set.mute; s.set.theme = dev.set.theme; return s; }
+
+// Three-way merge. b = what both sides last agreed on, l = this device, r = online.
+// A value only one side changed is taken from that side. If both changed it, both changes count.
+function merge3(b, l, r) {
+  const pick = (B, L, R, both) => alike(L, B) ? R : alike(R, B) ? L : both(L, R, B);
+  const map = (B, L, R, both) => {
+    const out = {}; B = B || {}; L = L || {}; R = R || {};
+    for (const k of new Set([...Object.keys(L), ...Object.keys(R)])) { const v = pick(B[k], L[k], R[k], both); if (v !== undefined) out[k] = v; }
+    return out;
+  };
+  const add = (L, R, B) => Math.max(0, (R || 0) + (L || 0) - (B || 0)), max = (L, R) => Math.max(L || 0, R || 0), or = (L, R) => L || R;
+  const recent = (L, R, B) => {                                // last answers: add the new ones to the end
+    let n = 0; B = B || []; L = L || []; R = R || [];
+    while (n < L.length && !alike(L.slice(0, L.length - n), B.slice(B.length - (L.length - n)))) n++;
+    return [...R, ...L.slice(L.length - n)].slice(-20);
+  };
+  const item = (L, R, B) => { if (!L || !R) return L || R; const z = B || { r: 0, w: 0 }; return { b: (L.t >= R.t ? L : R).b, r: add(L.r, R.r, z.r), w: add(L.w, R.w, z.w), t: Math.max(L.t, R.t) }; };
+  const out = {
+    ...r, ...l,
+    xp: pick(b.xp, l.xp, r.xp, add),
+    facts: map(b.facts, l.facts, r.facts, (L, R, B) => Math.min(5, add(L, R, B))),
+    items: map(b.items, l.items, r.items, item),
+    lit: map(b.lit, l.lit, r.lit, or),
+    carry: pick(b.carry, l.carry, r.carry, (L, R, B) => [...new Set([...R, ...L])].filter(k => L.includes(k) && R.includes(k) || !B.includes(k)).slice(-30)),
+    world: map(b.world, l.world, r.world, recent),
+    bosses: map(b.bosses, l.bosses, r.bosses, add),
+    best: { speed: pick(b.best.speed, l.best.speed, r.best.speed, max), exam: pick(b.best.exam, l.best.exam, r.best.exam, max) },
+    runs: { ...map(b.runs, l.runs, r.runs, max), area: map(b.runs.area, l.runs.area, r.runs.area, max) },
+    ach: map(b.ach, l.ach, r.ach, (L, R) => !L || !R ? L || R : L < R ? L : R),
+    set: { types: map(b.set.types, l.set.types, r.set.types, (L, R) => L) }
+  };
+  if (!Object.values(out.set.types).some(Boolean)) out.set.types = { ...l.set.types };
+  out.daily = pick(b.daily, l.daily, r.daily, (L, R) => {
+    const scores = map(b.daily.scores, L.scores, R.scores, max), last = L.last > R.last ? L.last : R.last;
+    let run = 0;                                               // days played in a row, whichever device they were on
+    if (last) for (const t = new Date(last + 'T12:00'); scores[dayStr(t)] !== undefined; t.setDate(t.getDate() - 1)) run++;
+    return { last, scores, streak: Math.max(run, L.last === last ? L.streak : 0, R.last === last ? R.streak : 0) };
+  });
+  return out;
+}
+
+const guest = () => ({ uid: null, email: '', rt: null, base: null, ver: null, pend: null, at: 0 });
+let A = guest(), tok = null, tokEnd = 0, syncing = null, syncAgain = false, syncTimer = 0, syncDue = 0, syncState = '';
+const signedIn = () => !!(A.uid && A.rt);
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage is off: keep it in memory */ } };
+const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+// Another tab may have played or synced: the stored copy is always the newest one.
+function reload() {
+  const a = get(ACCT), s = get(STORE);
+  if (a) { if (a.uid !== A.uid) tok = null; A = { ...guest(), ...a }; }
+  if (s) S = merge(fresh(), s);
+}
+function keep() { put(STORE, S); put(ACCT, A); }
+function touched() {                                           // called after every save
+  if (!signedIn()) return;
+  const now = Date.now(); if (!syncDue) syncDue = now + 12000;
+  clearTimeout(syncTimer); syncTimer = setTimeout(() => sync(), Math.max(0, Math.min(2500, syncDue - now)));
+}
+
+async function call(url, opt) {                                // {code} errors: 'net' or the server's own word
+  let r, j;
+  try { r = await fetch(url, { ...opt, signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }); j = await r.json(); }
+  catch (e) { throw { code: 'net' }; }
+  if (r.ok) return j;
+  const e = j && j.error || {};
+  throw { http: r.status, code: String(e.status && e.status !== 'INVALID_ARGUMENT' && !/^[A-Z_]{4,}( |$)/.test(e.message || '') ? e.status : e.message || r.status).split(' ')[0] };
+}
+const post = (what, body) => call(`${AUTH}${what}?key=${FB.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const setTok = (t, secs) => { tok = t; tokEnd = Date.now() + (secs - 120) * 1000; };
+async function token() {
+  if (tok && Date.now() < tokEnd) return tok;
+  const j = await call(`${TOKEN}?key=${FB.key}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: A.rt }) });
+  setTok(j.id_token, +j.expires_in);
+  if (j.refresh_token && j.refresh_token !== A.rt) { A.rt = j.refresh_token; put(ACCT, A); }
+  return tok;
+}
+const docName = uid => `projects/${FB.project}/databases/(default)/documents/saves/${uid}`;
+async function readDoc(uid, t) {
+  try {
+    const d = await call(`${STOREDB}/${docName(uid)}`, { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' }), v = JSON.parse(d.fields.save.stringValue);
+    return { ver: d.updateTime, ops: v.ops || [], s: cloud(merge(fresh(), v.s)) };
+  } catch (e) { if (e.http === 404) return null; throw e; }
+}
+// Writes only if the online save is still the one we read, so two devices can never overwrite each other.
+const writeDoc = async (uid, t, ver, body) => (await call(`${STOREDB}/projects/${FB.project}/databases/(default)/documents:commit`, {
+  method: 'POST', keepalive: true, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+  body: JSON.stringify({ writes: [{ update: { name: docName(uid), fields: { save: { stringValue: JSON.stringify(body) } } }, currentDocument: ver ? { updateTime: ver } : { exists: false } }] })
+})).writeResults[0].updateTime;
+const locked = f => navigator.locks ? navigator.locks.request('big-wheel-sync', f) : f();
+
+function sync(pull) {
+  if (!signedIn()) return Promise.resolve(false);
+  clearTimeout(syncTimer); syncDue = 0;
+  if (syncing) { syncAgain = syncAgain || (pull ? 'pull' : 'push'); return syncing; }
+  mark('busy');
+  syncing = locked(() => exchange(pull)).then(() => { mark('ok'); return true; }, e => { failed(e); return false; }).finally(() => {
+    syncing = null; const more = syncAgain; syncAgain = false; if (more) sync(more === 'pull');
+  });
+  return syncing;
+}
+function failed(e) {
+  const c = e && e.code || '';
+  if (/USER_NOT_FOUND/.test(c)) {                              // the account was deleted on another device
+    localStorage.removeItem(STASH + A.uid); A = guest(); tok = null; put(ACCT, A); mark('');
+    return toast('This account was deleted. Your progress is still on this device.', 5000);
+  }
+  if (/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_DISABLED|INVALID_ID_TOKEN/.test(c)) { A.rt = null; tok = null; put(ACCT, A); return mark('out'); }
+  if (!e || !e.code) console.error(e);
+  mark(c === 'net' ? 'net' : 'fail');
+}
+async function exchange(pull) {
+  for (let go = 0; go < 6; go++) {
+    reload(); if (!signedIn()) return;
+    const uid = A.uid, t = await token();
+    let r, ver = A.ver, ops = A.ops || [];
+    if (pull || go || !ver || A.pend) {
+      const d = await readDoc(uid, t);
+      if (!d && ver) await post('lookup', { idToken: t });     // no save any more: does the account still exist?
+      reload(); if (A.uid !== uid) return;
+      // An upload whose answer got lost did arrive if its mark is in the online save.
+      if (A.pend && d && d.ops.includes(A.pend.op)) A.base = A.pend.s;
+      if (!d) A.base = null;
+      A.pend = null; r = d ? d.s : null; ver = d ? d.ver : null; ops = d ? d.ops : [];
+    } else r = A.base;
+    const base = A.base || cloud(fresh()), mine = cloud(S), out = r ? merge3(base, mine, r) : mine;
+    if (!r || !alike(out, r)) {
+      const op = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      ops = [...ops, op].slice(-30); A.pend = { op, s: out }; put(ACCT, A);
+      try { ver = await writeDoc(uid, t, ver, { v: 1, ops, s: out }); }
+      catch (e) {
+        if (e.http === 401) { tok = null; continue; }
+        if (e.http === 409 || e.http === 404 || e.code === 'FAILED_PRECONDITION') continue;  // the other device was faster
+        throw e;
+      }
+    }
+    reload(); if (A.uid !== uid) return;
+    const seen = stable(cloud(S)), now = merge3(mine, cloud(S), out);  // answers given while we were waiting stay
+    S = fromCloud(now, S); Object.assign(A, { base: out, ver, ops, pend: null, at: Date.now() }); keep();
+    if (stable(cloud(S)) !== seen) redraw();
+    if (!alike(now, out)) touched();
+    return;
+  }
+  throw { code: 'busy' };
+}
+const redraw = () => { if (!G && $('.home')) { const f = document.activeElement; home(); if (dlg.open && f) f.focus({ preventScroll: true }); } };
+function mark(s) {
+  syncState = s;
+  const b = $('[data-do=account]'); if (b) b.outerHTML = acctBtn();
+  const p = $('.syncline', dlg); if (p) p.textContent = syncText();
+  if (s === 'out' && $('#acctout', dlg)) account();
+}
+const syncText = () => ({ busy: 'Saving…', net: 'You are offline. Your answers will be saved online when you are connected again.', fail: 'Could not reach your account. Your answers are safe on this device, and the game will keep trying.' })[syncState] || 'Your progress is saved online.';
+
+/* The account window */
+const safe = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const acctBtn = () => {
+  const bad = A.uid && !A.rt || syncState === 'net' || syncState === 'fail';
+  const t = signedIn() ? 'Account: ' + (bad ? 'not saved online yet' : 'signed in') : A.uid ? 'Account: sign in again' : 'Sign in to save your progress on all your devices';
+  return `<button class="icon acct${A.uid ? bad ? ' warn' : ' in' : ''}" data-do="account" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></button>`;
+};
+const SAY = {
+  EMAIL_EXISTS: 'This email already has an account. Choose “Sign in” instead.', INVALID_EMAIL: 'That email address does not look right.', MISSING_EMAIL: 'Type your email first.',
+  WEAK_PASSWORD: 'Use at least 6 characters for the password.', PASSWORD_DOES_NOT_MEET_REQUIREMENTS: 'Use a longer password.', MISSING_PASSWORD: 'Type your password.',
+  INVALID_LOGIN_CREDENTIALS: 'Wrong email or password.', INVALID_PASSWORD: 'Wrong email or password.', EMAIL_NOT_FOUND: 'Wrong email or password.',
+  TOO_MANY_ATTEMPTS_TRY_LATER: 'Too many tries. Wait a few minutes and try again.', USER_DISABLED: 'This account is switched off.', net: 'No connection. Check your internet and try again.'
+};
+const sayErr = e => SAY[e && e.code] || 'That did not work. Try again in a moment.';
+function account(mode) {
+  if (signedIn()) {
+    dlg.innerHTML = `<h2>Your account</h2><p class="who">${safe(A.email)}</p><p class="syncline" role="status">${syncText()}</p><p>Sign in with the same email on your other devices to carry on there.</p>
+    <div class="row"><button class="btn ghost" id="acctout">Sign out</button><button class="btn" data-do="close" autofocus>Done</button></div><button class="link" id="acctdel">Delete my account</button>`;
+    $('#acctout').onclick = async e => { e.target.disabled = true; await signOut(); dlg.close(); home(); toast('Signed out. Your progress comes back when you sign in.', 4000); };
+    $('#acctdel').onclick = deleteForm;
+  } else {
+    const isNew = mode === 'new' || !mode && !A.uid && !A.email, old = $('#email') ? $('#email').value : A.email || '';
+    const played = !A.uid && S.xp > 0;
+    dlg.innerHTML = `<h2>Play on all your devices</h2>${A.uid ? '<p>You were signed out. Sign in again to keep saving online.</p>' : `<p>Use the same account on your phone and computer.${played ? ' The progress on this device will be added to it.' : ''}</p>`}
+    <div class="seg"><button data-mode="new" aria-pressed="${isNew}">Create account</button><button data-mode="old" aria-pressed="${!isNew}">Sign in</button></div>
+    <form class="acctform" novalidate><label>Email<input id="email" type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input id="pass" type="password" name="password" autocomplete="${isNew ? 'new-password' : 'current-password'}" required></label>
+    ${isNew ? '<p>At least 6 characters. Do not reuse the password of your email.</p>' : ''}<p class="err" role="alert"></p>
+    <div class="row"><button type="button" class="btn ghost" data-do="close">Cancel</button><button type="submit" class="btn">${isNew ? 'Create account' : 'Sign in'}</button></div></form>
+    ${isNew ? '' : '<button class="link" id="forgot">Forgot your password?</button>'}`;
+    $('#email').value = old;
+    $$('[data-mode]', dlg).forEach(b => b.onclick = () => account(b.dataset.mode));
+    form(async () => {
+      const email = $('#email').value.trim(), password = $('#pass').value;
+      if (!email) throw { code: 'MISSING_EMAIL' }; if (!password) throw { code: 'MISSING_PASSWORD' }; if (isNew && password.length < 6) throw { code: 'WEAK_PASSWORD' };
+      const r = await post(isNew ? 'signUp' : 'signInWithPassword', { email, password, returnSecureToken: true });
+      await signIn(r); const ok = await sync(true); dlg.close(); home();
+      toast(ok ? `${isNew ? 'Account created' : 'Signed in'}. Your progress is saved online.` : 'Signed in. Your progress will be saved online soon.', 4000);
+    });
+    if ($('#forgot')) $('#forgot').onclick = async e => {
+      const err = $('.err', dlg), b = e.target, email = $('#email').value.trim(); err.className = 'err';
+      if (!email) { err.textContent = SAY.MISSING_EMAIL; return $('#email').focus(); }
+      b.disabled = true;
+      try { await post('sendOobCode', { requestType: 'PASSWORD_RESET', email }); err.className = 'err fine'; err.textContent = 'If this email has an account, a reset link is on its way. Look in spam too.'; }
+      catch (x) { if (x.code === 'EMAIL_NOT_FOUND') { err.className = 'err fine'; err.textContent = 'If this email has an account, a reset link is on its way. Look in spam too.'; } else err.textContent = sayErr(x); }
+      b.disabled = false;
+    };
+  }
+  if (!dlg.open) dlg.showModal();
+  if ($('#email')) $($('#email').value ? '#pass' : '#email').focus();
+}
+function form(run) {
+  const f = $('.acctform', dlg), b = $('[type=submit]', f), err = $('.err', f);
+  f.onsubmit = async e => {
+    e.preventDefault(); if (b.disabled) return;
+    const word = b.textContent; b.disabled = true; b.textContent = 'One moment…'; err.className = 'err'; err.textContent = '';
+    try { await run(); } catch (x) { if (!x || !x.code) console.error(x); err.textContent = sayErr(x); }
+    b.disabled = false; b.textContent = word;
+  };
+}
+const stash = () => { if (A.uid) put(STASH + A.uid, { S, A: { ...A, rt: null } }); };
+const cleared = () => { const f = fresh(); f.set.mute = S.set.mute; f.set.theme = S.set.theme; return f; };
+const signIn = r => locked(async () => {
+  reload(); setTok(r.idToken, +r.expiresIn);
+  if (A.uid !== r.localId) {
+    if (A.uid) { stash(); S = cleared(); }                     // this progress belongs to another account
+    A = guest();
+    const old = get(STASH + r.localId);                        // answers this account left on this device
+    if (old) { S = fromCloud(merge3(cloud(fresh()), cloud(S), cloud(merge(fresh(), old.S))), S); A = { ...guest(), ...old.A }; }
+  }
+  Object.assign(A, { uid: r.localId, email: r.email, rt: r.refreshToken }); keep();
+  localStorage.removeItem(STASH + r.localId);
+});
+async function signOut() {
+  await sync();
+  await locked(async () => { reload(); if (A.pend || !A.base || !alike(cloud(S), A.base)) stash(); S = cleared(); A = guest(); tok = null; keep(); });
+  mark('');
+}
+function deleteForm() {
+  dlg.innerHTML = `<h2>Delete your account?</h2><p>This deletes ${safe(A.email)} and its online save for good. The progress on this device stays here.</p>
+  <form class="acctform" novalidate><input type="email" name="email" autocomplete="username" hidden><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><p class="err" role="alert"></p>
+  <div class="row"><button type="button" class="btn ghost" data-do="close">Keep my account</button><button type="submit" class="btn danger">Delete account</button></div></form>`;
+  $('[name=email]', dlg).value = A.email; $('#pass').focus();
+  form(async () => {
+    if (!$('#pass').value) throw { code: 'MISSING_PASSWORD' };
+    const r = await post('signInWithPassword', { email: A.email, password: $('#pass').value, returnSecureToken: true });
+    if (r.localId !== A.uid) throw { code: 'INVALID_LOGIN_CREDENTIALS' };
+    await locked(async () => {
+      try { await call(`${STOREDB}/${docName(r.localId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + r.idToken } }); } catch (e) { if (e.http !== 404) throw e; }
+      await post('delete', { idToken: r.idToken });
+      reload(); clearTimeout(syncTimer); A = guest(); tok = null; keep();
+    });
+    mark(''); dlg.close(); home(); toast('Account deleted. Your progress is still on this device.', 4000);
+  });
+}
+function startSync() {
+  A = { ...guest(), ...get(ACCT) };
+  if (A.uid && !A.rt) syncState = 'out';
+  addEventListener('storage', e => { if (e.key === STORE || e.key === ACCT) { const was = stable(S) + A.uid; reload(); if (stable(S) + A.uid !== was) redraw(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { reload(); sync(true); } else if (signedIn() && (syncDue || A.pend)) sync(); });
+  addEventListener('online', () => sync(true));
+  setInterval(() => { if (document.visibilityState === 'visible' && (syncState === 'net' || syncState === 'fail')) sync(true); }, 30000);
+  sync(true);
+}
 /* ============ 10. SOUND ============ */
 let AC = null;
 function tone(f, at, len, type = 'triangle', vol = 0.13, to) {
@@ -825,7 +1101,7 @@ function home() {
   }).join('');
   const ticket = (go, t, sub, stub, cls = '') => `<button class="card ticket ${cls}" data-go="${go}"><span class="t"><b>${t}</b><small>${sub}</small></span><span class="stub">${stub}</span></button>`;
   app.innerHTML = `<header><div class="brand grow">Big Wheel<small>The unit circle, by heart</small></div>
-  <button class="rank" data-go="progress" aria-label="Rank ${RANKS[ri][1]}, ${S.xp} XP. Open progress"><b>${RANKS[ri][1]}</b>${S.xp}${hi ? ` / ${hi[0]}` : ''} XP<span class="bar" style="display:block"><i style="width:${hi ? (S.xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span></button>${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
+  <button class="rank" data-go="progress" aria-label="Rank ${RANKS[ri][1]}, ${S.xp} XP. Open progress"><b>${RANKS[ri][1]}</b>${S.xp}${hi ? ` / ${hi[0]}` : ''} XP<span class="bar" style="display:block"><i style="width:${hi ? (S.xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span></button>${acctBtn()}${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
   <main class="home"><section class="col worlds"><h2>Worlds</h2>${worlds}</section>
   <section class="mid"><h1 class="sr">Big Wheel: learn the unit circle by heart</h1>${ringHTML({ labels: true, cls: 'map', core: `<div class="count">${litCount()}<span> of 17 lit</span></div><p>${litCount() === 17 ? 'The whole wheel is glowing.' : litCount() ? 'Keep going, light them all.' : 'Light every angle on the wheel.'}</p><button class="btn play" data-world="${w}">Play</button><small>World ${w}: ${WORLDS[w].name}</small>` })}
   <div class="legend"><span>${mini(0)}dark</span><span>${mini(3)}3 of 5 facts known</span><span>${mini(5)}lit</span><span>${mini(6)}lit, needs a refresh</span></div></section>
@@ -1128,7 +1404,7 @@ function settings() {
   paint(); if (!dlg.open) dlg.showModal();
 }
 function askReset() {
-  dlg.innerHTML = `<h2>Reset all progress?</h2><p>This turns off every light and deletes your XP, bests, streak and achievements. It can’t be undone.</p><div class="row"><button class="btn ghost" data-do="close" autofocus>Keep my progress</button><button class="btn danger" id="wipe">Reset everything</button></div>`;
+  dlg.innerHTML = `<h2>Reset all progress?</h2><p>This turns off every light and deletes your XP, bests, streak and achievements${signedIn() ? ', on all your devices' : ''}. It can’t be undone.</p><div class="row"><button class="btn ghost" data-do="close" autofocus>Keep my progress</button><button class="btn danger" id="wipe">Reset everything</button></div>`;
   if (!dlg.open) dlg.showModal();
   $('#wipe').onclick = () => { const keep = S.set; S = fresh(); S.set = keep; save(); dlg.close(); home(); toast('Progress reset. The wheel is dark again.'); };
 }
@@ -1140,7 +1416,7 @@ function theme() {
 /* ============ 18. EVENTS ============ */
 const DO = {
   mute(b) { S.set.mute = !S.set.mute; save(); b.outerHTML = muteBtn(); if (inp) inp.focus({ preventScroll: true }); else $('[data-do=mute]').focus(); sound('right', 2); },
-  settings, leave: home, check: act, hint: showHint, reset: askReset, close: () => dlg.close()
+  settings, account: () => account(), leave: home, check: act, hint: showHint, reset: askReset, close: () => dlg.close()
 };
 const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: () => start('practice'), speed: () => start('speed'), exam: () => start('exam'), progress };
 document.addEventListener('click', e => {
@@ -1167,13 +1443,13 @@ document.addEventListener('keydown', e => {
   const step = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key];
   if (step && e.target.type !== 'checkbox') { e.preventDefault(); L.d = POINTS[(POINTS.indexOf(L.d % 360) + step + 16) % 16]; L.open.clear(); learnPaint(); }
 });
-dlg.addEventListener('close', () => { if (inp) inp.focus({ preventScroll: true }); });
+dlg.addEventListener('close', () => { if (!dlg.open) dlg.innerHTML = ''; if (inp) inp.focus({ preventScroll: true }); });
 addEventListener('resize', () => { if (G && G.phase === 'ask') draw(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
 const touchQ = matchMedia('(pointer: coarse)');
 const setTouch = () => { document.body.classList.toggle('touch', touchQ.matches); if (inp) inp.inputMode = touchQ.matches ? 'none' : 'text'; };
 touchQ.addEventListener('change', setTouch);
-load(); theme(); setTouch(); home();
+load(); theme(); setTouch(); startSync(); home();
 </script>
 </body>
 </html>

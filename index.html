@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Wheel: the unit circle by heart</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%2311232d' stroke='%23ffca4b' stroke-width='3'/%3E%3Ccircle cx='24' cy='8' r='5' fill='%23ffca4b'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#d6ecee;--bg2:#c3e0e4;--panel:#fffdf5;--ink:#15303b;--mute:#48656e;--line:#9fc3c9;--lamp:#f7ad0a;--lampink:#3b2700;--halo:#f7ad0a88;
+--sin:#c23a22;--cos:#0a6a93;--tan:#4b7010;--good:#1b7440;--bad:#a92263;--btn:#15303b;--btnink:#fffdf5;--stripe:#e4573d;--stripe2:#fffdf5;
+--round:"Arial Rounded MT Bold","SF Pro Rounded",ui-rounded,"Varela Round","Nunito","Segoe UI Black","Segoe UI",system-ui,sans-serif;
+--text:"Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;--math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math,"STIX Two Text",Cambria,Georgia,serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#11232d;--bg2:#0c1a22;--panel:#1a323d;--ink:#f5f0de;--mute:#a3bbbf;--line:#36545f;--lamp:#ffca4b;--lampink:#352400;--halo:#ffca4b77;
+--sin:#ff8a75;--cos:#6ccbee;--tan:#bcdc6c;--good:#83dd9b;--bad:#ff8fc0;--btn:#ffca4b;--btnink:#2b1e00;--stripe:#c9452e;--stripe2:#f0e8d2;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);font:500 16px/1.45 var(--text);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+math{font-family:var(--math);font-size:1.12em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cos);outline-offset:2px;border-radius:8px}
+.awning{height:14px;background:repeating-linear-gradient(90deg,var(--stripe) 0 22px,var(--stripe2) 22px 44px);-webkit-mask:radial-gradient(circle at 11px 3px,#000 10.5px,#0000 11px) 0 0/22px 100%;mask:radial-gradient(circle at 11px 3px,#000 10.5px,#0000 11px) 0 0/22px 100%}
+.c-sin{color:var(--sin)}.c-cos{color:var(--cos)}.c-tan{color:var(--tan)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* header */
+header{display:flex;align-items:center;gap:12px;max-width:1220px;margin:0 auto;padding:10px 18px;min-height:60px}
+header .grow{flex:1;min-width:0}
+.brand{font:700 1.25rem/1.1 var(--round)}.brand small{display:block;font:500 .82rem/1.3 var(--text);color:var(--mute)}
+.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--panel);flex:none}
+.icon:hover{border-color:var(--ink)}.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rank{text-align:right;font-size:.86rem;line-height:1.25}.rank b{display:block;font-family:var(--round);font-size:.95rem}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--lamp);border-radius:9px;transform-origin:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:14px;background:var(--btn);color:var(--btnink);font:700 1rem/1.1 var(--round)}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}.btn.ghost{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.danger{background:var(--bad);color:var(--bg)}
+/* ring */
+.ring{position:relative;width:var(--ring);height:var(--ring);margin:0 auto;flex:none}
+.ring>svg{width:100%;height:100%;display:block;overflow:visible}
+.track{fill:var(--panel);stroke:var(--line);stroke-width:1.6}.track2{fill:none;stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--line);stroke-width:1}
+.dot{fill:var(--line);transition:fill .2s}.dot.on{fill:var(--lamp)}
+.halo{fill:url(#halo);opacity:0}.lit .halo{opacity:1}
+.bulb .b{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}.bulb .p{fill:none;stroke:var(--lamp);stroke-width:2.8}
+.bulb.lit .b{fill:var(--lamp);stroke:var(--lampink);stroke-width:.8}.bulb .star{fill:var(--lampink);display:none}.bulb.lit .star{display:block}.bulb.fade .star{fill:none;stroke:var(--lampink);stroke-width:1}
+.solo .bulb:not(.target){opacity:.4}.solo .bulb:not(.target) .halo{opacity:0}
+.bulb.target .b{fill:var(--lamp);stroke:var(--ink);stroke-width:2;r:10px}.bulb.target .star,.bulb.target .p{display:none}.bulb.target .halo{opacity:1;r:26px}
+.bulb.cursor .b{stroke:var(--cos);stroke-width:3.5;r:9.5px}.bulb.sel .b{stroke:var(--ink);stroke-width:3;r:9.5px}
+.bulb.pop{animation:pop .4s ease-out}.bulb{transform-box:fill-box;transform-origin:center}
+@keyframes pop{35%{transform:scale(1.7)}}
+.clicky{cursor:pointer}
+.geo line,.geo path,.geo circle{fill:none;stroke-linecap:round}.geo .r{stroke:var(--ink);stroke-width:2}.geo .s{stroke:var(--sin);stroke-width:4}.geo .k{stroke:var(--cos);stroke-width:4}.geo .arc{stroke:var(--lamp);stroke-width:2.5}.geo .end{fill:var(--ink)}.geo .x{stroke:var(--bad);stroke-width:4}
+.lbl{position:absolute;transform:translate(-50%,-50%);text-align:center;font:600 clamp(.72rem,calc(var(--ring)*.028),.95rem)/1.1 var(--text);color:var(--ink);pointer-events:none;white-space:nowrap}
+.chip{position:absolute;transform:translate(-50%,-50%);display:grid;gap:6px;font-size:clamp(.95rem,calc(var(--ring)*.038),1.2rem);white-space:nowrap;pointer-events:none}.chip span{display:flex;align-items:center;gap:.4em;font-weight:700}
+.core{position:absolute;inset:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}.core>*{pointer-events:auto}
+/* home */
+.home{display:grid;grid-template-columns:minmax(250px,1fr) auto minmax(250px,1fr);gap:26px;max-width:1220px;margin:0 auto;padding:4px 18px 40px;align-items:start}
+.home .mid{--ring:min(100vw - 590px,calc(100dvh - 150px),560px);text-align:center}
+.core .count{font:700 calc(var(--ring)*.115)/1 var(--round);font-variant-numeric:tabular-nums}.core .count span{font-size:.55em;color:var(--mute)}
+.core p{margin:6px 0 14px;color:var(--mute);font-size:.98rem}
+.play{min-height:60px;padding:10px 38px;font-size:1.45rem;border-radius:20px}.play+small{margin-top:8px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;font-size:.88rem;color:var(--mute);margin:6px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{width:20px;height:20px}
+.col h2{font-size:1.05rem;margin:6px 0 10px}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);padding:10px 14px;margin-bottom:10px;border-radius:16px;min-height:66px}
+.card .t{flex:1;min-width:0}.card b{font-family:var(--round);display:block;line-height:1.2}.card small{color:var(--mute);font-size:.88rem;line-height:1.3;display:block}
+.world{padding:0;gap:0;overflow:hidden}.world .go{display:flex;flex:1;gap:12px;align-items:center;text-align:left;padding:10px 6px 10px 14px;min-height:68px;min-width:0}.world .fight{display:grid;justify-items:center;align-content:center;font:700 .78rem/1 var(--round);padding:6px 12px;border-left:2px dashed var(--line);align-self:stretch;min-width:84px}.world .fight svg{width:48px;height:48px}
+.world .go:hover b,.world .fight:hover,.card.ticket:hover b{text-decoration:underline;text-underline-offset:3px}
+.world.next{box-shadow:0 0 0 3px var(--lamp)}.tag{font-weight:700;color:var(--ink)!important}
+.ticket{-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) 100% 0/51% 100% no-repeat;border-radius:10px;padding:10px 22px}
+.ticket:focus-visible{outline-offset:-5px}.ticket .stub{font:700 1.15rem/1 var(--round);min-width:44px;text-align:center;color:var(--ink);border-left:2px dashed var(--line);padding-left:12px}
+.ticket.daily{background:var(--lamp);color:var(--lampink)}.ticket.daily small,.ticket.daily .stub{color:var(--lampink)}.ticket.daily .stub{border-color:var(--lampink)}
+/* play */
+.playing header{padding-bottom:4px}
+.stage{--off:340px;--ring:min(94vw,calc(100dvh - var(--off)),600px);position:relative;max-width:1100px;margin:0 auto;padding:0 12px 16px;display:flex;flex-direction:column;align-items:center}
+.touch .stage{--off:372px}.hasboss .stage{--off:415px}.touch .hasboss .stage{--off:452px}
+.title{font-family:var(--round);line-height:1.2}.title small{display:block;font:500 .86rem/1.3 var(--text);color:var(--mute)}
+.stat{text-align:right;font:700 1.15rem/1.1 var(--round);font-variant-numeric:tabular-nums}.stat small{display:block;font:500 .82rem/1.3 var(--text);color:var(--mute)}
+.pips{display:flex;gap:3px;align-items:center}.pips i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mute)}.pips i.y{background:var(--lamp);box-shadow:none}.pips i.n{background:linear-gradient(var(--bad),var(--bad)) center/100% 3px no-repeat;box-shadow:none}
+.question{font-size:calc(var(--ring)*.098);line-height:1.25}.question math{font-size:1em}.question small{display:block;font-size:max(.95rem,calc(var(--ring)*.032));color:var(--mute);line-height:1.5}.question .ask{display:block;font:700 max(1.1rem,calc(var(--ring)*.046))/1.25 var(--round);margin-bottom:.35em}.question .second{display:block;margin-top:.15em}
+.fit{transform-origin:center;white-space:nowrap}.question .ask,.question small{white-space:normal}
+.hole{color:var(--mute);opacity:.75}.raw{color:var(--mute);font-family:var(--text);font-size:.6em}
+.right .slot{color:var(--good)}.right .question{animation:hop .35s ease-out}@keyframes hop{40%{transform:scale(1.07)}}
+.xp{position:absolute;left:50%;top:18%;transform:translateX(-50%);font:700 1.3rem/1 var(--round);color:var(--good);animation:rise .42s ease-out both;pointer-events:none;white-space:nowrap}@keyframes rise{from{opacity:0;margin-top:14px}40%{opacity:1}to{margin-top:0}}
+.console{width:min(100%,600px);margin-top:10px}
+.entry{display:flex;gap:8px}.entry input{flex:1;min-width:0;height:54px;border-radius:16px;border:3px solid var(--line);background:var(--panel);color:var(--ink);font:500 1.35rem/1 var(--math);padding:0 16px;text-align:center;caret-color:var(--stripe)}
+.entry input:focus{outline:0;border-color:var(--cos)}.entry input::placeholder{color:var(--mute);opacity:1;font:500 1rem/1 var(--text)}.entry .btn{min-width:92px;border-radius:16px}
+.entry.nudge input{animation:nudge .3s;border-color:var(--lamp)}@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.entry input.idle{caret-color:transparent}
+.note{min-height:26px;margin:6px 4px;text-align:center;font-size:.98rem;line-height:1.35}
+.keys{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.keys button{min-width:52px;height:46px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);font:500 1.3rem/1 var(--math);padding:0 12px}.keys button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.keys button:active{background:var(--lamp);color:var(--lampink)}.keys .word{font:600 1rem/1 var(--text)}
+.touch .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.touch .keys button{min-width:0;height:43px;padding:0}.touch .keys .word{grid-column:4/6;grid-row:4}.touch .keys .hintbtn{grid-column:1/3}.touch .keys [data-k="0"]{grid-column:3;grid-row:4}.digit{display:none}.touch .digit{display:block}
+.fb{margin-top:10px;background:var(--panel);border-radius:18px;padding:12px 18px;text-align:center}.fb .ans{font-size:1.45rem;margin:0 0 4px}.fb .ans b{font:700 1rem/1 var(--round);color:var(--bad)}.fb p{margin:4px 0;line-height:1.6;text-wrap:pretty}.fb .you{color:var(--mute);font-size:.95rem}
+.boss{display:flex;gap:12px;align-items:center;width:min(100%,560px);margin-bottom:6px}.boss>svg{width:84px;height:84px;flex:none}.boss.hit>svg{animation:shake .35s}.boss.gloat>svg{animation:hop .35s}@keyframes shake{20%{transform:translateX(-7px) rotate(-6deg)}60%{transform:translateX(7px) rotate(5deg)}}
+.bub{background:var(--panel);border-radius:14px;padding:7px 14px;flex:1;min-height:42px;font-weight:600;line-height:1.3}.boss .hp{display:flex;gap:4px;margin:6px 2px 0}.boss .hp i{flex:1;height:8px;border-radius:4px;background:var(--stripe)}.boss .hp i.off{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+@media(min-width:1020px){.hasboss .stage{--off:340px}.boss{position:absolute;left:8px;top:12%;width:200px;flex-direction:column;text-align:center}.boss>svg{width:150px;height:150px}.boss>div{width:100%}}
+.lives{display:inline-flex;gap:4px;vertical-align:middle}.lives svg{width:18px;height:22px}
+/* results, learn, progress */
+.page{max-width:860px;margin:0 auto;padding:8px 18px 50px}.page h2{font-size:1.25rem;margin:28px 0 10px}
+.big{text-align:center;padding:12px 0}.big h1{font-size:clamp(1.8rem,5vw,2.6rem)}.big .score{font:700 clamp(3.4rem,14vw,5.5rem)/1.05 var(--round);font-variant-numeric:tabular-nums}.big p{margin:6px 0;color:var(--mute)}.big>svg{width:150px;height:150px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.miss{background:var(--panel);border-radius:16px;padding:12px 18px;margin-bottom:10px}.miss .eq{font-size:1.3rem}.miss p{margin:4px 0;line-height:1.6}.miss .you{color:var(--mute);font-size:.94rem}
+.learn{display:grid;grid-template-columns:auto minmax(290px,1fr);gap:34px;max-width:1120px;margin:0 auto;padding:4px 18px 20px;align-items:center}.learn .ringbox{--ring:min(100vw - 36px,calc(100dvh - 130px),580px)}
+.facts{display:grid;gap:7px;margin:12px 0}.facts button,.facts div{display:grid;grid-template-columns:96px 1fr;align-items:center;min-height:52px;width:100%;text-align:left;background:var(--panel);border-radius:12px;padding:4px 16px}.facts b{font-size:.98rem}.facts span{font-size:1.25rem}.facts math,.fb .ans math,.miss .eq math{math-style:normal;font-size:1em}.facts em{font:600 1rem/1 var(--text);color:var(--mute)}
+.switch{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.switch input{appearance:none;width:48px;height:28px;border-radius:20px;background:var(--mute);position:relative;flex:none;margin:0;cursor:pointer}.switch input::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--panel);left:3px;top:3px;transition:left .15s}.switch input:checked{background:var(--good)}.switch input:checked::after{left:23px}.switch small{color:var(--mute);display:block}
+.tricks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;max-width:1120px;margin:0 auto;padding:0 18px 50px}.trick{background:var(--panel);border-radius:18px;padding:16px 20px}.trick h3{font-size:1.05rem;margin-bottom:8px}.trick p{margin:8px 0 0;line-height:1.6}.trick table,.heat{border-collapse:collapse;width:100%;text-align:center}.trick td,.trick th{padding:5px 2px;font-weight:600}.trick tr+tr{border-top:1px solid var(--line)}
+.signs{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;gap:2px;background:var(--line)}.signs div{background:var(--panel);padding:8px;text-align:center;line-height:1.4;font-size:.95rem}
+.heatwrap{overflow-x:auto;background:var(--panel);border-radius:16px;padding:8px 12px}.heat th{font-size:.92rem;padding:5px}.heat td{padding:4px;border-top:1px solid var(--line);font-size:.95rem}.heat .ok{font-weight:700;color:var(--good)}.heat .no{color:var(--mute)}
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.ach div{background:var(--panel);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center}.ach svg{width:34px;height:34px;flex:none}.ach b{font-family:var(--round);display:block}.ach small{color:var(--mute);line-height:1.3;display:block}
+.ach svg circle{fill:none;stroke:var(--mute);stroke-width:2}.ach .got svg circle{fill:var(--lamp);stroke:var(--lampink)}.ach svg path{fill:none}.ach .got svg path{fill:var(--lampink)}
+dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:22px 26px;width:min(94vw,440px);max-height:90dvh;overflow:auto}dialog::backdrop{background:#08141bb0}dialog h2{font-size:1.3rem;margin-bottom:10px}dialog h3{font-size:1rem;margin:16px 0 4px}dialog p{color:var(--mute);margin:6px 0}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink);box-shadow:none}
+#toasts{position:fixed;left:0;right:0;top:20px;display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:9}.toast{font-size:.95rem;background:var(--lamp);color:var(--lampink);border-radius:14px;padding:9px 18px;font-weight:600;box-shadow:0 4px 14px #0004;animation:drop .25s ease-out;text-align:center;max-width:92vw}.toast b{font-family:var(--round)}@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+@media(max-width:1019px){.home{grid-template-columns:minmax(0,1fr);max-width:620px;gap:14px}.home .mid{order:-1;--ring:min(100vw - 36px,calc(100dvh - 160px),520px)}.home .modes{order:0}.home .worlds{order:1}.learn{grid-template-columns:minmax(0,1fr);gap:10px;max-width:620px}}
+@media(max-width:600px){header{padding:8px 12px;gap:8px}.brand small{display:none}.rank .bar{width:auto}.stage{padding:0 8px 10px}.boss>svg{width:66px;height:66px}.fb{padding:10px 12px}.fb .ans{font-size:1.25rem}.pips i{width:7px;height:7px}.pips{gap:2px}.hidesm{display:none}}
+@media(max-height:700px){.touch.playing .awning{display:none}.touch .stage{--off:338px}.touch .hasboss .stage{--off:404px}.touch .keys button{height:39px}.touch .entry input{height:48px}.touch .boss>svg{width:52px;height:52px}.touch .note{margin:3px}.touch .console{margin-top:6px}}
+@media(max-height:720px) and (min-width:1020px){body:not(.touch) .stage{--off:350px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="awning"></div>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<div id="toasts" role="status"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script id="core">
+/* ============ 1. VALUES ============ */
+// degrees, radians, sin, cos, tan
+const TABLE = [
+  [0,   '0',     '0',     '1',     '0'],
+  [30,  'π/6',   '1/2',   '√3/2',  '√3/3'],
+  [45,  'π/4',   '√2/2',  '√2/2',  '1'],
+  [60,  'π/3',   '√3/2',  '1/2',   '√3'],
+  [90,  'π/2',   '1',     '0',     'undefined'],
+  [120, '2π/3',  '√3/2',  '-1/2',  '-√3'],
+  [135, '3π/4',  '√2/2',  '-√2/2', '-1'],
+  [150, '5π/6',  '1/2',   '-√3/2', '-√3/3'],
+  [180, 'π',     '0',     '-1',    '0'],
+  [210, '7π/6',  '-1/2',  '-√3/2', '√3/3'],
+  [225, '5π/4',  '-√2/2', '-√2/2', '1'],
+  [240, '4π/3',  '-√3/2', '-1/2',  '√3'],
+  [270, '3π/2',  '-1',    '0',     'undefined'],
+  [300, '5π/3',  '-√3/2', '1/2',   '-√3'],
+  [315, '7π/4',  '-√2/2', '√2/2',  '-1'],
+  [330, '11π/6', '-1/2',  '√3/2',  '-√3/3'],
+  [360, '2π',    '0',     '1',     '0']
+];
+const ANGLES = TABLE.map(r => r[0]);
+const POINTS = ANGLES.slice(0, 16);           // 360° shares the point of 0°
+const V = {};
+for (const [d, rad, sin, cos, tan] of TABLE) V[d] = { d, rad, sin, cos, tan };
+const FACTS = ['rad', 'sin', 'cos', 'tan', 'place'];
+const quad = d => d % 90 === 0 ? 0 : Math.floor(d / 90) + 1;
+const refAngle = d => { const r = d % 180; return r > 90 ? 180 - r : r; };
+
+/* ============ 2. PARSER (no eval) ============ */
+const normalise = s => String(s).toLowerCase()
+  .replace(/[−–—‐‑]/g, '-').replace(/[×·∙⋅]/g, '*').replace(/[÷⁄∕]/g, '/')
+  .replace(/½/g, '1/2').replace(/\s+/g, ' ');
+
+// Returns { ast, ok, dec, simple }. ok is false if anything is missing or unreadable;
+// the ast is still built with "hole" nodes so that the preview can follow the typing.
+function parse(src) {
+  const s = normalise(src), toks = [];
+  let i = 0, ok = true, dec = 0, bad = false;
+  while (i < s.length) {
+    const rest = s.slice(i);
+    let m;
+    if (s[i] === ' ') { i++; continue; }
+    if ((m = /^(\d+\.\d*|\.\d+|\d+)/.exec(rest))) {
+      if (toks.length && toks[toks.length - 1].t === 'num') { ok = false; bad = true; }
+      if (m[0].includes('.')) dec = Math.max(dec, m[0].split('.')[1].length || 1);
+      toks.push({ t: 'num', v: m[0] });
+    } else if ((m = /^(sqrt|root|√)/.exec(rest))) toks.push({ t: 'sqrt' });
+    else if ((m = /^(pi|π)/.exec(rest))) toks.push({ t: 'pi' });
+    else if ((m = /^[-+*/()]/.exec(rest))) toks.push({ t: m[0] });
+    else { ok = false; bad = true; break; }
+    i += m[0].length;
+  }
+  let p = 0;
+  const peek = () => p < toks.length ? toks[p].t : null;
+  const hole = () => { ok = false; return { t: 'hole' }; };
+  function expr() {
+    let left = term();
+    while (peek() === '+' || peek() === '-') { const op = toks[p++].t; left = { t: op === '+' ? 'add' : 'sub', a: left, b: term() }; }
+    return left;
+  }
+  function term() {
+    if (peek() === '-') { p++; return { t: 'neg', a: term() }; }
+    if (peek() === '+') { p++; return term(); }
+    let left = factor();
+    for (;;) {
+      const k = peek();
+      if (k === '*' || k === '/') {
+        p++;
+        let right;
+        if (peek() === '-') { p++; right = { t: 'neg', a: factor() }; } else right = factor();
+        left = { t: k === '*' ? 'mul' : 'div', a: left, b: right, dot: true };
+      } else if (k === 'num' || k === 'pi' || k === 'sqrt' || k === '(') left = { t: 'mul', a: left, b: factor() };
+      else return left;
+    }
+  }
+  function factor() {
+    const k = peek();
+    if (k === 'num') return { t: 'num', v: toks[p++].v };
+    if (k === 'pi') { p++; return { t: 'pi' }; }
+    if (k === 'sqrt') { p++; return { t: 'sqrt', a: factor() }; }
+    if (k === '(') { p++; const a = expr(); if (peek() === ')') p++; else ok = false; return { t: 'par', a }; }
+    return hole();
+  }
+  const ast = toks.length ? expr() : hole();
+  if (p < toks.length) { ok = false; bad = true; }
+  const simple = toks.filter(t => t.t !== '-').length === 1;
+  const val = ok ? value(ast) : NaN;
+  if (!Number.isFinite(val)) ok = false;
+  return { ast, ok, bad, dec, simple, val, hasPi: toks.some(t => t.t === 'pi') };
+}
+function value(n) {
+  switch (n.t) {
+    case 'num': return parseFloat(n.v);
+    case 'pi': return Math.PI;
+    case 'sqrt': return Math.sqrt(value(n.a));
+    case 'par': return value(n.a);
+    case 'neg': return -value(n.a);
+    case 'add': return value(n.a) + value(n.b);
+    case 'sub': return value(n.a) - value(n.b);
+    case 'mul': return value(n.a) * value(n.b);
+    case 'div': return value(n.a) / value(n.b);
+  }
+  return NaN;
+}
+
+/* ============ 3. TEXTBOOK RENDERING (MathML) ============ */
+const bare = n => n.t === 'par' ? bare(n.a) : n;
+const endsNum = n => n.t === 'num' || (n.t === 'mul' && endsNum(n.b));
+const startsNum = n => n.t === 'num' || ((n.t === 'mul') && startsNum(n.a));
+function ml(n) {
+  switch (n.t) {
+    case 'num': return `<mn>${n.v}</mn>`;
+    case 'pi': return '<mi mathvariant="normal">π</mi>';
+    case 'hole': return '<mi class="hole" mathvariant="normal">▢</mi>';
+    case 'sqrt': return `<msqrt>${ml(bare(n.a))}</msqrt>`;
+    case 'par': return `<mrow><mo>(</mo>${ml(n.a)}<mo>)</mo></mrow>`;
+    case 'neg': return `<mrow><mo form="prefix">−</mo>${ml(n.a)}</mrow>`;
+    case 'add': return `<mrow>${ml(n.a)}<mo>+</mo>${ml(n.b)}</mrow>`;
+    case 'sub': return `<mrow>${ml(n.a)}<mo>−</mo>${ml(n.b)}</mrow>`;
+    case 'mul': return `<mrow>${ml(n.a)}${endsNum(n.a) && startsNum(n.b) ? '<mo>·</mo>' : ''}${ml(n.b)}</mrow>`;
+    case 'div': return `<mfrac><mrow>${ml(bare(n.a))}</mrow><mrow>${ml(bare(n.b))}</mrow></mfrac>`;
+  }
+  return '';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mlVal = s => s === 'undefined' ? '<mtext>undefined</mtext>' : ml(parse(s).ast);
+const m = s => s === 'undefined' ? 'undefined' : `<math>${mlVal(s)}</math>`;
+
+/* ============ 4. ANSWER CHECKER ============ */
+const UNDEF = /^(undefined|undef|dne|doesnotexist|notdefined)$/;
+const isUndef = s => UNDEF.test(normalise(s).replace(/[ .]/g, ''));
+const same = (a, b) => Math.abs(a - b) < 1e-9;
+function near(p, b) {                         // does a decimal round or cut to the exact value?
+  const tol = !p.simple ? 0.01 : p.dec === 1 ? 0.0500001 : Math.min(0.01, 10 ** -p.dec) * 0.9999;
+  return Math.abs(p.val - b) < tol;
+}
+function splitTop(s) {
+  const out = []; let depth = 0, cur = '';
+  for (const c of s) {
+    if (c === '(') depth++;
+    if (c === ')') depth--;
+    if ((c === ',' || c === ';' || c === '|') && depth <= 0) { out.push(cur); cur = ''; } else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+function stripOuter(s) {
+  s = s.trim();
+  if (s[0] !== '(') return s;
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') depth++;
+    if (s[i] === ')' && --depth === 0) return i === s.length - 1 ? s.slice(1, -1) : s;
+  }
+  return depth === 1 && /[,;]/.test(s) ? s.slice(1) : s;   // "(√3/2, 1/2" with the last bracket forgotten
+}
+const RADWORD = /\s*(radians|radian|rads|rad)\s*$/, DEGWORD = /\s*(°|º|degrees|degree|degs|deg)\s*/g;
+const setParts = raw => normalise(raw).replace(/x\s*(=|∈)/g, '').replace(/[{}]/g, '')
+  .replace(/\band\b|\bor\b|&/g, ',').split(/[,;]/).map(x => x.trim().replace(RADWORD, ''));
+
+const MSG = {
+  decimal: 'Right value, now write it exactly.',
+  read: 'I can’t read that yet. Fix it and press Enter again. It doesn’t count as wrong.',
+  rad: 'This one wants radians. Try again, it doesn’t count as wrong.',
+  deg: 'This one wants degrees. Try again, it doesn’t count as wrong.',
+  zero: 'That divides by zero. If there is no value, write “undefined”.',
+  pair: 'Type both coordinates, separated by a comma: (cos, sin).',
+  one: 'Just one value here, please. It doesn’t count as wrong.'
+};
+// expect: {kind:'val',v} {kind:'rad',v} {kind:'deg',v} {kind:'angle',d} {kind:'pair',x,y} {kind:'set',vs}
+// verdict: empty | unreadable | decimal | unit | right | wrong
+function check(expect, raw) {
+  const R = (verdict, msg = '', extra = {}) => ({ verdict, msg, ...extra });
+  let s = normalise(raw).trim();
+  if (!s) return R('empty');
+  const k = expect.kind;
+  if (isUndef(s)) return R(k === 'val' && expect.v === 'undefined' ? 'right' : 'wrong');
+  const unreadable = () => R('unreadable', /\/\s*0+(?![\d.])/.test(s) ? MSG.zero : MSG.read);
+
+  if (k === 'pair') {
+    const parts = splitTop(stripOuter(s)).map(x => x.trim());
+    if (parts.length !== 2 || parts.some(x => !x)) return R('unreadable', parts.length === 2 || parts.length === 1 ? MSG.pair : MSG.read);
+    const ps = parts.map(parse), want = [value(parse(expect.x).ast), value(parse(expect.y).ast)];
+    if (ps.some(p => !p.ok)) return unreadable();
+    if (ps.every((p, i) => same(p.val, want[i]))) return R(ps.some(p => p.dec) ? 'decimal' : 'right', MSG.decimal);
+    if (ps.some(p => p.dec) && ps.every((p, i) => p.dec ? near(p, want[i]) : same(p.val, want[i]))) return R('decimal', MSG.decimal);
+    return R('wrong');
+  }
+  if (k === 'set') {
+    if (/[°º]|deg/.test(s)) return R('unit', MSG.rad);
+    const parts = setParts(s).filter(Boolean);
+    const ps = parts.map(parse), want = expect.vs.map(v => parse(v).val);
+    if (!ps.length || ps.some(p => !p.ok)) return unreadable();
+    if (ps.some(p => !p.hasPi && p.val > 7)) return R('unit', MSG.rad);
+    const hits = (p, w) => same(p.val, w) || (p.dec > 0 && near(p, w));
+    const missing = expect.vs.filter((v, i) => !ps.some(p => hits(p, want[i])));
+    const extra = ps.some(p => !want.some(w => hits(p, w)));
+    if (missing.length || extra) return R('wrong', '', { missing, partial: missing.length > 0 && !extra });
+    return R(ps.some(p => p.dec) ? 'decimal' : 'right', MSG.decimal);
+  }
+  // single values
+  if (/^-?\d+,\d+$/.test(s.replace(/ /g, ''))) s = s.replace(',', '.');       // decimal comma
+  if (/[,;]/.test(s)) return R('unreadable', MSG.one);
+  const hadDeg = /[°º]|deg/.test(s), hadRad = RADWORD.test(s);
+  if (k !== 'val') s = s.replace(RADWORD, '').replace(DEGWORD, '').replace(/^(x|θ)\s*=/, '').trim();
+  const p = parse(s);
+  if (!p.ok) return unreadable();
+  if (k === 'val') {
+    if (expect.v === 'undefined') return R('wrong');
+    const w = parse(expect.v).val;
+    if (same(p.val, w)) return R(p.dec ? 'decimal' : 'right', MSG.decimal);
+    return p.dec && near(p, w) ? R('decimal', MSG.decimal) : R('wrong');
+  }
+  if (k === 'rad') {
+    if (hadDeg || (!p.hasPi && p.val > 7)) return R('unit', MSG.rad);
+    const w = parse(expect.v).val;
+    if (same(p.val, w)) return R(p.dec ? 'decimal' : 'right', MSG.decimal);
+    return p.dec && near(p, w) ? R('decimal', MSG.decimal) : R('wrong');
+  }
+  if (k === 'deg') {
+    if (hadRad || p.hasPi) return R('unit', MSG.deg);
+    if (same(p.val, expect.v)) return R(p.dec ? 'decimal' : 'right', MSG.decimal);
+    return R('wrong');
+  }
+  if (k === 'angle') {                                      // degrees or radians, both fine
+    const ds = expect.d % 360 === 0 ? [0, 360] : [expect.d];
+    const asRad = ds.map(d => d * Math.PI / 180);
+    const useRad = p.hasPi || hadRad;
+    const want = useRad ? asRad : ds;
+    if (want.some(w => same(p.val, w))) return R(p.dec ? 'decimal' : 'right', MSG.decimal);
+    if (!hadDeg && p.dec && asRad.some(w => near(p, w))) return R('decimal', MSG.decimal);
+    return R('wrong');
+  }
+  return R('wrong');
+}
+
+// Live preview of whatever is in the input, as MathML children.
+const HOLE = '<mi class="hole" mathvariant="normal">?</mi>';
+function previewOne(raw, kind) {
+  let s = normalise(raw).trim(), unit = '';
+  if (!s) return HOLE;
+  if (isUndef(s)) return '<mtext>undefined</mtext>';
+  if (kind === 'val' && /^-?\d+,\d+$/.test(s)) s = s.replace(',', '.');
+  if (kind !== 'val') {
+    if (/[°º]|deg/.test(s)) unit = '°';
+    s = s.replace(RADWORD, '').replace(DEGWORD, '').replace(/^(x|θ)\s*=/, '').trim();
+  }
+  const p = parse(s);
+  return p.bad ? `<mtext class="raw">${esc(raw.trim())}</mtext>` : ml(p.ast) + (unit ? '<mo>°</mo>' : '');
+}
+function preview(expect, raw) {
+  if (expect.kind === 'pair') {
+    if (isUndef(raw)) return '<mtext>undefined</mtext>';
+    const a = raw.trim() ? splitTop(stripOuter(normalise(raw))) : [''];
+    while (a.length < 2) a.push('');
+    return `<mo>(</mo>${a.map(x => previewOne(x, 'val')).join('<mo>,</mo><mspace width=".25em"></mspace>')}<mo>)</mo>`;
+  }
+  if (expect.kind === 'set') {
+    if (!raw.trim() || isUndef(raw)) return previewOne(raw, 'set');
+    return setParts(raw).map(x => previewOne(x, 'set')).join('<mo>,</mo><mspace width=".3em"></mspace>');
+  }
+  return previewOne(raw, expect.kind);
+}
+</script>
+<script>
+/* ============ 5. QUESTIONS ============ */
+const TYPE_NAMES = {
+  1: 'Value from degrees', 2: 'Value from radians', 3: 'Degrees to radians',
+  4: 'Radians to degrees', 5: 'Find every x', 6: 'Points on the circle'
+};
+const TYPE_EXAMPLES = {
+  1: 'sin 30° = ?', 2: 'cos(5π/6) = ?', 3: '30° = ? rad', 4: '7π/4 = ?°', 5: 'sin x = 1/2', 6: 'name it, or click it'
+};
+const FN = ['sin', 'cos', 'tan'];
+const solutions = (fn, v) => POINTS.filter(d => V[d][fn] === v);
+const ALL_KEYS = (() => {
+  const out = [];
+  for (const u of ['d', 'r']) for (const d of ANGLES) for (const fn of FN) out.push(`v:${fn}:${u}:${d}`);
+  for (const d of ANGLES) out.push(`dr:${d}`);
+  for (const d of ANGLES) out.push(`rd:${d}`);
+  for (const fn of FN) for (const v of new Set(POINTS.map(d => V[d][fn]))) out.push(`rv:${fn}:${v}`);
+  for (const d of POINTS) out.push(`pa:${d}`, `pc:${d}`);
+  for (const u of ['d', 'r']) for (const d of ANGLES) out.push(`ck:${u}:${d}`);
+  return out;
+})();
+const typeOf = key => { const [a, , u] = key.split(':'); return a === 'v' ? (u === 'd' ? 1 : 2) : { dr: 3, rd: 4, rv: 5 }[a] || 6; };
+const anglesOf = key => { const p = key.split(':'); return p[0] === 'rv' ? solutions(p[1], p[2]) : [+p[p.length - 1]]; };
+
+function makeQ(key) {
+  const p = key.split(':'), kind = p[0], type = typeOf(key), angles = anglesOf(key), d = angles[0], a = V[d];
+  const q = { key, kind, type, angles };
+  if (kind === 'v') Object.assign(q, { fn: p[1], unit: p[2], expect: { kind: 'val', v: a[p[1]] }, facts: [[d, p[1]]] });
+  if (kind === 'dr') Object.assign(q, { unit: 'd', expect: { kind: 'rad', v: a.rad }, facts: [[d, 'rad']] });
+  if (kind === 'rd') Object.assign(q, { unit: 'r', expect: { kind: 'deg', v: d }, facts: [[d, 'rad']] });
+  if (kind === 'rv') Object.assign(q, { fn: p[1], val: p[2], unit: 'r', expect: { kind: 'set', vs: angles.map(x => V[x].rad) }, facts: angles.map(x => [x, p[1]]) });
+  const twin = d === 0 ? [0, 360] : [d];                       // 0° and 360° are the same point
+  if (kind === 'pa') Object.assign(q, { unit: 'd', expect: { kind: 'angle', d }, facts: twin.map(x => [x, 'place']) });
+  if (kind === 'pc') Object.assign(q, { unit: 'd', expect: { kind: 'pair', x: a.cos, y: a.sin }, facts: twin.flatMap(x => [[x, 'cos'], [x, 'sin']]) });
+  if (kind === 'ck') Object.assign(q, { unit: p[1], click: true, expect: { kind: 'point', d: d % 360 }, facts: [[d, 'place']] });
+  return q;
+}
+// The question as one equation, with a slot where the answer goes.
+const angleML = (d, u) => u === 'd' ? `<mn>${d}°</mn>` : mlVal(V[d].rad);
+function questionHTML(q, slot) {
+  const S = `<mrow class="slot">${slot}</mrow>`, d = q.angles[0];
+  const eq = x => `<math displaystyle="true">${x}</math>`;
+  if (q.kind === 'v') return eq(`<mi class="c-${q.fn}">${q.fn}</mi>` + (q.unit === 'd' ? `<mspace width=".2em"></mspace>${angleML(d, 'd')}` : `<mrow><mo>(</mo>${angleML(d, 'r')}<mo>)</mo></mrow>`) + `<mo>=</mo>${S}`);
+  if (q.kind === 'dr') return eq(`<mn>${d}°</mn><mo>=</mo>${S}`) + '<small>in radians</small>';
+  if (q.kind === 'rd') return eq(`${angleML(d, 'r')}<mo>=</mo>${S}`) + '<small>in degrees</small>';
+  if (q.kind === 'rv') return eq(`<mi class="c-${q.fn}">${q.fn}</mi><mspace width=".2em"></mspace><mi>x</mi>` + (q.val === 'undefined' ? '<mspace width=".25em"></mspace><mtext>is undefined</mtext>' : `<mo>=</mo>${mlVal(q.val)}`))
+    + `<small>every x with <math><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>2</mn><mi mathvariant="normal">π</mi></math></small><span class="second">` + eq(`<mi>x</mi><mo>=</mo>${S}`) + '</span>';
+  if (q.kind === 'pa') return '<b class="ask">Which angle is lit?</b>' + eq(S) + '<small>degrees or radians</small>';
+  if (q.kind === 'pc') return '<b class="ask">Coordinates of the lit point?</b>' + eq(S);
+  return '<b class="ask">Click the point at</b>' + eq(angleML(d, q.unit));
+}
+function answerML(q) {
+  const e = q.expect;
+  if (e.kind === 'val' || e.kind === 'rad') return mlVal(e.v);
+  if (e.kind === 'deg') return `<mn>${e.v}°</mn>`;
+  if (e.kind === 'set') return e.vs.map(mlVal).join('<mo>,</mo><mspace width=".3em"></mspace>');
+  if (e.kind === 'pair') return `<mo>(</mo>${mlVal(e.x)}<mo>,</mo><mspace width=".25em"></mspace>${mlVal(e.y)}<mo>)</mo>`;
+  const d = e.d;
+  return `<mn>${d}°</mn><mo>=</mo>${mlVal(V[d].rad)}`;
+}
+
+/* ============ 6. EXPLANATIONS AND HINTS ============ */
+const signOf = (fn, d) => ({ sin: d < 180, cos: d < 90 || d > 270, tan: d < 90 || (d > 180 && d < 270) }[fn] ? 'positive' : 'negative');
+const spot = d => `(${m(V[d].cos)}, ${m(V[d].sin)})`;
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const AXIS = { 0: 'the positive x-axis', 90: 'the positive y-axis', 180: 'the negative x-axis', 270: 'the negative y-axis' };
+function explain(q) {
+  const d = q.angles[0], a = V[d], Q = quad(d), r = refAngle(d);
+  if (q.kind === 'v') {
+    const ans = m(a[q.fn]), name = q.unit === 'r' && d ? `${m(a.rad)} is ${d}°, which` : `${d}°`;
+    if (!Q) {
+      if (q.fn === 'tan') return `At ${d}° the point is ${spot(d)}, so tan = sin ÷ cos = ${a.sin.replace('-', '−')} ÷ ${a.cos.replace('-', '−')}, which is ${ans}.`;
+      return `At ${d}°${q.unit === 'r' && d ? ` (${m(a.rad)})` : ''} the point is ${spot(d)}, and ${q.fn} is the ${q.fn === 'sin' ? 'vertical' : 'horizontal'} coordinate, so it is ${ans}.`;
+    }
+    if (Q === 1) {
+      if (q.fn === 'tan') return `${name} sits in quadrant 1, so tan = sin ÷ cos = ${m(a.sin)} ÷ ${m(a.cos)} = ${ans}.`;
+      const run = q.fn === 'sin' ? ['√1/2', '√2/2', '√3/2'] : ['√3/2', '√2/2', '√1/2'];
+      return `${name} sits in quadrant 1, where ${q.fn} at 30°, 45°, 60° runs ${run.map(m).join(', ')}, so it is ${ans}.`;
+    }
+    return `${name} has reference angle ${r}° and sits in quadrant ${Q}, where ${q.fn} is ${signOf(q.fn, d)}, so it is ${ans}.`;
+  }
+  if (q.kind === 'dr') {
+    if (d === 0) return 'No turn at all is 0 in both degrees and radians.';
+    if (d === 360) return `180° is ${m('π')}, so a full turn is twice that: ${m('2π')}.`;
+    if (d === 180) return `Half a turn is ${m('π')}, and that one fact gives you all the others.`;
+    const u = d % 90 === 0 ? 90 : d % 60 === 0 ? 60 : d % 45 === 0 ? 45 : 30, n = d / u;
+    return n === 1 ? `180° is ${m('π')}, and ${d}° is 180° ÷ ${180 / d}, so it is ${m(a.rad)}.`
+      : `${u}° is ${m('π/' + 180 / u)}, and ${d}° is ${n} × ${u}°, so it is ${m(a.rad)}.`;
+  }
+  if (q.kind === 'rd') {
+    if (d === 0) return 'No turn at all is 0 in both degrees and radians.';
+    if (d === 180) return `${m('π')} radians is half a turn, which is 180°.`;
+    const mt = /^(\d*)π(?:\/(\d+))?$/.exec(a.rad), n = +(mt[1] || 1), k = +(mt[2] || 1);
+    return `${m('π')} is 180°, so ${m(a.rad)} is ${n > 1 ? n + ' × ' : ''}180°${k > 1 ? ' ÷ ' + k : ''}${n > 1 && k > 1 ? ` = ${n} × ${180 / k}°` : ''} = ${d}°.`;
+  }
+  if (q.kind === 'rv') {
+    const sols = list(q.expect.vs.map(m)), what = { sin: 'height', cos: 'horizontal position' }[q.fn];
+    if (!Q) {
+      if (q.fn === 'tan') return q.val === '0' ? `tan = sin ÷ cos is 0 where sin is 0, on the x-axis, so x is ${sols}.` : `tan = sin ÷ cos is undefined where cos is 0, on the y-axis, so x is ${sols}.`;
+      return `${q.fn} is the ${what}, and it equals ${m(q.val)} only at ${list(q.angles.map(x => x + '°'))}, so x is ${sols}.`;
+    }
+    return `The reference angle is ${r}°, and ${q.fn} is ${signOf(q.fn, d)} in quadrants ${list(q.angles.map(quad))}, so x is ${sols}.`;
+  }
+  if (!Q) return q.kind === 'pc' ? `The point is on ${AXIS[d % 360]}, one full radius from the centre, so it is ${spot(d)}.`
+    : `${d}°${d ? ` (${m(a.rad)})` : ''} lands on ${AXIS[d % 360]}${d === 360 ? ' after one full turn' : ''}.`;
+  if (q.kind === 'pc') return `This is ${d}°, with reference angle ${r}° in quadrant ${Q}, where cos is ${signOf('cos', d)} and sin is ${signOf('sin', d)}, so it is ${spot(d)}.`;
+  const how = { 1: `${r}°`, 2: `180° − ${r}° = ${d}°`, 3: `180° + ${r}° = ${d}°`, 4: `360° − ${r}° = ${d}°` }[Q];
+  return `It sits in quadrant ${Q}, ${r}° away from the x-axis, so the angle is ${how}, which is ${m(a.rad)}.`;
+}
+// Quadrant and reference angle only. Where the reference angle IS the answer, it is not shown.
+function hint(q) {
+  const d = q.angles[0], Q = quad(d), r = refAngle(d);
+  if (!Q) {
+    const between = { 0: '4 and 1', 90: '1 and 2', 180: '2 and 3', 270: '3 and 4' };
+    return q.kind === 'rv' ? 'On an axis, between quadrants. There is no reference angle.'
+      : `On the axis between quadrants ${between[d % 360]}. There is no reference angle.`;
+  }
+  const qs = q.angles.length > 1 ? `Quadrants ${list(q.angles.map(quad))}` : `Quadrant ${Q}`;
+  if (Q === 1 && (q.kind === 'pa' || q.kind === 'rv')) return `${qs}. In quadrant 1 the angle is its own reference angle.`;
+  return `${qs}, reference angle ${q.unit === 'r' && q.kind !== 'rv' ? m(V[r].rad) : r + '°'}.`;
+}
+
+/* ============ 7. SAVED PROGRESS ============ */
+const STORE = 'big-wheel-v1';
+const fresh = () => ({
+  xp: 0, items: {}, facts: {}, lit: {}, carry: [],
+  world: { 1: [], 2: [], 3: [], 4: [], 5: [] }, bosses: {},
+  best: { speed: 0, exam: null }, daily: { last: '', streak: 0, scores: {} },
+  runs: { conv: 0, neg: 0, rev: 0, clean: 0, area: {} }, ach: {},
+  set: { types: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }, mute: false, theme: 'auto' }, seen: 0
+});
+let S = fresh();
+function merge(base, got) {
+  for (const k in got) {
+    if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) && got[k] && typeof got[k] === 'object') merge(base[k], got[k]);
+    else if (got[k] !== undefined && (base[k] === undefined || base[k] === null || typeof base[k] === typeof got[k])) base[k] = got[k];
+  }
+  return base;
+}
+function load() { try { const t = localStorage.getItem(STORE); if (t) S = merge(fresh(), JSON.parse(t)); } catch (e) { S = fresh(); } }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* private mode: play on without saving */ } }
+
+/* ============ 8. LEARNING ENGINE ============ */
+const SOLID = 2;                                               // right answers needed per fact
+const factN = (d, f) => S.facts[d + ':' + f] || 0;
+const solidCount = d => FACTS.filter(f => factN(d, f) >= SOLID).length;
+const isLit = d => !!S.lit[d];
+const litCount = () => ANGLES.filter(isLit).length;
+const enabled = key => S.set.types[typeOf(key)];
+
+const WORLDS = {
+  1: { name: 'Quadrant 1', angles: [30, 45, 60] },
+  2: { name: 'The axes', angles: [0, 90, 180, 270, 360] },
+  3: { name: 'Quadrant 2', angles: [120, 135, 150] },
+  4: { name: 'Quadrants 3 and 4', angles: [210, 225, 240, 300, 315, 330] },
+  5: { name: 'The whole wheel', angles: ANGLES }
+};
+function worldKeys(w, on = enabled) {
+  const own = new Set(WORLDS[w].angles), known = new Set();
+  for (let i = 1; i <= w; i++) WORLDS[i].angles.forEach(a => known.add(a));
+  // a "find every x" question joins as soon as all of its solutions have been visited
+  const all = ALL_KEYS.filter(k => { const a = anglesOf(k); return a.some(x => own.has(x)) && a.every(x => known.has(x)); });
+  const pool = all.filter(on);
+  if (pool.length) return pool;
+  const touching = ALL_KEYS.filter(k => on(k) && anglesOf(k).some(x => own.has(x)));
+  return touching.length ? touching : all;
+}
+const accuracy = w => { const a = S.world[w]; return a.length ? a.filter(Boolean).length / a.length : 0; };
+const worldDone = w => S.world[w].length >= 20 && accuracy(w) >= 0.9;
+const nextWorld = () => [1, 2, 3, 4, 5].find(w => !worldDone(w)) || 5;
+
+const pickW = (arr, w, rnd = Math.random) => {
+  const ws = arr.map(w), sum = ws.reduce((a, b) => a + b, 0);
+  let r = rnd() * sum;
+  for (let i = 0; i < arr.length; i++) if ((r -= ws[i]) < 0) return arr[i];
+  return arr[arr.length - 1];
+};
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function weight(key) {
+  const it = S.items[key];
+  if (!it) return 3;
+  const days = Math.max(0, (Date.now() - it.t) / 864e5);
+  return [7, 4.5, 2.6, 1.3, 0.6, 0.25][it.b] * (1 + Math.min(3, days / (1 + it.b * it.b)));
+}
+function newDeck(keys, opt = {}) {
+  const deck = { keys, n: 0, due: [], last: null, stage: 0, goal: opt.goal || null, boss: !!opt.boss };
+  // unfinished misses from earlier sessions come back early
+  if (!deck.goal) S.carry.filter(k => keys.includes(k)).slice(-3).forEach((k, i) => deck.due.push({ key: k, at: 1 + i * 3, stage: 1 }));
+  return deck;
+}
+function deckNext(deck) {
+  const ready = deck.due.filter(x => x.at <= deck.n && x.key !== deck.last).sort((a, b) => a.stage - b.stage || a.at - b.at)[0];
+  if (ready) {
+    deck.due.splice(deck.due.indexOf(ready), 1);
+    deck.stage = ready.stage;
+    return deck.last = ready.key;
+  }
+  const waiting = new Set(deck.due.map(x => x.key));
+  const free = k => k !== deck.last && !waiting.has(k);
+  let pool = (deck.goal ? deck.keys.filter(k => deck.goal[k] > 0) : deck.keys).filter(free);
+  if (!pool.length) {                                          // tiny pools: borrow neighbours, never repeat
+    const near = new Set(deck.keys.flatMap(anglesOf));
+    pool = ALL_KEYS.filter(k => enabled(k) && free(k) && anglesOf(k).some(a => near.has(a)));
+    if (!pool.length) pool = ALL_KEYS.filter(k => enabled(k) && free(k));
+    if (!pool.length) pool = ALL_KEYS.filter(k => free(k) && anglesOf(k).some(a => near.has(a)));
+  }
+  if (deck.boss && Math.random() < 0.75) {                     // bosses aim at the weak spots
+    const weak = pool.filter(k => S.items[k] && S.items[k].w > 0 && S.items[k].b < 4);
+    if (weak.length) pool = weak;
+  }
+  const lastA = deck.last ? anglesOf(deck.last)[0] : -1;
+  const w = k => weight(k) * (anglesOf(k)[0] === lastA ? 0.2 : 1);
+  const share = { 1: 3, 2: 3, 3: 1.5, 4: 1.5, 5: 2, 6: 2.5 }, by = {};
+  pool.forEach(k => (by[typeOf(k)] = by[typeOf(k)] || []).push(k));
+  const type = pickW(Object.keys(by), t => share[t] * by[t].reduce((s, k) => s + w(k), 0) / by[t].length);
+  deck.stage = 0;
+  return deck.last = pickW(by[type], w);
+}
+function deckResult(deck, key, right) {
+  const n = deck.n, taken = new Set(deck.due.map(x => x.at));
+  deck.due = deck.due.filter(x => x.key !== key);
+  const slot = (lo, hi) => { const f = []; for (let i = lo; i <= hi; i++) if (!taken.has(n + 1 + i)) f.push(n + 1 + i); return f.length ? f[randInt(0, f.length - 1)] : n + 1 + hi; };
+  if (!right) {
+    deck.due.push({ key, at: slot(2, 4), stage: 1 });          // back after 2 to 4 others
+    if (deck.goal) deck.goal[key] = 2;
+  } else {
+    if (deck.goal && deck.goal[key] > 0) deck.goal[key]--;
+    if (deck.goal ? deck.goal[key] > 0 : deck.stage === 1) deck.due.push({ key, at: deck.goal ? slot(2, 4) : slot(7, 11), stage: 2 });
+  }
+  deck.n++;
+}
+const goalLeft = deck => Object.values(deck.goal).filter(x => x > 0).length;
+
+// A fixed set for the exam and the daily challenge, spread over the question types.
+function rng(seed) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function sampleSet(n, rnd, on) {
+  const order = [1, 5, 2, 3, 6, 1, 2, 4, 6, 2, 1, 5, 2, 6, 3, 1, 2, 4, 5, 1].filter(t => on(t)), out = [];
+  for (let i = 0; out.length < n; i++) {
+    const lastA = out.length ? anglesOf(out[out.length - 1])[0] : -1;
+    const pool = ALL_KEYS.filter(k => typeOf(k) === order[i % order.length] && (i > 100 || !out.includes(k)) && (anglesOf(k)[0] !== lastA));
+    if (pool.length) out.push(pool[Math.floor(rnd() * pool.length)]);
+    else if (i > 200) break;
+  }
+  return out;
+}
+const dayStr = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const yesterday = () => { const t = new Date(); t.setDate(t.getDate() - 1); return dayStr(t); };
+const dailyKeys = day => sampleSet(10, rng('wheel ' + day), () => true);
+const streakNow = () => S.daily.last === dayStr() || S.daily.last === yesterday() ? S.daily.streak : 0;
+
+// Store one answer. Returns the angles that just lit up.
+function learn(q, right, hinted, missing) {
+  const it = S.items[q.key] = S.items[q.key] || { b: 0, r: 0, w: 0, t: 0 };
+  it.t = Date.now();
+  if (right) { it.r++; if (!hinted) it.b = Math.min(5, it.b + 1); } else { it.w++; it.b = it.b >= 4 ? 1 : 0; }
+  S.carry = S.carry.filter(k => k !== q.key);
+  if (!right) S.carry = [...S.carry, q.key].slice(-30);
+  let facts = q.facts;
+  if (!right && missing && missing.length) facts = facts.filter(([d]) => missing.includes(V[d].rad));
+  for (const [d, f] of facts) {
+    const id = d + ':' + f, n = S.facts[id] || 0;
+    S.facts[id] = right ? (hinted ? n : Math.min(5, n + 1)) : Math.max(0, Math.min(n, 3) - 2);
+  }
+  const lit = [];
+  if (right) for (const d of new Set(q.facts.map(x => x[0]))) if (!S.lit[d] && solidCount(d) === 5) { S.lit[d] = true; lit.push(d); }
+  return lit;
+}
+
+/* ============ 9. XP, RANKS, ACHIEVEMENTS ============ */
+const RANKS = [[0, 'Lost Tangent'], [200, 'Degree Dabbler'], [600, 'Right Angler'], [1400, 'Pi Curious'], [2800, 'Sine Reader'],
+  [5000, 'Cosy Cosine'], [8000, 'Quadrant Hopper'], [12000, 'Root Canal Survivor'], [17000, 'Radian Royalty'], [24000, 'Hypotenuse Whisperer'], [33000, 'Grand Unit of the Circle']];
+const rankIdx = xp => RANKS.reduce((r, x, i) => xp >= x[0] ? i : r, 0);
+const multiplier = c => c >= 15 ? 5 : c >= 10 ? 4 : c >= 6 ? 3 : c >= 3 ? 2 : 1;
+const ACH = {
+  first:  ['First light', 'Light up your first angle'],
+  q2:     ['Left turn', 'All sin, cos and tan of quadrant 2 without a mistake there'],
+  q3:     ['Double negative', 'All sin, cos and tan of quadrant 3 without a mistake there'],
+  q4:     ['Home stretch', 'All sin, cos and tan of quadrant 4 without a mistake there'],
+  axes:   ['Undefined and unbothered', 'All sin, cos and tan on the axes without a mistake there'],
+  conv:   ['Bilingual', '20 radian conversions in a row'],
+  neg:    ['Sign language', '25 negative values in a row'],
+  rev:    ['Both of them', '10 “find every x” questions in a row'],
+  clean:  ['No strings', '30 correct in a row without a hint'],
+  boss:   ['Untouched', 'Beat a boss without losing a life'],
+  speed:  ['Twenty in sixty', '20 correct in one speed run'],
+  exam:   ['Full marks', '20 out of 20 in the exam'],
+  wheel:  ['Lights on', 'Light all 17 angles']
+};
+const areaOf = d => quad(d) || 'axes';
+function trackSkills(q, right, hinted) {
+  const r = S.runs, won = [], step = (k, on, goal) => { if (!on) return; r[k] = right ? (hinted ? r[k] : r[k] + 1) : 0; if (r[k] >= goal) won.push(k); };
+  step('conv', q.kind === 'dr' || q.kind === 'rd', 20);
+  step('neg', q.kind === 'v' && q.expect.v[0] === '-', 25);
+  step('rev', q.kind === 'rv', 10);
+  r.clean = right && !hinted ? r.clean + 1 : 0;
+  if (r.clean >= 30) won.push('clean');
+  if (!right) q.angles.forEach(d => { r.area[areaOf(d)] = []; });
+  else if (q.kind === 'v' && !hinted) {
+    const a = areaOf(q.angles[0]), id = q.fn + q.angles[0], set = r.area[a] = r.area[a] || [];
+    if (!set.includes(id)) set.push(id);
+    const need = a === 'axes' ? 15 : 9, name = a === 'axes' ? 'axes' : 'q' + a;
+    if (set.length >= need && ACH[name]) won.push(name);
+  }
+  if (litCount() >= 1) won.push('first');
+  if (litCount() === 17) won.push('wheel');
+  return won;
+}
+/* ============ 10. SOUND ============ */
+let AC = null;
+function tone(f, at, len, type = 'triangle', vol = 0.13, to) {
+  const t = AC.currentTime + at, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(0.01, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.01, t + len);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + 0.02);
+}
+function sound(name, n = 0) {
+  if (S.set.mute || (G && G.quiet)) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], base = 440 * 2 ** (scale[Math.min(n, 10)] / 12);
+    if (name === 'right') { tone(base, 0, 0.13); tone(base * 1.5, 0.06, 0.2); }
+    if (name === 'wrong') tone(210, 0, 0.26, 'sine', 0.2, 120);
+    if (name === 'nudge') tone(330, 0, 0.09, 'sine', 0.1);
+    if (name === 'hint') { tone(620, 0, 0.09, 'sine', 0.08); tone(520, 0.07, 0.12, 'sine', 0.08); }
+    if (name === 'lit') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.06, 0.22));
+    if (name === 'hit') { tone(160, 0, 0.12, 'square', 0.07, 70); tone(880, 0.05, 0.16); }
+    if (name === 'win') [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.055, 0.2, 'triangle', 0.14));
+    if (name === 'lose') [392, 330, 262].forEach((f, i) => tone(f, i * 0.1, 0.2, 'sine', 0.14));
+  } catch (e) { /* no audio available */ }
+}
+
+/* ============ 11. PIECES ============ */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app'), dlg = $('#dlg'), live = $('#live');
+let G = null;                                                  // the running session
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pos = (d, r = 100) => [r * Math.cos(d * Math.PI / 180), -r * Math.sin(d * Math.PI / 180)];
+const at = (x, y) => `left:${(x + 128) / 2.56}%;top:${(y + 128) / 2.56}%`;
+const STAR = 'M0-4.6 1.35-1.5 4.6-1.4 2.1.75 2.95 4 0 2.1-2.95 4-2.1.75-4.6-1.4-1.35-1.5Z';
+const ICON = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>',
+  on: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
+  off: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>',
+  life: on => `<svg viewBox="0 0 18 22"><path d="M9 1.5a6.5 6.5 0 0 1 3.5 12v2.5h-7v-2.5A6.5 6.5 0 0 1 9 1.5z" fill="${on ? 'var(--lamp)' : 'none'}" stroke="currentColor" stroke-width="1.5"/><path d="M6 19h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>${on ? '' : '<path d="M3 3l12 12" stroke="currentColor" stroke-width="1.5"/>'}</svg>`
+};
+const muteBtn = () => `<button class="icon" data-do="mute" aria-label="${S.set.mute ? 'Sound is off. Turn it on' : 'Sound is on. Turn it off'}" title="${S.set.mute ? 'Sound off' : 'Sound on'}">${S.set.mute ? ICON.off : ICON.on}</button>`;
+
+// Bulb at an angle. The point of 0° also stands for 360°, so it needs both.
+const bulbState = d => {
+  const ds = d === 0 ? [0, 360] : [d], n = Math.min(...ds.map(solidCount)), lit = ds.every(isLit);
+  return { n, lit, fade: lit && n < 5 };
+};
+const bulbInner = (n) => { const c = 2 * Math.PI * 7; return `<circle class="halo" r="19"/><circle class="b" r="7"/>${n > 0 && n < 5 ? `<circle class="p" r="7" stroke-dasharray="${c * n / 5} ${c}" transform="rotate(-90)"/>` : ''}<path class="star" d="${STAR}"/>`; };
+function bulbSVG(d) {
+  const [x, y] = pos(d), s = bulbState(d);
+  return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><g class="bulb${s.lit ? ' lit' : ''}${s.fade ? ' fade' : ''}" data-a="${d}">${bulbInner(s.lit ? 0 : s.n)}</g></g>`;
+}
+function ringHTML({ labels = false, axes = false, core = '', cls = '' } = {}) {
+  let dots = '';
+  for (let i = 0; i < 72; i++) if (!POINTS.some(p => Math.abs(p - i * 5) < 6 || p === 0 && i * 5 > 354)) { const [x, y] = pos(i * 5); dots += `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7"/>`; }
+  return `<div class="ring ${cls}"><svg viewBox="-128 -128 256 256" aria-hidden="true"><defs><radialGradient id="halo"><stop offset=".25" stop-color="var(--halo)"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/></radialGradient></defs>
+  <circle class="track" r="100"/><circle class="track2" r="88"/>${axes ? '<path class="axis" d="M-88 0H88M0-88V88"/>' : ''}<g class="geo"></g>${dots}<g class="bulbs">${POINTS.map(bulbSVG).join('')}</g></svg>
+  <div class="lbls">${labels ? POINTS.map(d => { const [x, y] = pos(d, 119); return `<span class="lbl" style="${at(x, y)}">${d ? d + '°' : '0°<br>360°'}</span>`; }).join('') : ''}</div><div class="core">${core}</div></div>`;
+}
+const refreshBulbs = () => { const g = $('.bulbs'); if (g) g.innerHTML = POINTS.map(bulbSVG).join(''); };
+const bulb = d => $(`.bulb[data-a="${d % 360}"]`);
+
+// Radius, sin (vertical) and cos (horizontal) drawn for one or two angles.
+function geometry(angles, { chips = true, clicked = null, fn = null } = {}) {
+  let g = '', sx = 0, sy = 0;
+  for (const d of angles) {
+    const [x, y] = pos(d), [ex, ey] = pos(d, 91); sx += x; sy += y;
+    g += `<path class="r" d="M0 0L${ex} ${ey}"/>`;
+    if (Math.abs(x) > 1) g += `<path class="k" d="M0 0H${Math.abs(y) < 1 ? ex : x}"/>`;
+    if (Math.abs(y) > 1) g += `<path class="s" d="M${x} 0V${Math.abs(x) < 1 ? ey : y}"/>`;
+  }
+  const d = angles[0];
+  if (angles.length === 1 && d > 0) {
+    const [ax, ay] = pos(d, 17);
+    g += d === 360 ? '<circle class="arc" r="17"/>' : `<path class="arc" d="M17 0A17 17 0 ${d > 180 ? 1 : 0} 0 ${ax} ${ay}"/>`;
+  }
+  g += '<circle class="end" r="2.6"/>';
+  if (clicked !== null) { const [x, y] = pos(clicked); g += `<path class="x" d="M${x - 12} ${y - 12}l24 24m0-24l-24 24"/>`; }
+  $('.geo').innerHTML = g;
+  $$('.bulb').forEach(b => b.classList.toggle('sel', angles.some(a => a % 360 === +b.dataset.a)));
+  if (!chips) return;
+  let cx = -sx, cy = -sy, len = Math.hypot(cx, cy);
+  if (len < 1) { cx = -pos(d)[1]; cy = pos(d)[0]; len = 100; }   // opposite points: step to the side
+  const a = V[d], both = angles.length === 1 || fn === 'tan', out = [];
+  if (both || fn === 'sin') out.push(`<span class="c-sin">↕ <math><mi>sin</mi><mo>=</mo>${mlVal(a.sin)}</math></span>`);
+  if (both || fn === 'cos') out.push(`<span class="c-cos">↔ <math><mi>cos</mi><mo>=</mo>${mlVal(a.cos)}</math></span>`);
+  if (angles.length > 1 && fn === 'tan') out.length = 0, out.push(`<span class="c-tan"><math><mi>tan</mi><mo>=</mo>${mlVal(a.tan)}</math></span>`);
+  $('.lbls').innerHTML = `<div class="chip" style="${at(cx / len * 47, cy / len * 50)}">${out.join('')}</div>`
+    + angles.map(x => { const [px, py] = pos(x, 119); return `<span class="lbl" style="${at(px, py)}">${x}°</span>`; }).join('');
+}
+function toast(html, ms = 2600) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html; $('#toasts').append(t); while ($('#toasts').children.length > (innerWidth < 600 ? 1 : 2)) $('#toasts').firstChild.remove(); setTimeout(() => t.remove(), ms); }
+
+/* ============ 12. BOSSES (original characters) ============ */
+const BOSS = {
+  1: { name: 'Baron von Wedge', intro: 'I am a very acute gentleman. Prove you belong in my quadrant.', hit: ['Ow! Right in the hypotenuse!', 'My crust! My beautiful crust!', 'You take after your reference angle: sharp.', 'I felt that in all 45 of my degrees.'], miss: ['Ha! Another slice for me.', 'How obtuse of you.', 'I’m a small angle with a big appetite.'], win: 'Fine. Take my slice. I was going off anyway.', lose: 'Come back when you’re a bit more acute.' },
+  2: { name: 'Axel Crossways', intro: 'Four directions, one signpost. Lost already?', hit: ['Hey! You found my origin!', 'Straight along my axis. Rude.', 'I’m a cross, and now I am cross.', 'Zero respect. Correct, but zero respect.'], miss: ['Wrong way! They all look the same, don’t they?', 'Tan 90 sends its regards from nowhere.', 'I point, you wander. Lovely system.'], win: 'All right, all right. You know where you’re going.', lose: 'Turn left at zero. Or right. I forget.' },
+  3: { name: 'Count Minus', intro: 'Good evening. I have come for your negative signs.', hit: ['You kept your minus? How uncivilised!', 'Ack! Correct signs! They burn!', 'I shall need a smaller cape.', 'My fangs! They’ve been simplified!'], miss: ['One sign for me. Delicious.', 'Cos is negative here, and so is my mood. Was.', 'You dropped something. I ate it.'], win: 'Curses. I am reduced to my absolute value.', lose: 'Your signs were exquisite. Do bring more.' },
+  4: { name: 'Professor Undermole', intro: 'Welcome below the x-axis. Mind your head, and your sines.', hit: ['Daylight! Who let that in?', 'My tunnel! That was load-bearing!', 'Hmph. Someone has been digging.', 'Right between the quadrants!'], miss: ['It is terribly dark down here, isn’t it?', 'Sine is negative in my house. House rules.', 'I felt you go the wrong way. Through the floor.'], win: 'Very well. You may surface with honours.', lose: 'Stay a while. We have worms.' },
+  5: { name: 'The Great Revolvo', intro: 'The whole wheel, every angle, no safety rail. Hop on.', hit: ['My spokes! Do you know what spokes cost?', 'I’m getting dizzy, and I am a wheel!', 'That one went full circle.', 'Stop turning me! That’s my job!'], miss: ['Round and round you go!', 'You missed your cabin. Next one in 2π.', 'I’ve seen that mistake come around before.'], win: 'Lights on, then. The wheel is yours.', lose: 'The ride is over. The queue is over there.' }
+};
+function bossSVG(id, mood = 'idle') {
+  const ink = '#1c2b33', eye = (x, y, r = 8) => mood === 'hit' ? `<path d="M${x - 6} ${y - 6}l12 12m0-12l-12 12" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`
+    : `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${ink}" stroke-width="2.5"/><circle cx="${x + 2}" cy="${y + (mood === 'gloat' ? -2 : 2)}" r="${r * .45}" fill="${ink}"/>`;
+  const mouth = (x, y, w = 13) => mood === 'gloat' ? `<path d="M${x - w} ${y - 3}Q${x} ${y + 19} ${x + w} ${y - 3}Z" fill="${ink}"/>` : mood === 'hit' ? `<ellipse cx="${x}" cy="${y + 3}" rx="6" ry="8" fill="${ink}"/>` : `<path d="M${x - w} ${y}Q${x} ${y + 9} ${x + w} ${y}" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const st = `stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"`;
+  const art = {
+    1: `<path d="M60 112L15 44Q60 16 105 44Z" fill="#f7bd3f" ${st}/><path d="M12 46Q60 14 108 46L102 56Q60 28 18 56Z" fill="#c9743a" ${st}/><path d="M41 25l3-22h32l3 22M31 27h58" fill="#4d86a8" ${st} stroke-linecap="round"/>${eye(47, 60)}${eye(73, 60)}<circle cx="73" cy="60" r="12.5" fill="none" stroke="#7a4a10" stroke-width="3"/><path d="M85 64q7 14 2 26" fill="none" stroke="#7a4a10" stroke-width="2"/>${mouth(60, 80, 9)}`,
+    2: `<path d="M60 3l16 17h-7v27h28v-8l17 17-17 17v-8H71v44H49V65H23v8L6 56l17-17v8h28V20h-7z" fill="#5fb6d6" ${st}/><circle cx="60" cy="56" r="26" fill="#8fd3ea" ${st}/>${eye(50, 51)}${eye(71, 51)}${mouth(60, 67, 10)}<path d="M46 88l14 7 14-7v16l-14-7-14 7z" fill="#e4573d" ${st}/>`,
+    3: `<path d="M60 26Q36 20 6 46q15 2 13 18 12-2 17 14l6 30h36l6-30q5-16 17-14-2-16 13-18Q84 20 60 26z" fill="#7a3b78" ${st}/><path d="M36 32l4-24 15 15M84 32L80 8 65 23" fill="#7a3b78" ${st}/><ellipse cx="60" cy="54" rx="29" ry="31" fill="#e8d3e6" ${st}/><path d="M39 38h16M65 38h16" stroke="${ink}" stroke-width="6"/>${eye(48, 52, 7)}${eye(72, 52, 7)}${mouth(60, 69)}<path d="M51 71l3 8 3-7M63 72l3 7 3-8" fill="#fff" stroke="${ink}" stroke-width="1.8"/>`,
+    4: `<path d="M20 112Q14 34 60 32t40 80z" fill="#8a6a55" ${st}/><path d="M27 44Q30 12 60 12t33 32z" fill="#f7bd3f" ${st}/><path d="M22 45h76" ${st} stroke-linecap="round"/><circle cx="60" cy="27" r="8" fill="#fff6c9" ${st}/>${eye(44, 60, 7)}${eye(76, 60, 7)}<path d="M37 60a7 7 0 0 0 14 0zM69 60" fill="none"/><ellipse cx="60" cy="74" rx="13" ry="9" fill="#ee9aa2" ${st}/>${mouth(60, 90, 11)}<path d="M4 112q9-14 20-5 6-11 18-3 9-8 18 1 9-9 18-1 12-8 18 3 11-9 20 5z" fill="#54402f" ${st}/>`,
+    5: `<path d="M34 114l26-52 26 52" fill="none" ${st} stroke-width="7"/><circle cx="60" cy="62" r="42" fill="#e4573d" ${st}/><path d="M60 20v84M18 62h84M30 32l60 60M90 32l-60 60" stroke="#fff6df" stroke-width="4"/><circle cx="60" cy="62" r="29" fill="#fbe6c4" ${st}/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const [x, y] = pos(a, 42); return `<circle cx="${60 + x}" cy="${62 + y}" r="6" fill="#ffca4b" stroke="${ink}" stroke-width="2.5"/>`; }).join('')}<path d="M42 22V2h36v20M34 22h52" fill="#4d86a8" ${st} stroke-linecap="round"/><path d="M42 16h36" stroke="#e4573d" stroke-width="5"/>${eye(50, 55, 7)}${eye(71, 55, 7)}<path d="M60 69q-10-7-20 3 12 6 20-1 8 7 20 1-10-10-20-3z" fill="${ink}"/>${mouth(60, 78, 7)}`
+  }[id];
+  return `<svg viewBox="0 0 120 118" aria-hidden="true">${art}</svg>`;
+}
+
+/* ============ 13. HOME ============ */
+function home() {
+  stopSession();
+  document.body.className = document.body.classList.contains('touch') ? 'touch' : '';
+  const w = nextWorld(), ri = rankIdx(S.xp), lo = RANKS[ri][0], hi = RANKS[ri + 1], today = S.daily.scores[dayStr()], st = streakNow();
+  const worlds = [1, 2, 3, 4, 5].map(i => {
+    const n = S.world[i].length, pc = Math.round(accuracy(i) * 100), lit = WORLDS[i].angles.filter(isLit).length;
+    return `<div class="card world${i === w ? ' next' : ''}"><button class="go" data-world="${i}"><span class="t"><b>${i}. ${WORLDS[i].name}</b><small>${lit} of ${WORLDS[i].angles.length} lit${n ? `, ${pc}% of last ${n}` : ''}</small>${i === w ? '<small class="tag">Recommended next</small>' : worldDone(i) ? '<small class="tag">✓ 90% reached</small>' : ''}</span></button>
+    <button class="fight" data-boss="${i}" aria-label="Fight the boss of world ${i}, ${BOSS[i].name}">${bossSVG(i, S.bosses[i] ? 'hit' : 'idle')}<span>${S.bosses[i] ? '✓ Beaten' : 'Boss'}</span></button></div>`;
+  }).join('');
+  const ticket = (go, t, sub, stub, cls = '') => `<button class="card ticket ${cls}" data-go="${go}"><span class="t"><b>${t}</b><small>${sub}</small></span><span class="stub">${stub}</span></button>`;
+  app.innerHTML = `<header><div class="brand grow">Big Wheel<small>The unit circle, by heart</small></div>
+  <button class="rank" data-go="progress" aria-label="Rank ${RANKS[ri][1]}, ${S.xp} XP. Open progress"><b>${RANKS[ri][1]}</b>${S.xp}${hi ? ` / ${hi[0]}` : ''} XP<span class="bar" style="display:block"><i style="width:${hi ? (S.xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span></button>${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
+  <main class="home"><section class="col worlds"><h2>Worlds</h2>${worlds}</section>
+  <section class="mid"><h1 class="sr">Big Wheel: learn the unit circle by heart</h1>${ringHTML({ labels: true, cls: 'map', core: `<div class="count">${litCount()}<span> of 17 lit</span></div><p>${litCount() === 17 ? 'The whole wheel is glowing.' : litCount() ? 'Keep going, light them all.' : 'Light every angle on the wheel.'}</p><button class="btn play" data-world="${w}">Play</button><small>World ${w}: ${WORLDS[w].name}</small>` })}
+  <div class="legend"><span>${mini(0)}dark</span><span>${mini(3)}3 of 5 facts known</span><span>${mini(5)}lit</span><span>${mini(6)}lit, needs a refresh</span></div></section>
+  <section class="col modes"><h2>Modes</h2>
+  ${ticket('daily', 'Daily challenge', today !== undefined ? `Done today: ${today} out of 10` : '10 questions, the same set all day', st + '<br><small>day' + (st === 1 ? '' : 's') + '</small>', 'daily')}
+  ${ticket('learn', 'Learn', 'Explore the circle and its tricks', '17')}
+  ${ticket('practice', 'Practice', 'Endless. No timer, no lives', '∞')}
+  ${ticket('speed', 'Speed run', S.best.speed ? `Personal best: ${S.best.speed}` : 'As many as you can', '60 s')}
+  ${ticket('exam', 'Exam', S.best.exam !== null ? `Best: ${S.best.exam} out of 20` : '6 minutes, no help', '20')}
+  ${ticket('progress', 'Progress', 'Every fact, ranks and achievements', Object.keys(S.ach).length + '/' + Object.keys(ACH).length)}</section></main>`;
+  $('.play').focus({ preventScroll: true });
+}
+const mini = n => `<svg viewBox="-10 -10 20 20" aria-hidden="true"><g class="bulb${n >= 5 ? ' lit' : ''}${n === 6 ? ' fade' : ''}">${bulbInner(n >= 5 ? 0 : n).replace(/<circle class="halo".*?\/>/, '')}</g></svg>`;
+
+/* ============ 14. SESSIONS ============ */
+let inp = null;
+function stopSession() { if (G) { clearInterval(G.tick); clearTimeout(G.wait); } G = null; inp = null; $('#toasts').innerHTML = ''; }
+const HOLD = 420;
+function start(mode, opt = {}) {
+  stopSession();
+  G = { mode, opt, i: 0, combo: 0, bestCombo: 0, ok: 0, done: 0, xp: 0, misses: [], cursor: null, quiet: mode === 'exam' };
+  const all = ALL_KEYS.filter(enabled);
+  if (mode === 'world') { G.w = opt.w; G.told = worldDone(opt.w); G.deck = newDeck(worldKeys(opt.w)); G.name = `World ${opt.w}: ${WORLDS[opt.w].name}`; }
+  if (mode === 'boss') { G.w = opt.w; G.deck = newDeck(worldKeys(opt.w), { boss: true }); G.total = 10; G.lives = 3; G.name = BOSS[opt.w].name; G.line = BOSS[opt.w].intro; }
+  if (mode === 'practice') { const keys = opt.angle === undefined ? all : ALL_KEYS.filter(k => enabled(k) && anglesOf(k).includes(opt.angle)); G.deck = newDeck(keys.length ? keys : all); G.name = opt.angle === undefined ? 'Practice' : `Practice: ${opt.angle}°`; }
+  if (mode === 'drill') { const goal = {}; opt.keys.forEach(k => goal[k] = 2); G.deck = newDeck(opt.keys, { goal }); G.name = 'Fixing mistakes'; }
+  if (mode === 'speed') { G.deck = newDeck(all); G.name = 'Speed run'; G.limit = 60000; }
+  if (mode === 'daily') { G.keys = dailyKeys(dayStr()); G.day = dayStr(); G.total = 10; G.name = 'Daily challenge'; }
+  if (mode === 'exam') { G.keys = sampleSet(20, Math.random, t => S.set.types[t]); G.total = 20; G.name = 'Exam'; G.limit = 360000; }
+  playScreen();
+  if (mode === 'exam') startClock();
+  next();
+}
+function startClock() {
+  if (G.end || !G.limit) return;
+  G.t0 = Date.now(); G.end = G.t0 + G.limit;
+  G.tick = setInterval(() => { if (Date.now() >= G.end) finish(true); else head(); }, 200);
+}
+function playScreen() {
+  document.body.classList.add('playing');
+  const digit = d => `<button class="digit" data-k="${d}">${d}</button>`;
+  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Leave and go home">${ICON.back}</button><div class="title grow"></div><div class="stat"></div>${G.quiet ? '' : muteBtn()}</header>
+  <main class="${G.mode === 'boss' ? 'hasboss' : ''}"><div class="stage">${G.mode === 'boss' ? '<div class="boss"></div>' : ''}${ringHTML({ core: '<div class="question"><div class="fit"></div></div>' })}
+  <div class="console"><div class="entry"><input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-label="Your answer"><button class="btn" data-do="check">Check</button></div>
+  <div class="note"></div><div class="keys">${[1, 2, 3].map(digit).join('')}<button data-k="√" aria-label="square root">√</button><button data-k="π" aria-label="pi">π</button>${[4, 5, 6].map(digit).join('')}<button data-k="/" aria-label="fraction bar">/</button><button data-k="−" aria-label="minus">−</button>${[7, 8, 9].map(digit).join('')}<button data-k="," aria-label="comma">,</button><button class="digit" data-k="back" aria-label="delete">⌫</button>${digit(0)}<button class="word" data-k="undefined">undefined</button>${G.quiet ? '' : '<button class="word hintbtn" data-do="hint">Hint</button>'}</div><div class="fb" hidden></div></div></div></main>`;
+  inp = $('#in');
+  if (document.body.classList.contains('touch')) inp.inputMode = 'none';
+  inp.addEventListener('input', () => { if (G.phase === 'ask') { if (!G.quiet && G.mode !== 'speed') $('.note').textContent = ''; draw(); if (G.mode === 'speed') startClock(); } });
+  inp.addEventListener('beforeinput', e => { if (G.phase === 'ok') next(); else if (G.phase !== 'ask' || G.q.click) e.preventDefault(); });
+  inp.addEventListener('keydown', onKey);
+  inp.addEventListener('blur', e => { if (!e.relatedTarget) setTimeout(() => { if (inp && !dlg.open && document.activeElement === document.body) inp.focus({ preventScroll: true }); }, 0); });
+  if (G.mode === 'boss') boss('idle');
+}
+function onKey(e) {
+  if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) act(); return; }
+  if (e.key === '?') { e.preventDefault(); showHint(); return; }
+  // typing never waits for an effect: the "beforeinput" handler moves on first, then the character lands
+  if (G.phase === 'ask' && G.q.click) {
+    const step = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key];
+    if (step) { e.preventDefault(); const i = G.cursor === null ? (step > 0 ? -1 : 0) : POINTS.indexOf(G.cursor); G.cursor = POINTS[(i + step + 16) % 16]; $$('.bulb').forEach(b => b.classList.toggle('cursor', +b.dataset.a === G.cursor)); }
+  }
+}
+function insert(k) {
+  if (!inp) return;
+  if (G.phase === 'ok') next();
+  if (!G || G.phase !== 'ask' || G.q.click) return;
+  const a = inp.selectionStart, b = inp.selectionEnd, v = inp.value;
+  if (k === 'back') { const s = a === b ? Math.max(0, a - 1) : a; inp.value = v.slice(0, s) + v.slice(b); inp.setSelectionRange(s, s); }
+  else if (k === 'undefined') inp.value = k;
+  else { inp.value = v.slice(0, a) + k + v.slice(b); inp.setSelectionRange(a + k.length, a + k.length); }
+  inp.dispatchEvent(new Event('input'));
+}
+function head() {
+  const left = G.limit ? Math.max(0, Math.ceil(((G.end || Date.now() + G.limit) - Date.now()) / 1000)) : 0, clock = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  let sub = '', stat = '';
+  const combo = G.combo ? `<small>${G.combo} in a row</small>` : '<small>combo</small>';
+  if (G.mode === 'world') { const a = S.world[G.w]; sub = `<span class="pips" role="img" aria-label="${a.filter(Boolean).length} correct of the last ${a.length}">${Array.from({ length: 20 }, (_, i) => `<i class="${i < a.length ? (a[i] ? 'y' : 'n') : ''}"></i>`).join('')}</span>`; }
+  if (G.mode === 'practice') sub = `${G.ok} right of ${G.done}`;
+  if (G.mode === 'drill') sub = `${goalLeft(G.deck)} left to fix`;
+  if (G.total) sub = `Question ${Math.min(G.i, G.total)} of ${G.total}`;
+  if (G.mode === 'speed') sub = G.end ? `Best: ${S.best.speed}` : 'The clock starts when you do';
+  if (G.mode === 'boss') sub += ` <span class="lives" role="img" aria-label="${G.lives} lives left">${[0, 1, 2].map(i => ICON.life(i < G.lives)).join('')}</span>`;
+  stat = G.limit ? `${clock}<small>${G.mode === 'speed' ? G.ok + ' correct' : 'left'}</small>` : `×${multiplier(G.combo)}${combo}`;
+  const T = `${esc(G.name)}<small>${sub}</small>`;
+  if (G.headT !== T) $('.title').innerHTML = G.headT = T;
+  if (G.headS !== stat) $('.stat').innerHTML = G.headS = stat;
+}
+function boss(mood) {
+  const b = $('.boss'); if (!b) return;
+  b.className = 'boss ' + mood;
+  b.innerHTML = `${bossSVG(G.w, mood)}<div><div class="bub">${G.line}</div><div class="hp" role="img" aria-label="Boss health ${10 - G.ok} of 10">${Array.from({ length: 10 }, (_, i) => `<i class="${i < 10 - G.ok ? '' : 'off'}"></i>`).join('')}</div></div>`;
+}
+const pickLine = a => { const rest = a.filter(x => x !== G.line); return rest[randInt(0, rest.length - 1)]; };
+
+function next() {
+  clearTimeout(G.wait);
+  if (G.mode === 'boss' && G.lives <= 0) return finish();
+  if (G.mode === 'drill' && goalLeft(G.deck) === 0) return finish();
+  if (G.total && G.i >= G.total) return finish();
+  const key = G.keys ? G.keys[G.i] : deckNext(G.deck);
+  G.i++; G.q = makeQ(key); G.phase = 'ask'; G.hinted = false; G.cursor = null;
+  const main = $('.stage'); main.classList.remove('right');
+  $$('.xp').forEach(x => x.remove());
+  $('.geo').innerHTML = ''; $('.lbls').innerHTML = ''; $('.question').hidden = false;
+  refreshBulbs(); rim();
+  if (G.q.kind === 'pa' || G.q.kind === 'pc') { bulb(G.q.angles[0]).classList.add('target'); const [a, b] = pos(G.q.angles[0], 89), [c, d] = pos(G.q.angles[0], 76); $('.geo').innerHTML = `<path class="r" d="M${a} ${b}L${c} ${d}"/>`; }
+  $('.ring').classList.toggle('clicky', !!G.q.click); $('.ring').classList.toggle('solo', G.q.kind === 'pa' || G.q.kind === 'pc'); inp.classList.remove('idle'); $('.entry').classList.remove('nudge');
+  $('.fb').hidden = true; $('.keys').hidden = false; $('.note').hidden = false;
+  if (!(G.mode === 'speed' && G.strip)) $('.note').textContent = ''; G.strip = false;
+  $('[data-do=check]').textContent = 'Check';
+  inp.value = ''; inp.placeholder = G.q.click ? (touchQ.matches ? 'Tap the point on the wheel' : 'Click the wheel, or use the arrow keys') : ({ pair: '(cos, sin)', set: 'separate with commas' }[G.q.expect.kind] || 'Type your answer');
+  draw(); head(); inp.focus({ preventScroll: true });
+}
+function draw() {
+  const box = $('.fit'); box.style.transform = '';
+  box.innerHTML = questionHTML(G.q, G.q.click ? '' : preview(G.q.expect, inp.value));
+  fit(box);
+}
+function fit(box) {
+  const ring = $('.ring').clientWidth, need = Math.max(...[...box.querySelectorAll('math')].map(x => x.getBoundingClientRect().width), 1), h = box.scrollHeight;
+  const k = Math.min(1, ring * 0.72 / need, ring * 0.62 / h);
+  if (k < 1) box.style.transform = `scale(${k.toFixed(3)})`;
+}
+const rim = () => $$('.dot').forEach((d, i) => d.classList.toggle('on', !G.quiet && i < G.combo));
+function note(html) { $('.note').innerHTML = html; live.textContent = $('.note').textContent; }
+function showHint() {
+  if (!G || G.quiet || G.phase !== 'ask') return;
+  if (!G.hinted) sound('hint');
+  G.hinted = true; note(hint(G.q)); inp.focus({ preventScroll: true });
+}
+function act() {
+  if (G.phase !== 'ask') return next();
+  if (G.q.click) { if (G.cursor !== null) return clickPoint(G.cursor); return; }
+  let r = check(G.q.expect, inp.value);
+  if (r.verdict === 'empty') return;
+  if (G.quiet && /decimal/.test(r.verdict)) r.msg = 'Write it exactly, without decimals.';
+  if (r.verdict === 'decimal' || r.verdict === 'unit' || r.verdict === 'unreadable') {
+    note(r.msg); sound('nudge');
+    const e = $('.entry'); e.classList.remove('nudge'); void e.offsetWidth; e.classList.add('nudge');
+    return;
+  }
+  // in the exam a decimal must not reveal whether it was right
+  if (G.quiet && r.verdict === 'wrong' && /\d*\.\d/.test(inp.value)) return note('Write it exactly, without decimals.');
+  judge(r.verdict === 'right', r, inp.value);
+}
+function clickPoint(d) {
+  if (!G || G.phase !== 'ask' || !G.q.click) return;
+  if (G.mode === 'speed') startClock();
+  judge(d === G.q.expect.d, { clicked: d }, `${d}°`);
+}
+function judge(right, r, typed) {
+  const q = G.q, rank0 = rankIdx(S.xp);
+  G.done++;
+  const lit = learn(q, right, G.hinted, r.missing);
+  if (G.deck) deckResult(G.deck, q.key, right);
+  if (G.mode === 'world' || G.mode === 'boss') { S.world[G.w] = [...S.world[G.w], right].slice(-20); }
+  let won = trackSkills(q, right, G.hinted), gain = 0;
+  if (right) {
+    G.ok++; if (!G.hinted) G.combo++;
+    G.bestCombo = Math.max(G.bestCombo, G.combo);
+    gain = G.quiet ? 10 : (G.hinted ? 4 : (q.kind === 'rv' || q.kind === 'pc' ? 15 : 10)) * multiplier(G.combo);
+    S.xp += gain; G.xp += gain;
+  } else { G.combo = 0; G.misses.push({ key: q.key, typed, clicked: r.clicked, partial: r.partial }); }
+  award(won); save();
+  if (!G.quiet) {
+    lit.forEach(d => toast(`<b>${d}° is lit!</b> ${litCount()} of 17`));
+    if (rankIdx(S.xp) > rank0) toast(`New rank: <b>${RANKS[rankIdx(S.xp)][1]}</b>`);
+    if (G.mode === 'world' && !G.told && worldDone(G.w)) { G.told = true; toast(`<b>90% reached!</b> ${nextWorld() !== G.w ? 'Next up: world ' + nextWorld() : 'The boss is waiting'}`, 3500); }
+  }
+  if (G.quiet) return next();
+  head(); rim();
+  live.textContent = right ? 'Correct' : '';
+  if (G.mode === 'boss') { if (!right) G.lives--; G.line = pickLine(right ? BOSS[G.w].hit : BOSS[G.w].miss); boss(right ? 'hit' : 'gloat'); head(); }
+  if (right) {
+    G.phase = 'ok';
+    sound(lit.length ? 'lit' : G.mode === 'boss' ? 'hit' : 'right', G.combo);
+    refreshBulbs(); q.angles.forEach(d => { const b = bulb(d); b.classList.remove('target'); b.classList.add('pop'); });
+    $('.stage').classList.add('right');
+    $('.ring').insertAdjacentHTML('beforeend', `<div class="xp">✓ +${gain}${multiplier(G.combo) > 1 && !G.hinted ? ` (×${multiplier(G.combo)})` : ''}</div>`);
+    $('.note').textContent = '';
+    G.wait = setTimeout(next, G.mode === 'speed' ? 180 : HOLD);
+    return;
+  }
+  sound('wrong');
+  if (G.mode === 'speed') { const s = `${solved(q)}`; G.strip = true; next(); $('.note').innerHTML = 'Last one: ' + s; return; }
+  G.phase = 'fb';
+  refreshBulbs(); $('.question').hidden = true; $('.ring').classList.remove('solo');
+  geometry(q.angles, { fn: q.fn, clicked: r.clicked === undefined ? null : r.clicked });
+  $('.keys').hidden = true; $('.note').hidden = true;
+  const fb = $('.fb'); fb.hidden = false;
+  fb.innerHTML = `<div class="ans"><b>${r.partial ? 'Not all of them.' : 'Not quite.'}</b> ${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid({ typed, clicked: r.clicked, key: q.key })}</p>`;
+  live.textContent = fb.textContent;
+  $('[data-do=check]').textContent = 'Next';
+  inp.value = ''; inp.placeholder = touchQ.matches ? 'Tap Next to go on' : 'Press Enter for the next one'; inp.classList.add('idle'); inp.focus({ preventScroll: true });
+}
+const youSaid = x => x.typed === undefined ? 'Not answered in time.' : x.clicked !== undefined ? `You clicked ${x.clicked}°.` : `You wrote <math>${preview(makeQ(x.key).expect, x.typed)}</math>`;
+function solved(q) {                                           // the whole equation in one line
+  if (q.kind === 'pa') return `The lit point is <math>${angleML(q.angles[0], 'd')}<mo>=</mo>${angleML(q.angles[0], 'r')}</math>`;
+  if (q.kind === 'pc') return `<math>${answerML(q)}</math> at ${q.angles[0]}°`;
+  if (q.kind === 'ck') { const d = q.angles[0]; return `<math>${angleML(d, 'd')}<mo>=</mo>${angleML(d, 'r')}</math>`; }
+  if (q.kind === 'rv') return `<math><mi class="c-${q.fn}">${q.fn}</mi><mspace width=".2em"></mspace><mi>x</mi>${q.val === 'undefined' ? '<mspace width=".25em"></mspace><mtext>undefined</mtext>' : `<mo>=</mo>${mlVal(q.val)}`}</math> at <math><mi>x</mi><mo>=</mo>${answerML(q)}</math>`;
+  return questionHTML(q, answerML(q)).replace(/<small>.*?<\/small>/, '').replace(' displaystyle="true"', '');
+}
+function award(ids) {
+  for (const id of ids) if (!S.ach[id]) { S.ach[id] = dayStr(); const say = () => toast(`Achievement: <b>${ACH[id][0]}</b><br>${ACH[id][1]}`, 4000); if (G && G.quiet) (G.later = G.later || []).push(say); else say(); }
+}
+
+/* ============ 15. RESULTS ============ */
+function finish(timeUp) {
+  const g = G; clearInterval(g.tick); clearTimeout(g.wait);
+  let title = '', score = '', line = '', art = '', again = g.mode, extra = '', snd = 'win';
+  if (g.mode === 'exam') {
+    if (timeUp) for (let i = g.done; i < 20; i++) g.misses.push({ key: g.keys[i] });
+    const t = Math.min(360, Math.round((Date.now() - g.t0) / 1000)), old = S.best.exam;
+    title = 'Exam result'; score = `${g.ok}/20`;
+    line = `${g.ok * 5}% in ${Math.floor(t / 60)} min ${t % 60} s${timeUp ? '. Time ran out' : ''}. ${old === null || g.ok > old ? 'That is your best exam so far.' : `Your best is ${old}.`}`;
+    S.best.exam = Math.max(old || 0, g.ok); if (g.ok === 20) award(['exam']);
+    if (g.ok < 14) snd = 'lose';
+  }
+  if (g.mode === 'speed') {
+    const old = S.best.speed; title = 'Time!'; score = g.ok; S.best.speed = Math.max(old, g.ok);
+    line = g.ok > old ? `New personal best${old ? `, up from ${old}` : ''}.` : `Your best is ${old}.`; if (g.ok >= 20) award(['speed']);
+  }
+  if (g.mode === 'daily') {
+    const D = S.daily, first = D.scores[g.day] === undefined;
+    if (first) { D.streak = D.last === yesterday() ? D.streak + 1 : 1; D.last = g.day; }
+    D.scores[g.day] = Math.max(D.scores[g.day] || 0, g.ok);
+    for (const k of Object.keys(D.scores).sort().slice(0, -60)) delete D.scores[k];
+    title = 'Daily challenge done'; score = `${g.ok}/10`; line = `Day streak: ${D.streak}. A new set arrives at midnight.`;
+  }
+  if (g.mode === 'boss') {
+    const B = BOSS[g.w], win = g.lives > 0; art = bossSVG(g.w, win ? 'hit' : 'gloat'); snd = win ? 'win' : 'lose';
+    title = win ? `${B.name} is beaten!` : `${B.name} wins this one`; score = `${g.ok}/${g.done}`; line = `“${win ? B.win : B.lose}”`;
+    if (win) { S.bosses[g.w] = (S.bosses[g.w] || 0) + 1; S.xp += 50; g.xp += 50; if (g.lives === 3) award(['boss']); }
+    if (win && g.w < 5) extra = `<button class="btn ghost" data-world="${g.w + 1}">World ${g.w + 1}: ${WORLDS[g.w + 1].name}</button>`;
+  }
+  if (g.mode === 'drill') { title = 'All fixed'; score = g.opt.keys.length; line = `${g.opt.keys.length === 1 ? 'That mistake is' : 'Those mistakes are'} answered right twice in a row.`; again = ''; }
+  save();
+  const w = g.w, opt = g.opt, keys = [...new Set(g.misses.map(x => x.key))];
+  stopSession(); document.body.classList.remove('playing');
+  sound(snd); (g.later || []).forEach(f => f());
+  const seen = new Set(), rows = g.misses.filter(x => !seen.has(x.key) && seen.add(x.key)).map(x => { const q = makeQ(x.key); return `<div class="miss"><div class="eq">${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid(x)}</p></div>`; }).join('');
+  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="grow"></div>${muteBtn()}</header><main class="page"><div class="big">${art}<h1>${title}</h1><div class="score">${score}</div><p>${line}</p><p>+${g.xp} XP${g.bestCombo > 2 && g.mode !== 'exam' ? `, best combo ${g.bestCombo}` : ''}</p></div>
+  <div class="row">${g.mode !== 'drill' && keys.length ? '<button class="btn" id="fix">Practise my mistakes</button>' : ''}${again ? `<button class="btn ${keys.length ? 'ghost' : ''}" id="again">${g.mode === 'boss' && g.lives <= 0 ? 'Rematch' : 'Go again'}</button>` : ''}${extra}<button class="btn ${again || keys.length && g.mode !== 'drill' ? 'ghost' : ''}" data-do="leave">Back to the wheel</button></div>
+  ${rows && g.mode !== 'drill' ? `<h2>${keys.length === 1 ? 'Your mistake' : `Your ${keys.length} mistakes`}</h2>${rows}` : ''}</main>`;
+  if ($('#fix')) $('#fix').onclick = () => start('drill', { keys });
+  if ($('#again')) $('#again').onclick = () => start(g.mode, { ...opt, w });
+  scrollTo(0, 0); $('.row .btn').focus({ preventScroll: true });
+}
+
+/* ============ 16. LEARN ============ */
+let L = { d: 30, hide: false, open: new Set() };
+function learnScreen(d) {
+  stopSession(); document.body.classList.remove('playing');
+  if (d !== undefined) L.d = d; L.open = new Set();
+  const f = s => m(s);
+  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="title grow">Learn<small>${touchQ.matches ? 'Tap a point on the circle' : 'Click a point, or use the arrow keys'}</small></div>${muteBtn()}</header>
+  <main><div class="learn"><div class="ringbox">${ringHTML({ labels: true, axes: true, cls: 'clicky' })}</div><div class="panel"></div></div>
+  <div class="tricks"><section class="trick"><h3>One pattern: √1/2, √2/2, √3/2</h3><table><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr><tr><th class="c-sin">sin</th><td>${f('√1/2')}</td><td>${f('√2/2')}</td><td>${f('√3/2')}</td></tr><tr><th class="c-cos">cos</th><td>${f('√3/2')}</td><td>${f('√2/2')}</td><td>${f('√1/2')}</td></tr></table><p>Count 1, 2, 3 under the root for sin. Read it backwards for cos. And ${f('√1/2')} is just ${f('1/2')}.</p></section>
+  <section class="trick"><h3>Signs by quadrant</h3><div class="signs"><div><b>Quadrant 2</b><br>only <b class="c-sin">sin</b> +</div><div><b>Quadrant 1</b><br>all +</div><div><b>Quadrant 3</b><br>only <b class="c-tan">tan</b> +</div><div><b>Quadrant 4</b><br>only <b class="c-cos">cos</b> +</div></div><p>sin is height, so it is positive above the x-axis. cos is left or right, so it is positive on the right.</p></section>
+  <section class="trick"><h3>tan = sin ÷ cos</h3><p>At 30°: ${f('(1/2)/(√3/2)')} = ${f('1/√3')} = ${f('√3/3')}</p><p>At 45° they are equal, so tan is 1. At 90° and 270° cos is 0, so tan is undefined.</p></section></div></main>`;
+  learnPaint(); scrollTo(0, 0);
+}
+function learnPaint() {
+  const a = V[L.d], hid = k => L.hide && !L.open.has(k);
+  geometry([L.d], { chips: false });
+  const rows = [['deg', 'Degrees', `${a.d}°`], ['rad', 'Radians', m(a.rad)], ['sin', '<i class="c-sin" style="font-style:normal">↕ sin</i>', m(a.sin)], ['cos', '<i class="c-cos" style="font-style:normal">↔ cos</i>', m(a.cos)], ['tan', '<i class="c-tan" style="font-style:normal">tan</i>', m(a.tan)], ['pt', 'Point', `<math><mo>(</mo>${mlVal(a.cos)}<mo>,</mo><mspace width=".25em"></mspace>${mlVal(a.sin)}<mo>)</mo></math>`]];
+  $('.panel').innerHTML = `<label class="switch"><input type="checkbox" id="hide" ${L.hide ? 'checked' : ''}><span>Hide values<small>Recall first, then click to check</small></span></label>
+  <div class="facts">${rows.map(([k, n, v]) => hid(k) ? `<button data-open="${k}"><b>${n}</b><em>Show</em></button>` : `<div><b>${n}</b><span>${v}</span></div>`).join('')}</div>
+  <div class="row" style="justify-content:flex-start;margin:0">${L.d % 360 === 0 ? `<button class="btn ghost" data-twin>Show ${L.d ? '0' : '360'}° instead</button>` : ''}<button class="btn" data-drill="${L.d}">Practise ${L.hide && !L.open.has('deg') ? 'this angle' : L.d + '°'}</button></div>`;
+  $$('.lbls .lbl').forEach(x => x.hidden = L.hide);
+  $('#hide').onchange = e => { L.hide = e.target.checked; L.open.clear(); learnPaint(); $('#hide').focus(); };
+}
+
+/* ============ 17. PROGRESS AND SETTINGS ============ */
+function progress() {
+  stopSession(); document.body.classList.remove('playing');
+  const ri = rankIdx(S.xp), nx = RANKS[ri + 1], names = { rad: 'radians', sin: 'sin', cos: 'cos', tan: 'tan', place: 'position' };
+  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="title grow">Progress</div>${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
+  <main class="page"><div class="big"><h1>${RANKS[ri][1]}</h1><p>${S.xp} XP. ${nx ? `${nx[0] - S.xp} more until ${nx[1]}.` : 'There is no higher rank.'}</p></div>
+  <h2>What you know, angle by angle</h2><p style="color:var(--mute);margin:0 0 10px">Two right answers without a hint make a fact solid (✓). Five solid facts light the angle.</p>
+  <div class="heatwrap"><table class="heat"><tr><th>Angle</th>${FACTS.map(f => `<th>${names[f]}</th>`).join('')}<th>Lit</th></tr>${ANGLES.map(d => `<tr><th>${d}°</th>${FACTS.map(f => { const n = factN(d, f); return `<td class="${n >= 2 ? 'ok' : 'no'}">${n >= 2 ? '✓' : n + '/2'}</td>`; }).join('')}<td>${isLit(d) ? (solidCount(d) < 5 ? '☆' : '★') : '·'}</td></tr>`).join('')}</table></div>
+  <h2>Achievements</h2><div class="ach">${Object.entries(ACH).map(([k, [n, t]]) => `<div class="${S.ach[k] ? 'got' : ''}"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.5"/><path d="${STAR}"/></svg><span><b>${n}${S.ach[k] ? ' ✓' : ''}</b><small>${t}</small></span></div>`).join('')}</div>
+  <h2>Ranks</h2><p style="line-height:1.9">${RANKS.map(([x, n], i) => i === ri ? `<b>${n}</b>` : i < ri ? `${n} ✓` : `<span style="color:var(--mute)">${n} (${x})</span>`).join(', ')}</p>
+  <div class="row"><button class="btn ghost" data-do="reset">Reset progress</button></div></main>`;
+  scrollTo(0, 0);
+}
+function settings() {
+  const paint = () => {
+    dlg.innerHTML = `<h2>Settings</h2><h3>Question types</h3>${[1, 2, 3, 4, 5, 6].map(t => `<label class="switch"><input type="checkbox" data-type="${t}" ${S.set.types[t] ? 'checked' : ''}><span>${TYPE_NAMES[t]}<small>${TYPE_EXAMPLES[t]}</small></span></label>`).join('')}<p class="typenote">Used everywhere except the daily challenge. An angle needs all its facts to light up, so switch them all on for the full wheel.</p>
+    <h3>Appearance</h3><div class="seg">${['auto', 'light', 'dark'].map(t => `<button data-theme="${t}" aria-pressed="${S.set.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" data-do="reset">Reset progress</button><button class="btn" data-do="close">Done</button></div>`;
+    $$('[data-type]', dlg).forEach(c => c.onchange = () => {
+      const t = c.dataset.type; S.set.types[t] = c.checked;
+      if (!Object.values(S.set.types).some(Boolean)) { S.set.types[t] = true; c.checked = true; $('.typenote', dlg).textContent = 'At least one type has to stay on.'; }
+      save();
+    });
+    $$('button[data-theme]', dlg).forEach(b => b.onclick = () => { S.set.theme = b.dataset.theme; save(); theme(); paint(); $(`button[data-theme=${S.set.theme}]`, dlg).focus(); });
+  };
+  paint(); if (!dlg.open) dlg.showModal();
+}
+function askReset() {
+  dlg.innerHTML = `<h2>Reset all progress?</h2><p>This turns off every light and deletes your XP, bests, streak and achievements. It can’t be undone.</p><div class="row"><button class="btn ghost" data-do="close" autofocus>Keep my progress</button><button class="btn danger" id="wipe">Reset everything</button></div>`;
+  if (!dlg.open) dlg.showModal();
+  $('#wipe').onclick = () => { const keep = S.set; S = fresh(); S.set = keep; save(); dlg.close(); home(); toast('Progress reset. The wheel is dark again.'); };
+}
+function theme() {
+  const t = S.set.theme;
+  document.documentElement.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+}
+
+/* ============ 18. EVENTS ============ */
+const DO = {
+  mute(b) { S.set.mute = !S.set.mute; save(); b.outerHTML = muteBtn(); if (inp) inp.focus({ preventScroll: true }); else $('[data-do=mute]').focus(); sound('right', 2); },
+  settings, leave: home, check: act, hint: showHint, reset: askReset, close: () => dlg.close()
+};
+const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: () => start('practice'), speed: () => start('speed'), exam: () => start('exam'), progress };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) {
+    const s = b.dataset;
+    if (s.do) DO[s.do](b); else if (s.go) GO[s.go](); else if (s.world) start('world', { w: +s.world }); else if (s.boss) start('boss', { w: +s.boss });
+    else if (s.k) insert(s.k); else if (s.open) { L.open.add(s.open); learnPaint(); } else if ('twin' in s) { L.d = L.d ? 0 : 360; learnPaint(); } else if (s.drill) start('practice', { angle: +s.drill });
+    return;
+  }
+  const ring = e.target.closest('.ring');                      // snap a click to the nearest point
+  if (!ring) return;
+  const r = ring.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 256 - 128, y = 128 - (e.clientY - r.top) / r.height * 256, rad = Math.hypot(x, y);
+  if (rad < 78 || rad > 128) return;
+  const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360, gap = p => Math.min(Math.abs(p - deg), 360 - Math.abs(p - deg)), d = POINTS.reduce((a, b) => gap(b) < gap(a) ? b : a);
+  if (gap(d) > 13) return;
+  if (G) { if (G.q.click) clickPoint(d); } else if (ring.classList.contains('map')) learnScreen(d); else { L.d = d; L.open.clear(); learnPaint(); }
+});
+// Buttons in the play area never steal the focus from the input.
+document.addEventListener('pointerdown', e => { if (inp && e.target.closest('.stage, header')) { if (e.target !== inp) e.preventDefault(); } });
+document.addEventListener('mousedown', e => { if (inp && e.target !== inp && e.target.closest('.stage, header')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (G || dlg.open || !$('.learn')) return;
+  const step = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key];
+  if (step && e.target.type !== 'checkbox') { e.preventDefault(); L.d = POINTS[(POINTS.indexOf(L.d % 360) + step + 16) % 16]; L.open.clear(); learnPaint(); }
+});
+dlg.addEventListener('close', () => { if (inp) inp.focus({ preventScroll: true }); });
+addEventListener('resize', () => { if (G && G.phase === 'ask') draw(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+const touchQ = matchMedia('(pointer: coarse)');
+const setTouch = () => { document.body.classList.toggle('touch', touchQ.matches); if (inp) inp.inputMode = touchQ.matches ? 'none' : 'text'; };
+touchQ.addEventListener('change', setTouch);
+load(); theme(); setTouch(); home();
+</script>
+</body>
+</html>

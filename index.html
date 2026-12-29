@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6ecee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Big Wheel">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Big Wheel: the unit circle by heart</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%2311232d' stroke='%23ffca4b' stroke-width='3'/%3E%3Ccircle cx='24' cy='8' r='5' fill='%23ffca4b'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#d6ecee;--bg2:#c3e0e4;--panel:#fffdf5;--ink:#15303b;--mute:#48656e;--line:#9fc3c9;--lamp:#f7ad0a;--lampink:#3b2700;--halo:#f7ad0a88;
---sin:#c23a22;--cos:#0a6a93;--tan:#4b7010;--good:#1b7440;--bad:#a92263;--btn:#15303b;--btnink:#fffdf5;--stripe:#e4573d;--stripe2:#fffdf5;
+--sin:#bb3620;--cos:#0a6a93;--tan:#4b7010;--good:#1b7440;--bad:#a92263;--btn:#15303b;--btnink:#fffdf5;--stripe:#e4573d;--stripe2:#fffdf5;
 --round:"Arial Rounded MT Bold","SF Pro Rounded",ui-rounded,"Varela Round","Nunito","Segoe UI Black","Segoe UI",system-ui,sans-serif;
 --text:"Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;--math:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math,"STIX Two Text",Cambria,Georgia,serif;color-scheme:light}
 :root[data-theme=dark]{--bg:#11232d;--bg2:#0c1a22;--panel:#1a323d;--ink:#f5f0de;--mute:#a3bbbf;--line:#36545f;--lamp:#ffca4b;--lampink:#352400;--halo:#ffca4b77;
@@ -140,6 +145,232 @@ dialog .err{color:var(--bad);font-weight:600;min-height:1.4em}dialog .err.fine{c
 @media(max-width:360px){.low .timed .stage{--off:442px}.low .duel .stage{--off:416px}.duel .stat small{display:none}}
 @media(max-height:720px) and (min-width:1020px){body.wide .stage{--off:330px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* exam-style questions, mistakes, league, designs */
+.paper .stage{align-items:center}.sheet{width:min(100%,640px);background:var(--panel);border-radius:18px;padding:16px 18px;text-align:center}.sheet .no{display:flex;gap:8px;align-items:baseline;margin:0 0 10px;text-align:left;font-weight:600}.sheet .no span{margin-left:auto;color:var(--mute);white-space:nowrap}.eqbox{font-size:clamp(1.45rem,5vw,2.1rem);line-height:1.5}.sheet .dom{margin:4px 0 0;color:var(--mute)}.sheet .mine{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line);font-size:clamp(1.25rem,4.4vw,1.7rem);min-height:4.1rem;display:grid;place-items:center}.right .mine{color:var(--good)}
+.hints,.steps{margin:0;padding-left:1.5em;text-align:left;line-height:1.75}.hints:not(:empty){margin-top:10px;padding-top:10px;border-top:2px dashed var(--line)}.steps li,.hints li{margin:4px 0;padding-left:4px}.steps math,.hints math{font-size:1.08em}.paper .fb{text-align:left;padding:14px 20px}.paper .fb h3{font-size:1rem;margin:8px 0 2px}.paper .fb .ans b{font-size:1.1rem}.fb .ans .yes{color:var(--good)}.keys button:disabled{opacity:.35}
+.low .paper .keys .hintbtn{grid-column:5;grid-row:4}.low .paper .keys [data-k="("]{grid-area:4/1}.low .paper .keys [data-k=")"]{grid-area:4/2}.low .paper .keys [data-k="+"]{grid-area:4/4}
+@media(min-width:1020px){.wide .paper .stage{max-width:940px;padding-right:276px;min-height:430px}.wide .paper .keys{top:0}.wide .paper .keys [data-k="("]{grid-area:5/1}.wide .paper .keys [data-k=")"]{grid-area:5/2}.wide .paper .keys [data-k="+"]{grid-area:5/3}}
+.miss .steps{font-size:.98rem}details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.league{list-style:none;margin:0;padding:6px 14px;background:var(--panel);border-radius:18px}.league li{display:flex;align-items:center;gap:12px;min-height:56px}.league li+li{border-top:1px solid var(--line)}.league i{font:700 1.2rem/1 var(--round);min-width:1.4em;text-align:center}.league b{flex:1;min-width:0;overflow-wrap:anywhere;font-family:var(--round)}.league span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.league .me1>b{text-decoration:underline;text-decoration-color:var(--lamp);text-decoration-thickness:4px;text-underline-offset:4px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.styles button{text-align:left;background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--line)}.styles button:hover b{text-decoration:underline;text-underline-offset:3px}.styles svg{display:block;width:100%;aspect-ratio:16/9}.styles span{display:block;padding:8px 12px 10px}.styles b{display:block;font-family:var(--round);line-height:1.2}.styles small{color:var(--mute);line-height:1.3;display:block}.styles [aria-pressed=true]{box-shadow:0 0 0 4px var(--lamp),0 0 0 6px var(--ink)}.styles [aria-pressed=true] b::before{content:"✓ "}.shaderow{max-width:360px;margin-top:16px}.shaderow .seg button{background:var(--panel)}.shaderow .seg [aria-pressed=true]{background:var(--btn)}
+.mistakes .row.left{margin-bottom:14px}.cal .ice{color:var(--cos);box-shadow:inset 0 0 0 2px var(--cos)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+/* design: blueprint */
+:root[data-style=blueprint]{--bg:#1346a8;--bg2:#1346a8;--panel:#1346a8;--ink:#ffffff;--mute:#c4d6ff;--line:#7fa2ea;--lamp:#ffffff;--lampink:#1346a8;--halo:#ffffff44;--sin:#ffd166;--cos:#8ff0ff;--tan:#ffb3c7;--good:#b8ffcf;--bad:#ffd166;--btn:#ffffff;--btnink:#1346a8;--stripe:#ffffff;--stripe2:#1346a8;--round:"DIN Alternate",Bahnschrift,"Roboto Condensed","sans-serif-condensed",sans-serif;--text:"DIN Alternate",Bahnschrift,"Roboto Condensed","sans-serif-condensed","Avenir Next",sans-serif}
+:where(:root[data-style=blueprint]) body{background:linear-gradient(#ffffff14 1px,#0000 1px) 0 0/20px 20px,linear-gradient(90deg,#ffffff14 1px,#0000 1px) 0 0/20px 20px,linear-gradient(#ffffff26 1px,#0000 1px) 0 0/100px 100px,linear-gradient(90deg,#ffffff26 1px,#0000 1px) 0 0/100px 100px,#1346a8!important}
+:where(:root[data-style=blueprint]) .awning{display:none}
+:where(:root[data-style=blueprint]) .brand{font-size:1.7rem}
+:where(:root[data-style=blueprint]) .track{fill:#1346a8;stroke:#fff;stroke-width:1.6}
+:where(:root[data-style=blueprint]) .track2{stroke:#fff;stroke-dasharray:6 3 1 3;stroke-width:.8}
+:where(:root[data-style=blueprint]) .dot{fill:#fff}
+:where(:root[data-style=blueprint]) .bulb .b{fill:#1346a8;stroke:#fff}
+:where(:root[data-style=blueprint]) .bulb.lit .b{fill:#fff}
+:where(:root[data-style=blueprint]) .card,:where(:root[data-style=blueprint]) .ticket,:where(:root[data-style=blueprint]) .ticket.daily{-webkit-mask:none;mask:none;background:#1346a8;color:#fff;border-radius:0;box-shadow:inset 0 0 0 1.5px #fff}
+:where(:root[data-style=blueprint]) .ticket.daily small,:where(:root[data-style=blueprint]) .ticket.daily .stub{color:inherit}
+:where(:root[data-style=blueprint]) .ticket.daily{background:#fff;color:#1346a8}
+:where(:root[data-style=blueprint]) .world.next{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 4px #1346a8,0 0 0 5.5px #fff}
+:where(:root[data-style=blueprint]) .fight,:where(:root[data-style=blueprint]) .stub{border-left:1.5px solid #fff!important}
+:where(:root[data-style=blueprint]) .icon,:where(:root[data-style=blueprint]) .streak,:where(:root[data-style=blueprint]) .btn,:where(:root[data-style=blueprint]) .keys button,:where(:root[data-style=blueprint]) .entry input,:where(:root[data-style=blueprint]) .bub,:where(:root[data-style=blueprint]) .wide .keys{border-radius:0!important}
+:where(:root[data-style=blueprint]) .icon,:where(:root[data-style=blueprint]) .streak{border:1.5px solid #fff}
+:where(:root[data-style=blueprint]) .wide .keys,:where(:root[data-style=blueprint]) .keys button,:where(:root[data-style=blueprint]) .bub{box-shadow:inset 0 0 0 1.5px #fff}
+:where(:root[data-style=blueprint]) .entry input{border:1.5px solid #fff}
+:where(:root[data-style=blueprint]) .on .flame{fill:#fff;stroke:#fff}
+:where(:root[data-style=blueprint]) .home .mid{position:relative}
+:where(:root[data-style=blueprint]) .home .ring::before,:where(:root[data-style=blueprint]) .home .ring::after{content:"";position:absolute;background:#fff9}
+:where(:root[data-style=blueprint]) .home .ring::before{left:-3%;right:-3%;top:50%;height:1px}
+:where(:root[data-style=blueprint]) .home .ring::after{top:2%;bottom:2%;left:50%;width:1px}
+:where(:root[data-style=blueprint]) .home .core{z-index:1}
+:where(:root[data-style=blueprint]) .home .core .count,:where(:root[data-style=blueprint]) .home .core p,:where(:root[data-style=blueprint]) .home .core small{background:#1346a8;padding:0 8px}
+:where(:root[data-style=blueprint]) .miss,:where(:root[data-style=blueprint]) .idcard,:where(:root[data-style=blueprint]) .streakbox,:where(:root[data-style=blueprint]) .addbox,:where(:root[data-style=blueprint]) .sheet,:where(:root[data-style=blueprint]) .fb,:where(:root[data-style=blueprint]) .stats div,:where(:root[data-style=blueprint]) .ach div,:where(:root[data-style=blueprint]) .trick,:where(:root[data-style=blueprint]) .facts div,:where(:root[data-style=blueprint]) .facts button,:where(:root[data-style=blueprint]) .heatwrap,:where(:root[data-style=blueprint]) .league,:where(:root[data-style=blueprint]) .styles button{border-radius:0;box-shadow:inset 0 0 0 1.5px #ffffff99}
+:where(:root[data-style=blueprint]) .note2,:where(:root[data-style=blueprint]) dialog,:where(:root[data-style=blueprint]) .cal i,:where(:root[data-style=blueprint]) .toast,:where(:root[data-style=blueprint]) .seg button,:where(:root[data-style=blueprint]) .acctform input,:where(:root[data-style=blueprint]) .avabtn span:last-child,:where(:root[data-style=blueprint]) .signs{border-radius:0}
+:where(:root[data-style=blueprint]) .note2{box-shadow:inset 0 0 0 1.5px #fff}
+:where(:root[data-style=blueprint]) dialog{border:1.5px solid #fff}
+:where(:root[data-style=blueprint]) .styles [aria-pressed=true]{box-shadow:0 0 0 3px #1346a8,0 0 0 6px #fff}
+:where(:root[data-style=blueprint]) dialog .stats div,:where(:root[data-style=blueprint]) .facts .x{box-shadow:none}
+/* design: metro */
+:root[data-style=metro]{--bg:#ffffff;--bg2:#ffffff;--panel:#ffffff;--ink:#101820;--mute:#56616b;--line:#c9d1d8;--lamp:#ffd200;--lampink:#101820;--halo:#0000;--sin:#dc241f;--cos:#0019a8;--tan:#007d32;--good:#007d32;--bad:#dc241f;--btn:#0019a8;--btnink:#fff;--stripe:#dc241f;--stripe2:#fff;--round:"Helvetica Neue",Helvetica,Arial,Roboto,sans-serif;--text:"Helvetica Neue",Helvetica,Arial,Roboto,sans-serif;--math:"Helvetica Neue","STIX Two Math",math}
+:where(:root[data-style=metro]) .awning{height:10px;background:#0019a8;mask:none;-webkit-mask:none}
+:where(:root[data-style=metro]) .brand{font-size:1.6rem;letter-spacing:-.03em}
+:where(:root[data-style=metro]) .track{stroke:#ffd200;stroke-width:9;fill:#fff}
+:where(:root[data-style=metro]) .track2{stroke:none}
+:where(:root[data-style=metro]) .dot{fill:none}
+:where(:root[data-style=metro]) .dot.on{fill:#101820}
+:where(:root[data-style=metro]) .bulb .b{fill:#fff!important;stroke:#101820!important;stroke-width:2.6!important}
+:where(:root[data-style=metro]) .bulb.lit .b{fill:#101820!important}
+:where(:root[data-style=metro]) .bulb.lit .star{fill:#ffd200}
+:where(:root[data-style=metro]) .bulb .p{stroke:#0019a8}
+:where(:root[data-style=metro]) .card,:where(:root[data-style=metro]) .ticket,:where(:root[data-style=metro]) .ticket.daily{border-radius:0!important;-webkit-mask:none;mask:none;background:#fff;color:#101820;margin:0;border-bottom:1px solid #c9d1d8;padding-left:34px;position:relative;box-shadow:none!important}
+:where(:root[data-style=metro]) .ticket.daily small,:where(:root[data-style=metro]) .ticket.daily .stub{color:#56616b}
+:where(:root[data-style=metro]) .card::before{content:"";position:absolute;left:8px;top:0;bottom:-1px;width:8px;background:#0019a8}
+:where(:root[data-style=metro]) .worlds .card::before{background:#dc241f}
+:where(:root[data-style=metro]) .card::after{content:"";position:absolute;left:3px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3.5px #101820}
+:where(:root[data-style=metro]) .world.next::after{background:#ffd200}
+:where(:root[data-style=metro]) .world{padding-left:30px}
+:where(:root[data-style=metro]) .world .fight{border:0}
+:where(:root[data-style=metro]) .stub{border:0!important}
+:where(:root[data-style=metro]) .col h2{font-size:1.5rem;letter-spacing:-.02em}
+:where(:root[data-style=metro]) .btn,:where(:root[data-style=metro]) .icon,:where(:root[data-style=metro]) .streak,:where(:root[data-style=metro]) .keys button,:where(:root[data-style=metro]) .entry input,:where(:root[data-style=metro]) .bub{border-radius:4px!important}
+:where(:root[data-style=metro]) .icon,:where(:root[data-style=metro]) .streak{border-width:0;background:#eef1f4}
+:where(:root[data-style=metro]) .play{background:#0019a8;font-size:1.6rem}
+:where(:root[data-style=metro]) .core .count{letter-spacing:-.05em}
+:where(:root[data-style=metro]) .wide .keys{border-radius:4px;background:#eef1f4;box-shadow:none}
+:where(:root[data-style=metro]) .wide .keys button{background:#fff;box-shadow:none}
+:where(:root[data-style=metro]) .wide .keys .go{background:#0019a8;color:#fff}
+:where(:root[data-style=metro]) .bub{background:#eef1f4}
+:where(:root[data-style=metro]) .lbl{font-weight:700}
+:where(:root[data-style=metro]) .bulb.target .b{fill:#dc241f!important}
+:where(:root[data-style=metro]) .miss,:where(:root[data-style=metro]) .fb,:where(:root[data-style=metro]) .sheet,:where(:root[data-style=metro]) .idcard,:where(:root[data-style=metro]) .streakbox,:where(:root[data-style=metro]) .addbox,:where(:root[data-style=metro]) .stats div,:where(:root[data-style=metro]) .ach div,:where(:root[data-style=metro]) .trick,:where(:root[data-style=metro]) .league,:where(:root[data-style=metro]) .heatwrap{border-radius:4px;box-shadow:inset 0 0 0 1px #c9d1d8}
+:where(:root[data-style=metro]) .facts div,:where(:root[data-style=metro]) .facts button{border-radius:0;border-bottom:1px solid #c9d1d8}
+:where(:root[data-style=metro]) dialog,:where(:root[data-style=metro]) .note2,:where(:root[data-style=metro]) .toast,:where(:root[data-style=metro]) .cal i,:where(:root[data-style=metro]) .styles button,:where(:root[data-style=metro]) .seg button,:where(:root[data-style=metro]) .acctform input{border-radius:4px}
+:where(:root[data-style=metro]) dialog .stats div,:where(:root[data-style=metro]) .facts .x{box-shadow:none}
+/* design: notebook */
+:root[data-style=notebook]{--bg:#fbfcfe;--bg2:#fbfcfe;--panel:#fbfcfe;--ink:#1b3a8c;--mute:#4d5f8f;--line:#8fa6d8;--lamp:#ffe14d;--lampink:#1b3a8c;--halo:#ffe14daa;--sin:#c8232c;--cos:#1b3a8c;--tan:#19703f;--good:#19703f;--bad:#c8232c;--btn:#1b3a8c;--btnink:#fff;--stripe:#c8232c;--stripe2:#fbfcfe;--round:"Chalkboard SE","Marker Felt","Comic Neue","Comic Sans MS","Segoe Print","casual",cursive;--text:"Chalkboard SE","Marker Felt","Comic Neue","Comic Sans MS","Segoe Print","casual",cursive;--math:"STIX Two Math",math,serif}
+:where(:root[data-style=notebook]) body{background:linear-gradient(#0000 23px,#cfdcf3 23px) 0 0/24px 24px,linear-gradient(90deg,#0000 23px,#cfdcf3 23px) 0 0/24px 24px,#fbfcfe!important}
+:where(:root[data-style=notebook]) body::before{content:"";position:fixed;left:26px;top:0;bottom:0;width:2px;background:#e8697a}
+:where(:root[data-style=notebook]) .awning{display:none}
+:where(:root[data-style=notebook]) .track{fill:#fbfcfecc;stroke:#1b3a8c;stroke-width:2;stroke-dasharray:none}
+:where(:root[data-style=notebook]) .track2{stroke-dasharray:3 5;stroke:#8fa6d8}
+:where(:root[data-style=notebook]) .dot{fill:#1b3a8c}
+:where(:root[data-style=notebook]) .bulb .b{stroke:#1b3a8c;stroke-width:2}
+:where(:root[data-style=notebook]) .bulb.lit .b{fill:#ffe14d;stroke:#1b3a8c;stroke-width:2}
+:where(:root[data-style=notebook]) .card,:where(:root[data-style=notebook]) .ticket{-webkit-mask:none;mask:none;background:#fbfcfe;border-radius:14px 5px 16px 4px/5px 15px 4px 14px;box-shadow:inset 0 0 0 2px #1b3a8c}
+:where(:root[data-style=notebook]) .world.next,:where(:root[data-style=notebook]) .ticket.daily{background:#fff3a3;box-shadow:inset 0 0 0 2px #1b3a8c}
+:where(:root[data-style=notebook]) .ticket.daily small,:where(:root[data-style=notebook]) .ticket.daily .stub{color:#1b3a8c}
+:where(:root[data-style=notebook]) .icon,:where(:root[data-style=notebook]) .streak{border:2px solid #1b3a8c;border-radius:16px 13px 18px 12px}
+:where(:root[data-style=notebook]) .btn{border-radius:18px 12px 20px 10px}
+:where(:root[data-style=notebook]) .play{background:#ffe14d;color:#1b3a8c;box-shadow:inset 0 0 0 2.5px #1b3a8c}
+:where(:root[data-style=notebook]) .col h2{font-size:1.35rem;text-decoration:underline;text-decoration-color:#c8232c;text-underline-offset:5px;text-decoration-thickness:2px}
+:where(:root[data-style=notebook]) .entry input,:where(:root[data-style=notebook]) .bub,:where(:root[data-style=notebook]) .wide .keys,:where(:root[data-style=notebook]) .keys button{border-color:#1b3a8c;border-radius:14px 6px 16px 5px;background:#fbfcfe!important}
+:where(:root[data-style=notebook]) .wide .keys .go{background:#1b3a8c!important}
+:where(:root[data-style=notebook]) .wide .keys{box-shadow:inset 0 0 0 2px #1b3a8c}
+:where(:root[data-style=notebook]) .bub{box-shadow:inset 0 0 0 2px #1b3a8c}
+:where(:root[data-style=notebook]) header{padding-left:46px}
+@media(max-width:600px){:where(:root[data-style=notebook]) header{padding-left:36px}
+:where(:root[data-style=notebook]) .home{padding-left:38px}
+}
+:where(:root[data-style=notebook]) .miss,:where(:root[data-style=notebook]) .idcard,:where(:root[data-style=notebook]) .streakbox,:where(:root[data-style=notebook]) .addbox,:where(:root[data-style=notebook]) .sheet,:where(:root[data-style=notebook]) .fb,:where(:root[data-style=notebook]) .stats div,:where(:root[data-style=notebook]) .ach div,:where(:root[data-style=notebook]) .trick,:where(:root[data-style=notebook]) .facts div,:where(:root[data-style=notebook]) .facts button,:where(:root[data-style=notebook]) .heatwrap,:where(:root[data-style=notebook]) .league,:where(:root[data-style=notebook]) .styles button,:where(:root[data-style=notebook]) .note2{border-radius:14px 5px 16px 4px/5px 15px 4px 14px;box-shadow:inset 0 0 0 1.5px #8fa6d8}
+:where(:root[data-style=notebook]) .note2{box-shadow:inset 0 0 0 2px #1b3a8c}
+@media(max-width:1019px){:where(:root[data-style=notebook]) .page,:where(:root[data-style=notebook]) .stage,:where(:root[data-style=notebook]) .learn,:where(:root[data-style=notebook]) .tricks{padding-left:36px}
+}
+:where(:root[data-style=notebook]) .styles [aria-pressed=true]{box-shadow:0 0 0 4px #ffe14d,0 0 0 6px #1b3a8c}
+:where(:root[data-style=notebook]) dialog .stats div,:where(:root[data-style=notebook]) .facts .x{box-shadow:none}
+/* design: handheld */
+:root[data-style=handheld]{--bg:#c4d6a0;--bg2:#c4d6a0;--panel:#d5e4b4;--ink:#16301c;--mute:#33553a;--line:#7d9c6a;--lamp:#2f5d34;--lampink:#e4efc8;--halo:#0000;--sin:#16301c;--cos:#16301c;--tan:#16301c;--good:#16301c;--bad:#16301c;--btn:#16301c;--btnink:#d5e4b4;--stripe:#16301c;--stripe2:#c4d6a0;--round:"PT Mono",Menlo,Consolas,"Roboto Mono",monospace;--text:"PT Mono",Menlo,Consolas,"Roboto Mono",monospace;--math:"STIX Two Math",math}
+:where(:root[data-style=handheld]) body{background:repeating-linear-gradient(#0000 0 3px,#16301c0d 3px 4px),#c4d6a0!important;font-weight:400;font-size:15px}
+:where(:root[data-style=handheld]) .awning{height:16px;-webkit-mask:none;mask:none;background:conic-gradient(#16301c 25%,#c4d6a0 0 50%,#16301c 0 75%,#c4d6a0 0) 0 0/16px 16px}
+:where(:root[data-style=handheld]) .brand,:where(:root[data-style=handheld]) .col h2,:where(:root[data-style=handheld]) h1,:where(:root[data-style=handheld]) .count,:where(:root[data-style=handheld]) .btn,:where(:root[data-style=handheld]) .card b,:where(:root[data-style=handheld]) .rank b{font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+:where(:root[data-style=handheld]) .ring>svg,:where(:root[data-style=handheld]) .fight svg,:where(:root[data-style=handheld]) .boss svg,:where(:root[data-style=handheld]) .acct svg{filter:none}
+:where(:root[data-style=handheld]) .fight svg,:where(:root[data-style=handheld]) .boss>svg,:where(:root[data-style=handheld]) .ava svg,:where(:root[data-style=handheld]) .nightcard svg{filter:grayscale(1) contrast(1.25) sepia(1) hue-rotate(42deg) saturate(1.6) brightness(.95)}
+:where(:root[data-style=handheld]) .track{stroke-width:3;stroke:#16301c;fill:#d5e4b4}
+:where(:root[data-style=handheld]) .track2{stroke:#7d9c6a;stroke-width:2;stroke-dasharray:4 4}
+:where(:root[data-style=handheld]) .bulb .b{fill:#c4d6a0;stroke:#16301c;stroke-width:2.5}
+:where(:root[data-style=handheld]) .bulb.lit .b{fill:#16301c}
+:where(:root[data-style=handheld]) .bulb.lit .star{fill:#d5e4b4}
+:where(:root[data-style=handheld]) .dot{fill:#7d9c6a}
+:where(:root[data-style=handheld]) .card,:where(:root[data-style=handheld]) .ticket,:where(:root[data-style=handheld]) .icon,:where(:root[data-style=handheld]) .streak,:where(:root[data-style=handheld]) .btn,:where(:root[data-style=handheld]) .keys button,:where(:root[data-style=handheld]) .entry input,:where(:root[data-style=handheld]) .bub,:where(:root[data-style=handheld]) .wide .keys,:where(:root[data-style=handheld]) .ava,:where(:root[data-style=handheld]) .bar,:where(:root[data-style=handheld]) .bar i,:where(:root[data-style=handheld]) .boss .hp i,:where(:root[data-style=handheld]) .atk,:where(:root[data-style=handheld]) .atk i{border-radius:0!important;-webkit-mask:none;mask:none}
+:where(:root[data-style=handheld]) .card{box-shadow:inset 0 0 0 3px #16301c;padding:10px 14px}
+:where(:root[data-style=handheld]) .world.next{box-shadow:inset 0 0 0 3px #16301c;background:#16301c;color:#d5e4b4}
+:where(:root[data-style=handheld]) .world.next small,:where(:root[data-style=handheld]) .world.next .tag{color:#c4d6a0!important}
+:where(:root[data-style=handheld]) .world{padding:0}
+:where(:root[data-style=handheld]) .icon,:where(:root[data-style=handheld]) .streak{border:3px solid #16301c}
+:where(:root[data-style=handheld]) .on .flame{fill:#16301c;stroke:#16301c}
+:where(:root[data-style=handheld]) .ticket.daily{background:#2f5d34;color:#e4efc8}
+:where(:root[data-style=handheld]) .ticket.daily small,:where(:root[data-style=handheld]) .ticket.daily .stub{color:#e4efc8}
+:where(:root[data-style=handheld]) .play{box-shadow:6px 6px 0 #7d9c6a}
+:where(:root[data-style=handheld]) .wide .keys,:where(:root[data-style=handheld]) .bub{box-shadow:inset 0 0 0 3px #16301c}
+:where(:root[data-style=handheld]) .entry input{border-color:#16301c}
+:where(:root[data-style=handheld]) .keys button{box-shadow:inset 0 0 0 2px #16301c}
+:where(:root[data-style=handheld]) .core .count{font-size:calc(var(--ring)*.1)}
+:where(:root[data-style=handheld]) .miss,:where(:root[data-style=handheld]) .idcard,:where(:root[data-style=handheld]) .streakbox,:where(:root[data-style=handheld]) .addbox,:where(:root[data-style=handheld]) .sheet,:where(:root[data-style=handheld]) .fb,:where(:root[data-style=handheld]) .stats div,:where(:root[data-style=handheld]) .ach div,:where(:root[data-style=handheld]) .trick,:where(:root[data-style=handheld]) .facts div,:where(:root[data-style=handheld]) .facts button,:where(:root[data-style=handheld]) .heatwrap,:where(:root[data-style=handheld]) .league,:where(:root[data-style=handheld]) .styles button,:where(:root[data-style=handheld]) .note2,:where(:root[data-style=handheld]) dialog,:where(:root[data-style=handheld]) .toast,:where(:root[data-style=handheld]) .cal i,:where(:root[data-style=handheld]) .seg button,:where(:root[data-style=handheld]) .acctform input,:where(:root[data-style=handheld]) .avabtn,:where(:root[data-style=handheld]) .avabtn span:last-child,:where(:root[data-style=handheld]) .signs{border-radius:0}
+:where(:root[data-style=handheld]) .miss,:where(:root[data-style=handheld]) .idcard,:where(:root[data-style=handheld]) .streakbox,:where(:root[data-style=handheld]) .addbox,:where(:root[data-style=handheld]) .sheet,:where(:root[data-style=handheld]) .fb,:where(:root[data-style=handheld]) .stats div,:where(:root[data-style=handheld]) .ach div,:where(:root[data-style=handheld]) .trick,:where(:root[data-style=handheld]) .facts div,:where(:root[data-style=handheld]) .facts button,:where(:root[data-style=handheld]) .heatwrap,:where(:root[data-style=handheld]) .league,:where(:root[data-style=handheld]) .styles button{box-shadow:inset 0 0 0 2px #7d9c6a}
+:where(:root[data-style=handheld]) .note2{box-shadow:inset 0 0 0 3px #16301c}
+:where(:root[data-style=handheld]) dialog{border:4px solid #16301c}
+:where(:root[data-style=handheld]) .styles [aria-pressed=true]{box-shadow:0 0 0 5px #16301c}
+:where(:root[data-style=handheld]) dialog .stats div,:where(:root[data-style=handheld]) .facts .x{box-shadow:none}
+@media(max-width:600px){:where(:root[data-style=handheld]) .heat th,:where(:root[data-style=handheld]) .heat td{font-size:.7rem;padding:5px 1px}
+:where(:root[data-style=handheld]) .heatwrap{padding:8px 6px}
+:where(:root[data-style=handheld]) .paper .entry input::placeholder{font-size:.8em}
+}
+/* design: sticker */
+:root[data-style=sticker]{--bg:#b9a7ff;--bg2:#b9a7ff;--panel:#ffffff;--ink:#17102e;--mute:#3c3355;--line:#17102e;--lamp:#ffe03a;--lampink:#17102e;--halo:#0000;--sin:#e0262e;--cos:#1650e0;--tan:#0a7a3c;--good:#0a7a3c;--bad:#e0262e;--btn:#ff5c39;--btnink:#17102e;--stripe:#ff5c39;--stripe2:#ffe03a;--round:Futura,"Avenir Next","Century Gothic","Trebuchet MS",Roboto,sans-serif;--text:"Avenir Next","Segoe UI",Roboto,sans-serif}
+:where(:root[data-style=sticker]) h1,:where(:root[data-style=sticker]) h2,:where(:root[data-style=sticker]) .brand,:where(:root[data-style=sticker]) .card b,:where(:root[data-style=sticker]) .count,:where(:root[data-style=sticker]) .btn{font-weight:800!important}
+:where(:root[data-style=sticker]) .awning{display:none}
+:where(:root[data-style=sticker]) .brand{font-size:1.7rem;letter-spacing:-.02em}
+:where(:root[data-style=sticker]) .brand small,:where(:root[data-style=sticker]) .legend,:where(:root[data-style=sticker]) .col small{color:#17102e}
+:where(:root[data-style=sticker]) .card small{color:#4b4266}
+:where(:root[data-style=sticker]) .card,:where(:root[data-style=sticker]) .ticket{-webkit-mask:none;mask:none;border:3px solid #17102e;border-radius:16px;box-shadow:5px 5px 0 #17102e;margin-bottom:14px;padding:8px 14px;min-height:62px}
+:where(:root[data-style=sticker]) .world{padding:0}
+:where(:root[data-style=sticker]) .world.next{background:#ffe03a;box-shadow:5px 5px 0 #17102e}
+:where(:root[data-style=sticker]) .ticket.daily{background:#ff5c39}
+:where(:root[data-style=sticker]) .ticket:nth-of-type(2){background:#7df0c0}
+:where(:root[data-style=sticker]) .ticket:nth-of-type(5){background:#ffb3d9}
+:where(:root[data-style=sticker]) .icon,:where(:root[data-style=sticker]) .streak{border:3px solid #17102e;box-shadow:3px 3px 0 #17102e}
+:where(:root[data-style=sticker]) .track{stroke-width:3;fill:#fff}
+:where(:root[data-style=sticker]) .track2{stroke:none}
+:where(:root[data-style=sticker]) .dot{fill:#17102e}
+:where(:root[data-style=sticker]) .bulb .b{fill:#fff;stroke:#17102e;stroke-width:2.6}
+:where(:root[data-style=sticker]) .bulb.lit .b{stroke-width:2.6;fill:#ffe03a}
+:where(:root[data-style=sticker]) .bulb .p{stroke:#ff5c39}
+:where(:root[data-style=sticker]) .btn{border:3px solid #17102e;box-shadow:5px 5px 0 #17102e;border-radius:14px}
+:where(:root[data-style=sticker]) .btn.play{border-radius:18px}
+:where(:root[data-style=sticker]) .fight{border-left-style:solid!important;border-left-width:3px!important}
+:where(:root[data-style=sticker]) .stub{border:0!important;font-size:1.3rem!important}
+:where(:root[data-style=sticker]) .bar{border:2px solid #17102e;background:#fff;height:11px}
+:where(:root[data-style=sticker]) .wide .keys{border:3px solid #17102e;box-shadow:6px 6px 0 #17102e;background:#7df0c0}
+:where(:root[data-style=sticker]) .wide .keys button{background:#fff;box-shadow:inset 0 0 0 2.5px #17102e}
+:where(:root[data-style=sticker]) .wide .keys .go{background:#ff5c39;box-shadow:inset 0 0 0 3px #17102e}
+:where(:root[data-style=sticker]) .entry input{border-color:#17102e;box-shadow:5px 5px 0 #17102e}
+:where(:root[data-style=sticker]) .bub{border:3px solid #17102e;box-shadow:4px 4px 0 #17102e}
+:where(:root[data-style=sticker]) .boss .hp i{height:12px;border:2px solid #17102e}
+:where(:root[data-style=sticker]) .boss .hp i.off{background:#fff;box-shadow:none}
+:where(:root[data-style=sticker]) .atk{height:14px;border:2px solid #17102e;background:#fff}
+@media(min-width:1000px){:where(:root[data-style=sticker]) .home{padding-top:0}
+:where(:root[data-style=sticker]) .modes .ticket{min-height:56px;margin-bottom:11px;padding:5px 14px}
+}
+:where(:root[data-style=sticker]) .miss,:where(:root[data-style=sticker]) .idcard,:where(:root[data-style=sticker]) .streakbox,:where(:root[data-style=sticker]) .addbox,:where(:root[data-style=sticker]) .sheet,:where(:root[data-style=sticker]) .fb,:where(:root[data-style=sticker]) .ach div,:where(:root[data-style=sticker]) .trick,:where(:root[data-style=sticker]) .heatwrap,:where(:root[data-style=sticker]) .league,:where(:root[data-style=sticker]) .stats div{border:3px solid #17102e;box-shadow:4px 4px 0 #17102e}
+:where(:root[data-style=sticker]) .stats div,:where(:root[data-style=sticker]) .ach div{box-shadow:none}
+:where(:root[data-style=sticker]) .note2{background:#fff;box-shadow:inset 0 0 0 3px #17102e}
+:where(:root[data-style=sticker]) dialog{border:4px solid #17102e;box-shadow:8px 8px 0 #17102e}
+:where(:root[data-style=sticker]) .toast{border:3px solid #17102e}
+:where(:root[data-style=sticker]) dialog .stats div{border:0}
+:where(:root[data-style=sticker]) .styles [aria-pressed=true]{box-shadow:0 0 0 4px #ffe03a,0 0 0 8px #17102e}
+:where(:root[data-style=sticker]) .paper .fb{margin-top:16px}
+:where(:root[data-style=sticker]) .cal .ice{color:#17102e;box-shadow:inset 0 0 0 2px #1650e0}
+/* design: quiet */
+:root[data-style=quiet]{--bg:#e9eeea;--bg2:#e9eeea;--panel:#f6f9f6;--ink:#1f2d27;--mute:#55665d;--line:#c3cfc7;--lamp:#e8743b;--lampink:#26120a;--halo:#e8743b33;--sin:#b5402a;--cos:#25618a;--tan:#4c6f1e;--good:#2c6e49;--bad:#b5402a;--btn:#1f2d27;--btnink:#f6f9f6;--stripe:#e8743b;--stripe2:#0000;--round:"Avenir Next","Segoe UI",Roboto,sans-serif;--text:"Avenir Next","Segoe UI",Roboto,sans-serif}
+:where(:root[data-style=quiet]) .awning{display:none}
+:where(:root[data-style=quiet]) body{font-weight:500}
+:where(:root[data-style=quiet]) h1,:where(:root[data-style=quiet]) h2,:where(:root[data-style=quiet]) .brand,:where(:root[data-style=quiet]) .card b,:where(:root[data-style=quiet]) .btn,:where(:root[data-style=quiet]) .rank b{font-weight:600!important}
+:where(:root[data-style=quiet]) .track{fill:none;stroke:#1f2d27;stroke-width:1}
+:where(:root[data-style=quiet]) .track2,:where(:root[data-style=quiet]) .dot{stroke:none;fill:none}
+:where(:root[data-style=quiet]) .dot.on{fill:#e8743b}
+:where(:root[data-style=quiet]) .bulb .b{r:5px;fill:#e9eeea;stroke:#1f2d27;stroke-width:1.2}
+:where(:root[data-style=quiet]) .bulb.lit .b{fill:#e8743b;stroke:none;r:6px}
+:where(:root[data-style=quiet]) .bulb.lit .star{display:none!important}
+:where(:root[data-style=quiet]) .bulb .halo{display:none}
+:where(:root[data-style=quiet]) .bulb .p{r:5px;stroke-width:2}
+:where(:root[data-style=quiet]) .card,:where(:root[data-style=quiet]) .ticket,:where(:root[data-style=quiet]) .ticket.daily{-webkit-mask:none;mask:none;background:none;color:#1f2d27;border-radius:0;border-top:1px solid #c3cfc7;margin:0;padding:12px 2px;box-shadow:none!important;min-height:60px}
+:where(:root[data-style=quiet]) .ticket.daily small{color:#55665d}
+:where(:root[data-style=quiet]) .ticket.daily .stub{color:#9c4015}
+:where(:root[data-style=quiet]) .stub,:where(:root[data-style=quiet]) .world .fight{border:0!important}
+:where(:root[data-style=quiet]) .stub{font-weight:500!important}
+:where(:root[data-style=quiet]) .world{padding:0}
+:where(:root[data-style=quiet]) .world .go{padding-left:2px}
+:where(:root[data-style=quiet]) .world.next b{color:#9c4015}
+:where(:root[data-style=quiet]) .world .fight svg{width:40px;height:40px}
+:where(:root[data-style=quiet]) .icon,:where(:root[data-style=quiet]) .streak{border:0;background:#f6f9f6}
+:where(:root[data-style=quiet]) .core .count{font-weight:300;font-size:calc(var(--ring)*.17)}
+:where(:root[data-style=quiet]) .core .count span{display:block;font-size:.25em;font-weight:500;margin-top:6px}
+:where(:root[data-style=quiet]) .play{border-radius:40px;background:#e8743b;color:#26120a;padding:8px 44px;min-height:54px;font-size:1.2rem}
+:where(:root[data-style=quiet]) .btn{border-radius:40px}
+:where(:root[data-style=quiet]) .wide .keys{box-shadow:none;background:none}
+:where(:root[data-style=quiet]) .wide .keys button{background:#f6f9f6;box-shadow:none;border-radius:50%;height:51px}
+:where(:root[data-style=quiet]) .wide .keys .hintbtn,:where(:root[data-style=quiet]) .wide .keys [data-k=undefined]{border-radius:30px}
+:where(:root[data-style=quiet]) .wide .keys .go{background:#1f2d27;border-radius:40px}
+:where(:root[data-style=quiet]) .entry input{border:0;border-bottom:2px solid #1f2d27;background:none;border-radius:0}
+:where(:root[data-style=quiet]) .legend{opacity:0}
+:where(:root[data-style=quiet]) .ticket{padding-left:2px}
+:where(:root[data-style=quiet]) .pick .card{padding:12px 10px}
 </style>
 </head>
 <body>
@@ -339,11 +570,11 @@ function check(expect, raw) {
     return R('wrong');
   }
   if (k === 'set') {
-    if (/[°º]|deg/.test(s)) return R('unit', MSG.rad);
-    const parts = setParts(s).filter(Boolean);
+    if (expect.deg ? /π|pi|rad/.test(s) : /[°º]|deg/.test(s)) return R('unit', expect.deg ? MSG.deg : MSG.rad);
+    const parts = setParts(expect.deg ? s.replace(DEGWORD, ' ') : s).filter(Boolean);
     const ps = parts.map(parse), want = expect.vs.map(v => parse(v).val);
     if (!ps.length || ps.some(p => !p.ok)) return unreadable();
-    if (ps.some(p => !p.hasPi && p.val > 7)) return R('unit', MSG.rad);
+    if (!expect.deg && ps.some(p => !p.hasPi && Math.abs(p.val) > 7)) return R('unit', MSG.rad);
     const hits = (p, w) => same(p.val, w) || (p.dec > 0 && near(p, w));
     const missing = expect.vs.filter((v, i) => !ps.some(p => hits(p, want[i])));
     const extra = ps.some(p => !want.some(w => hits(p, w)));
@@ -480,7 +711,9 @@ const signOf = (fn, d) => ({ sin: d < 180, cos: d < 90 || d > 270, tan: d < 90 |
 const spot = d => `(${m(V[d].cos)}, ${m(V[d].sin)})`;
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const AXIS = { 0: 'the positive x-axis', 90: 'the positive y-axis', 180: 'the negative x-axis', 270: 'the negative y-axis' };
-function explain(q) {
+const tidy = s => s.replace(/<\/math>(?=[.,])/g, '</math>\u2060');           // no full stop alone on the next line
+const explain = q => tidy(explainIt(q));
+function explainIt(q) {
   const d = q.angles[0], a = V[d], Q = quad(d), r = refAngle(d);
   if (q.kind === 'v') {
     const ans = m(a[q.fn]), name = q.unit === 'r' && d ? `${m(a.rad)} is ${d}°, which` : `${d}°`;
@@ -543,8 +776,8 @@ const fresh = () => ({
   world: { 1: [], 2: [], 3: [], 4: [], 5: [] }, bosses: {},
   best: { speed: 0, exam: null }, daily: { last: '', streak: 0, scores: {} },
   runs: { conv: 0, neg: 0, rev: 0, clean: 0, area: {} }, ach: {},
-  me: { name: '', pic: '' }, days: {}, vs: {},
-  set: { types: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }, mute: false, theme: 'auto' }, seen: 0
+  me: { name: '', pic: '' }, days: {}, vs: {}, week: {}, paper: {},
+  set: { types: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }, mute: false, theme: 'auto', style: 'fair' }, seen: 0
 });
 let S = fresh();
 function merge(base, got) {
@@ -670,16 +903,34 @@ const dailyKeys = day => sampleSet(10, rng('wheel ' + day), () => true);
 // Day streak: every local day with at least one answer counts. A new day starts at midnight.
 const played = d => !!S.days[d] || S.daily.scores[d] !== undefined;
 const stepDay = (d, n) => { const t = new Date(d + 'T12:00'); t.setDate(t.getDate() + n); return dayStr(t); };
-function runTo(d) { let n = 0; while (played(d)) { n++; d = stepDay(d, -1); } return n; }
-const streakNow = () => runTo(played(dayStr()) ? dayStr() : yesterday());
-const streakBest = () => [...new Set([...Object.keys(S.days), ...Object.keys(S.daily.scores)])].reduce((b, d) => played(stepDay(d, 1)) ? b : Math.max(b, runTo(d)), 0);
+// Days as whole numbers. Day 0 was a Thursday, and weeks start on Monday.
+const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d));
+const dayNum = d => Math.round(Date.parse(d) / 864e5), numDay = n => new Date(n * 864e5).toISOString().slice(0, 10), monday = n => n - (n + 3) % 7;
+const weekOf = d => numDay(monday(dayNum(d)));
+// Can the missed days between two days be frozen? Every week has one freeze. Returns the week whose freeze went last, or null.
+function freeze(from, to, used, out) {
+  for (let x = from + 1; x < to; x++) { if (monday(x) === used) return null; used = monday(x); if (out) out.push(x); }
+  return used;
+}
+// The streak counts the days you practised. A frozen day keeps it alive, but adds nothing.
+function streaks() {
+  const now = dayNum(dayStr()), days = [...new Set([...Object.keys(S.days), ...Object.keys(S.daily.scores)])].filter(isDay).map(dayNum).filter(x => x <= now).sort((a, b) => a - b);
+  let n = 0, best = 0, used = -1, last = null; const frozen = new Set();
+  const bridge = to => { const out = [], u = freeze(last, to, used, out); if (u === null) n = 0; else { used = u; out.forEach(x => frozen.add(numDay(x))); } };
+  for (const x of days) { if (last !== null) bridge(x); last = x; best = Math.max(best, ++n); }
+  const kept = used; if (last !== null && last < now) bridge(now);
+  return { n, best, frozen, ready: used !== monday(now), atLast: last !== null && kept !== monday(last) };
+}
+const streakNow = () => streaks().n, streakBest = () => streaks().best;
+const countDay = () => { S.days[dayStr()] = (S.days[dayStr()] || 0) + 1; const old = Object.keys(S.days); if (old.length > 1500) delete S.days[old.sort()[0]]; };
+// XP, also counted per week for the league.
+function gainXP(n) { const w = weekOf(dayStr()); S.xp += n; S.week[w] = (S.week[w] || 0) + n; for (const k of Object.keys(S.week).sort().slice(0, -8)) delete S.week[k]; }
 
 // Store one answer. Returns the angles that just lit up.
 function learn(q, right, hinted, missing) {
   const it = S.items[q.key] = S.items[q.key] || { b: 0, r: 0, w: 0, t: 0 };
   it.t = Date.now();
-  S.days[dayStr()] = (S.days[dayStr()] || 0) + 1;
-  const old = Object.keys(S.days); if (old.length > 1500) delete S.days[old.sort()[0]];
+  countDay();
   if (right) { it.r++; if (!hinted) it.b = Math.min(5, it.b + 1); } else { it.w++; it.b = it.b >= 4 ? 1 : 0; }
   S.carry = S.carry.filter(k => k !== q.key);
   if (!right) S.carry = [...S.carry, q.key].slice(-30);
@@ -732,8 +983,9 @@ const ACH = {
   speed:  ['Twenty in sixty', '20 correct in one speed run'],
   exam:   ['Full marks', '20 out of 20 in the exam'],
   night:  ['Night watch', 'Beat all five night bosses'],
-  week:   ['Seven suns', 'Practise 7 days in a row'],
+  week:   ['Seven suns', 'Reach a 7-day streak'],
   duel:   ['Head to head', 'Win a 1v1 against a friend'],
+  paper:  ['Show your working', 'Get all six kinds of exam-style question right'],
   wheel:  ['Lights on', 'Light all 17 angles']
 };
 const areaOf = d => quad(d) || 'axes';
@@ -802,8 +1054,10 @@ function merge3(b, l, r) {
     ach: map(b.ach, l.ach, r.ach, (L, R) => !L || !R ? L || R : L < R ? L : R),
     me: pick(b.me, l.me, r.me, (L, R) => R && (R.name || R.pic) ? R : L) || fresh().me,
     days: map(b.days, l.days, r.days, add),
+    week: map(b.week, l.week, r.week, add),
+    paper: map(b.paper, l.paper, r.paper, (L, R, B) => ({ r: add(L && L.r, R && R.r, B && B.r), w: add(L && L.w, R && R.w, B && B.w) })),
     vs: map(b.vs, l.vs, r.vs, (L, R, B) => { const o = {}; for (const k of ['w', 'l', 'd']) o[k] = add(L && L[k], R && R[k], B && B[k]); return o; }),
-    set: { types: map(b.set.types, l.set.types, r.set.types, (L, R) => L) }
+    set: { types: map(b.set.types, l.set.types, r.set.types, (L, R) => L), style: pick(b.set.style, l.set.style, r.set.style, (L, R) => R && R !== 'fair' ? R : L) || 'fair' }
   };
   if (!Object.values(out.set.types).some(Boolean)) out.set.types = { ...l.set.types };
   out.daily = pick(b.daily, l.daily, r.daily, (L, R) => {
@@ -918,7 +1172,7 @@ async function exchange(pull) {
   }
   throw { code: 'busy' };
 }
-const redraw = () => { if (!G && $('.me')) { if (!dlg.open) { const y = scrollY; profile(); scrollTo(0, y); } } else if (!G && $('.home')) { const f = document.activeElement; home(); if (dlg.open && f) f.focus({ preventScroll: true }); } };
+const redraw = () => { theme(); if (!G && $('.me')) { if (!dlg.open) { const y = scrollY; profile(); scrollTo(0, y); } } else if (!G && $('.home')) { const f = document.activeElement; home(); if (dlg.open && f) f.focus({ preventScroll: true }); } else if (!G && $('.mistakes')) mistakesScreen(); };
 function mark(s) {
   syncState = s;
   const b = $('[data-do=account]'); if (b) b.outerHTML = acctBtn();
@@ -1003,7 +1257,7 @@ const signIn = r => locked(async () => {
 async function signOut() {
   await sync();
   await locked(async () => { reload(); if (A.pend || !A.base || !alike(cloud(S), A.base)) stash(); S = cleared(); A = guest(); tok = null; keep(); });
-  mark('');
+  theme(); mark('');
 }
 function deleteForm() {
   dlg.innerHTML = `<h2>Delete your account?</h2><p>This deletes ${safe(A.email)} and its online save for good. Your friends and your player card go too. The progress on this device stays here.</p>
@@ -1074,9 +1328,13 @@ let F = { uid: null, links: [], cards: {}, ready: false }, pendingAdd = null;
 const friendsOf = () => F.links.filter(l => l.ok), other = l => l.m.find(x => x !== A.uid);
 const linkId = (a, b) => [a, b].sort().join('_');
 const nameOf = u => cleanName(F.cards[u] && F.cards[u].name || '') || 'A player';
-const lastDay = () => played(dayStr()) ? dayStr() : played(yesterday()) ? yesterday() : '';
-const myCard = () => ({ name: S.me.name, pic: S.me.pic, code: A.code, xp: S.xp, streak: streakNow(), day: lastDay(), lit: litCount() });
-const cardStreak = c => c.day === dayStr() || c.day === yesterday() ? c.streak : 0;
+const lastDay = () => { const d = Object.keys(S.days).concat(Object.keys(S.daily.scores)).filter(x => isDay(x) && x <= dayStr()).sort().pop(); return streakNow() && d || ''; };
+const myCard = () => ({ name: S.me.name, pic: S.me.pic, code: A.code, xp: S.xp, streak: streakNow(), day: lastDay(), lit: litCount(), wk: weekOf(dayStr()), wx: S.week[weekOf(dayStr())] || 0, pw: S.week[stepDay(weekOf(dayStr()), -7)] || 0, fz: streaks().atLast ? 1 : 0 });
+const cardStreak = c => isDay(c.day) && dayNum(dayStr()) - dayNum(c.day) < 4 && freeze(dayNum(c.day), dayNum(dayStr()), c.fz ? -1 : monday(dayNum(c.day))) !== null ? c.streak : 0;
+// The league: XP since Monday. A card that was not updated this week still shows last week's points.
+const weekXP = (c, back) => { const now = weekOf(dayStr()), was = stepDay(now, -7); return Math.max(0, +(back ? c.wk === now ? c.pw : c.wk === was ? c.wx : 0 : c.wk === now ? c.wx : 0) || 0); };
+const league = back => [{ me: true, c: myCard() }, ...friendsOf().map(l => ({ u: other(l), c: F.cards[other(l)] || {} })).filter(x => !x.c.gone)].map(x => ({ ...x, n: weekXP(x.c, back) })).sort((a, b) => b.n - a.n || !!b.me - !!a.me);
+const leaguePlace = () => { if (!F.ready || F.uid !== A.uid || !friendsOf().length) return ''; const t = league(), i = t.findIndex(x => x.me); return t[i].n ? `Place ${t.findIndex(x => x.n === t[i].n) + 1} of ${t.length} this week` : 'A new league week has started'; };
 const setA = o => { reload(); Object.assign(A, o); put(ACCT, A); };
 async function joinFriends() {                                 // the first visit makes a friend code and a player card
   if (A.code) return;
@@ -1299,6 +1557,145 @@ function startFriends() {
   setInterval(look, 1000);
   return grab();
 }
+/* ============ 9d. EXAM-STYLE QUESTIONS ============ */
+// Every question is made from the table of exact values, so the answer is always known exactly.
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const radStr = deg => {                                        // 105 -> '7π/12'
+  if (!deg) return '0';
+  let n = Math.round(deg * 2), d = 360; const g = gcd(n, d); n /= g; d /= g;
+  return (n < 0 ? '-' : '') + (Math.abs(n) === 1 ? '' : Math.abs(n)) + 'π' + (d === 1 ? '' : '/' + d);
+};
+const root = (n, k, d) => {                                    // n√k/d in lowest terms
+  for (let s = 2; s * s <= k; s++) while (k % (s * s) === 0) { k /= s * s; n *= s; }
+  const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; }
+  if (!n) return '0'; const a = Math.abs(n);
+  return (n < 0 ? '-' : '') + (k === 1 ? a : (a === 1 ? '' : a) + '√' + k) + (d === 1 ? '' : '/' + d);
+};
+const surd = s => { const x = /^(-?)(\d*)(?:√(\d+))?(?:\/(\d+))?$/.exec(s); return { n: (x[1] ? -1 : 1) * (x[2] === '' ? 1 : +x[2]), k: +(x[3] || 1), d: +(x[4] || 1) }; };
+// Text to MathML: 'cos²x', '√3', '{5π/6}' for a value, 'x/2' for the half angle.
+function tx(s) {
+  let out = '', op = true, rt = false; const re = /\{([^}]*)\}|(sin|cos|tan)(²)?|(x\/2)|([xθuAB])|(π)|√(\d+)|(\d+°?)|([≤<=+−·(),±∓])|\s+/g; let x;
+  while ((x = re.exec(s))) {
+    const was = op, wr = rt; op = false; rt = !!x[7] || wr && /^\s/.test(x[0]);
+    if (x[1] !== undefined) out += mlVal(x[1]);
+    else if (x[2]) { const f = `<mi class="c-${x[2]}">${x[2]}</mi>`; out += (was || wr ? '' : '<mspace width=".16em"></mspace>') + (x[3] ? `<msup>${f}<mn>2</mn></msup>` : f) + (s[re.lastIndex] === '(' ? '' : '<mspace width=".17em"></mspace>'); }
+    else if (x[4]) out += '<mfrac><mi>x</mi><mn>2</mn></mfrac>';
+    else if (x[5]) out += `<mi>${x[5]}</mi>`;
+    else if (x[6]) out += '<mi mathvariant="normal">π</mi>';
+    else if (x[7]) out += `<msqrt><mn>${x[7]}</mn></msqrt>`;
+    else if (x[8]) out += `<mn>${x[8]}</mn>`;
+    else if (x[9]) { out += `<mo${was && /[−+]/.test(x[9]) ? ' form="prefix"' : ''}${/[()]/.test(x[9]) ? ' stretchy="true"' : ''}>${x[9].replace('<', '&lt;')}</mo>`; op = !/[)]/.test(x[9]); }
+    else op = was;
+  }
+  return out;
+}
+const mt = s => `<math>${tx(s)}</math>`;
+const sgn = v => v[0] === '-', absv = v => v.replace('-', '');
+const quads = (fn, neg) => list({ sin: neg ? [3, 4] : [1, 2], cos: neg ? [2, 3] : [1, 4], tan: neg ? [2, 4] : [1, 3] }[fn]);
+const refOf = (fn, v) => [30, 45, 60].find(d => V[d][fn] === absv(v));
+// All angles from lo to hi (hi itself only if closed) where fn has the value v.
+const rootsIn = (fn, v, lo, hi, closed) => { const out = []; for (let t = -720; t <= 1080; t += 360) for (const d of POINTS) if (V[d][fn] === v && d + t >= lo && (d + t < hi || closed && d + t === hi)) out.push(d + t); return out.sort((a, b) => a - b); };
+const pick1 = a => a[Math.floor(Math.random() * a.length)];
+const angs = (a, deg) => a.map(d => deg ? `<mn>${d}°</mn>` : mlVal(radStr(d))).join('<mo>,</mo><mspace width=".3em"></mspace>');
+const isX = (a, deg, name = 'x') => `<math>${tx(name + ' =')}${angs(a, deg)}</math>`;
+const ROUND = '0 ≤ x < 2π';
+
+// a·fn(arg) = b, written in a way that has to be rearranged
+function linear(fn, v, arg) {
+  const [a, b] = pick1({ '1/2': [['2', '1'], ['4', '2']], '√2/2': [['√2', '1'], ['2', '√2']], '√3/2': [['2', '√3']], '1': [['', '1'], ['3', '3']], '√3': [['', '√3']], '√3/3': [['√3', '1'], ['3', '√3']] }[absv(v)]);
+  const f = `${a} ${fn}${arg}`;
+  return Math.random() < 0.5 ? `${f} ${sgn(v) ? '+' : '−'} ${b} = 0` : `${f} = ${sgn(v) ? '−' : ''}${b}`;
+}
+const slantV = fn => pick1(fn === 'tan' ? ['1', '√3', '√3/3', '-1', '-√3', '-√3/3'] : ['1/2', '√2/2', '√3/2', '-1/2', '-√2/2', '-√3/2']);
+const refStep = (fn, v, deg) => `The reference angle is ${deg ? refOf(fn, v) + '°' : m(radStr(refOf(fn, v)))}, and ${fn} is ${sgn(v) ? 'negative' : 'positive'} in quadrants ${quads(fn, sgn(v))}.`;
+
+// Factorised quadratics in F. roots: values F can take, no: a value it can never have.
+const QUAD = [
+  [2, -1, -1, '(2F + 1)(F − 1)', ['-1/2', '1']], [2, 1, -1, '(2F − 1)(F + 1)', ['1/2', '-1']], [2, -3, 1, '(2F − 1)(F − 1)', ['1/2', '1']], [2, 3, 1, '(2F + 1)(F + 1)', ['-1/2', '-1']],
+  [2, 1, 0, 'F(2F + 1)', ['0', '-1/2']], [2, -1, 0, 'F(2F − 1)', ['0', '1/2']], [4, 0, -1, '(2F − 1)(2F + 1)', ['1/2', '-1/2']], [4, 0, -3, '(2F − √3)(2F + √3)', ['√3/2', '-√3/2']],
+  [2, -5, 2, '(2F − 1)(F − 2)', ['1/2'], '2'], [2, 5, 2, '(2F + 1)(F + 2)', ['-1/2'], '-2'], [2, 7, 3, '(2F + 1)(F + 3)', ['-1/2'], '-3'], [2, 3, -2, '(2F − 1)(F + 2)', ['1/2'], '-2']
+];
+const QTAN = [[1, 0, -1, '(F − 1)(F + 1)', ['1', '-1']], [1, 0, -3, '(F − √3)(F + √3)', ['√3', '-√3']], [3, 0, -1, '(√3 F − 1)(√3 F + 1)', ['√3/3', '-√3/3']], [1, -1, 0, 'F(F − 1)', ['0', '1']], [1, 1, 0, 'F(F + 1)', ['0', '-1']]];
+const poly = (parts) => { let s = ''; for (const [n, t] of parts) if (n) s += `${s ? (n < 0 ? ' − ' : ' + ') : n < 0 ? '−' : ''}${Math.abs(n) === 1 && t ? '' : Math.abs(n)} ${t}`; return s + ' = 0'; };
+const factors = (f, fn) => f.replace(/F(?=\()/g, `${fn} x `).replace(/F/g, `${fn} x`) + ' = 0';
+function solveRoots(rs, no) {                                  // rs: [[fn, value]], the last steps of an equation
+  const all = [...new Set(rs.flatMap(([f, v]) => rootsIn(f, v, 0, 360)))].sort((a, b) => a - b), steps = [];
+  steps.push(`So ${rs.map(([f, v]) => mt(`${f} x = {${v}}`)).join(' or ')}.${no ? ` The other factor gives ${mt(`${rs[0][0]} x = {${no}}`)}, which is impossible, because ${rs[0][0]} stays between −1 and 1.` : ''}`);
+  if (rs.length > 1) rs.forEach(([f, v]) => steps.push(`${mt(`${f} x = {${v}}`)} gives ${isX(rootsIn(f, v, 0, 360))}.`)); else steps.push(refStep(rs[0][0], rs[0][1]));
+  steps.push(`Together: ${isX(all)}.`); if (rs.length < 2) steps[steps.length - 1] = `So ${isX(all)}.`;
+  return { all, steps };
+}
+const setOf = (a, deg) => ({ kind: 'set', vs: a.map(d => deg ? String(d) : radStr(d)), deg: !!deg });
+
+const PAPER = {
+  linear: { name: 'Solve an equation', sub: '2 sin x = √3', marks: 3, make() {
+    const fn = pick1(FN), v = slantV(fn), dom = pick1([[0, 360, ROUND], [0, 360, '0° ≤ x < 360°', true], [-180, 180, '−π ≤ x ≤ π']]), deg = dom[3], xs = rootsIn(fn, v, dom[0], dom[1], dom[0] < 0);
+    return { ask: 'Solve the equation.', eq: linear(fn, v, ' x'), dom: dom[2], expect: setOf(xs, deg), steps: [`Make ${fn} the subject: ${mt(`${fn} x = {${v}}`)}.`, refStep(fn, v, deg), `${dom[0] < 0 ? 'Below 0 you turn clockwise from the positive x-axis. ' : ''}In ${mt(dom[2])} that gives ${isX(xs, deg)}.`] };
+  } },
+  inner: { name: 'Changed angles', sub: 'sin 2x, cos(x − π/6)', marks: 4, make() {
+    for (;;) {
+      const fn = pick1(FN), v = slantV(fn), t = pick1(['2', '2', '3', 'h', 's', 's']);
+      let arg, dom, lo, hi, closed = true, back, say, how;
+      if (t === '2' || t === '3') { const k = +t, end = radStr(360 / k); arg = ` ${k}x`; dom = `0 ≤ x ≤ {${end}}`; lo = 0; hi = 360; back = u => u / k; say = `Let ${mt(`u = ${k}x`)}. Then ${mt('0 ≤ u ≤ 2π')}.`; how = `Divide by ${k}`; }
+      if (t === 'h') { arg = '(x/2)'; dom = ROUND; lo = 0; hi = 180; closed = false; back = u => u * 2; say = `Let ${mt('u = x/2')}. Then ${mt('0 ≤ u < π')}.`; how = 'Multiply by 2'; }
+      if (t === 's') { const c = pick1([30, 45, 60]) * pick1([1, -1]), r = `{${radStr(Math.abs(c))}}`; arg = `(x ${c > 0 ? '+' : '−'} ${r})`; dom = ROUND; lo = c; hi = 360 + c; closed = false; back = u => u - c; say = `Let ${mt(`u = x ${c > 0 ? '+' : '−'} ${r}`)}. Then ${mt(`${c < 0 ? '−' + r : r} ≤ u < {${radStr(hi)}}`)}.`; how = `${c > 0 ? 'Subtract' : 'Add'} ${m(radStr(Math.abs(c)))}`; }
+      const us = rootsIn(fn, v, lo, hi, closed), xs = us.map(back);
+      if (!xs.length || xs.includes(0)) continue;
+      return { ask: 'Solve the equation.', eq: linear(fn, v, arg), dom, expect: setOf(xs), steps: [`${say} Now solve ${mt(`${fn} u = {${v}}`)}.`, refStep(fn, v), `In the interval for u: ${isX(us, false, 'u')}.`, `${how}: ${isX(xs)}.`] };
+    }
+  } },
+  quad: { name: 'Quadratics', sub: '2 cos²x − cos x − 1 = 0', marks: 5, make() {
+    const fn = pick1(FN), [a, b, c, f, r, no] = pick1(fn === 'tan' ? QTAN : QUAD), s = solveRoots(r.map(v => [fn, v]), no);
+    return { ask: 'Solve the equation.', eq: poly([[a, `${fn}²x`], [b, `${fn} x`], [c, '']]), dom: ROUND, expect: setOf(s.all), steps: [`This is a quadratic in ${mt(`${fn} x`)}. Factorise it: ${mt(factors(f, fn))}.`, ...s.steps] };
+  } },
+  ident: { name: 'Use an identity', sub: 'sin 2x = cos x', marks: 6, make() {
+    const t = pick1(['py', 'py', 's2', 's2', 'c2', 'c2']); let eq, first, f, rs, no, tip = '';
+    if (t === 'py') {
+      const [a, b, c, g, r, n] = pick1(QUAD.filter(q => q[1])), fn = pick1(['sin', 'cos']), co = fn === 'sin' ? 'cos' : 'sin';
+      eq = poly([[a, `${co}²x`], [-b, `${fn} x`], [-a - c, '']]); first = `Use ${mt(`${co}²x = 1 − ${fn}²x`)} to get only ${fn}: ${mt(poly([[a, `${fn}²x`], [b, `${fn} x`], [c, '']]))}.`; f = factors(g, fn); rs = r.map(v => [fn, v]); no = n;
+    } else if (t === 's2') {
+      const g = pick1(['sin', 'cos']), o = g === 'sin' ? 'cos' : 'sin', [k, v] = pick1([['', '1/2'], ['', '-1/2'], ['√3', '√3/2'], ['√3', '-√3/2'], ['√2', '√2/2']]), neg = sgn(v), kk = k || '1';
+      eq = neg ? `sin 2x + ${k} ${g} x = 0` : `sin 2x = ${k} ${g} x`; first = `Use ${mt('sin 2x = 2 sin x cos x')} and bring everything to one side: ${mt(`2 sin x cos x ${neg ? '+' : '−'} ${k} ${g} x = 0`)}.`;
+      f = `${g} x (2 ${o} x ${neg ? '+' : '−'} ${kk}) = 0`; rs = [[g, '0'], [o, v]]; tip = ` Do not divide by ${mt(`${g} x`)}, because that loses solutions.`;
+    } else {
+      const [e, fn, i] = pick1([['cos 2x = cos x', 'cos', 0], ['cos 2x + cos x = 0', 'cos', 1], ['cos 2x + 3 cos x + 2 = 0', 'cos', 3], ['cos 2x = cos x − 1', 'cos', 5], ['cos 2x = sin x', 'sin', 1], ['cos 2x + sin x = 0', 'sin', 0], ['cos 2x = 1 − sin x', 'sin', 5], ['cos 2x = 3 sin x − 1', 'sin', 11]]), [a, b, c, g, r, n] = QUAD[i];
+      eq = e; first = `Use ${mt(fn === 'cos' ? 'cos 2x = 2 cos²x − 1' : 'cos 2x = 1 − 2 sin²x')}, so that only ${fn} is left: ${mt(poly([[a, `${fn}²x`], [b, `${fn} x`], [c, '']]))}.`; f = factors(g, fn); rs = r.map(v => [fn, v]); no = n;
+    }
+    const s = solveRoots(rs, no);
+    return { ask: 'Solve the equation.', eq, dom: ROUND, expect: setOf(s.all), steps: [first, `Factorise: ${mt(f)}.${tip}`, ...s.steps] };
+  } },
+  ratio: { name: 'One value given', sub: 'sin θ = 3/5, find cos θ', marks: 3, make() {
+    const [a, o, k, c] = pick1([[3, 4, 1, 5], [4, 3, 1, 5], [5, 12, 1, 13], [12, 5, 1, 13], [8, 15, 1, 17], [7, 24, 1, 25], [1, 2, 2, 3], [2, 1, 5, 3], [3, 1, 7, 4], [1, 1, 15, 4]]), Q = pick1([1, 2, 2, 3, 3, 4, 4]), g = pick1(['sin', 'cos']), h = g === 'sin' ? 'cos' : 'sin';
+    const sg = { sin: Q < 3 ? 1 : -1, cos: Q === 1 || Q === 4 ? 1 : -1 }, gv = root(sg[g] * a, 1, c), hv = root(sg[h] * o, k, c), want = pick1([h, 'tan', 'sin2', 'cos2']);
+    const dom = { 1: '0 < θ < {π/2}', 2: '{π/2} < θ < π', 3: 'π < θ < {3π/2}', 4: '{3π/2} < θ < 2π' }[Q], tv = g === 'sin' ? root(sg.sin * sg.cos * a, k, o * k) : root(sg.sin * sg.cos * o, k, a);
+    const s2 = root(2 * sg.sin * sg.cos * a * o, k, c * c), c2 = root(g === 'sin' ? c * c - 2 * a * a : 2 * a * a - c * c, 1, c * c), ans = { [h]: hv, tan: tv, sin2: s2, cos2: c2 }[want], lead = { sin2: 'sin 2θ', cos2: 'cos 2θ' }[want] || `${want} θ`;
+    const find = [`Use ${mt('sin²θ + cos²θ = 1')}: ${mt(`${h}²θ = 1 − {${root(a * a, 1, c * c)}} = {${root(o * o * k, 1, c * c)}}`)}.`, `θ is in quadrant ${Q}, where ${h} is ${sg[h] > 0 ? 'positive' : 'negative'}, so ${mt(`${h} θ = {${hv}}`)}.`], sv = g === 'sin' ? gv : hv, cv = g === 'sin' ? hv : gv, br = v => sgn(v) ? `({${v}})` : `{${v}}`;
+    const steps = want === h ? find : want === 'tan' ? [...find, `<math>${tx('tan θ =')}<mfrac><mrow>${tx('sin θ')}</mrow><mrow>${tx('cos θ')}</mrow></mfrac>${tx(`= {${tv}}`)}</math>.`]
+      : want === 'sin2' ? [...find, `${mt(`sin 2θ = 2 sin θ cos θ = 2 · ${br(sv)} · ${br(cv)} = {${s2}}`)}.`] : [`Choose the form that uses what you have: ${mt(g === 'sin' ? 'cos 2θ = 1 − 2 sin²θ' : 'cos 2θ = 2 cos²θ − 1')}.`, `${mt(g === 'sin' ? `cos 2θ = 1 − 2 · {${root(a * a, 1, c * c)}} = {${c2}}` : `cos 2θ = 2 · {${root(a * a, 1, c * c)}} − 1 = {${c2}}`)}. The quadrant does not matter here, because the value is squared.`];
+    return { ask: `Find the exact value of ${mt(lead)}.`, eq: `${g} θ = {${gv}}`, dom, lead, marks: want === h ? 2 : 3, expect: { kind: 'val', v: ans }, steps };
+  } },
+  exact: { name: 'Exact values', sub: 'sin 75°, compound angles', marks: 3, make() {
+    const slant = POINTS.filter(d => d % 90), t = pick1(['add', 'add', 'add', 'mul', 'sum']), ang = (d, deg) => deg ? ` ${d}°` : `({${radStr(d)}})`, deg = Math.random() < 0.5;
+    if (t === 'add') {
+      const [fn, D, a, b, ans] = pick1([['sin', 75, 45, 30, '(√6+√2)/4'], ['sin', 15, 45, -30, '(√6-√2)/4'], ['sin', 105, 60, 45, '(√6+√2)/4'], ['sin', 165, 120, 45, '(√6-√2)/4'], ['cos', 75, 45, 30, '(√6-√2)/4'], ['cos', 15, 45, -30, '(√6+√2)/4'], ['cos', 105, 60, 45, '(√2-√6)/4'], ['cos', 165, 120, 45, '-(√6+√2)/4'], ['tan', 75, 45, 30, '2+√3'], ['tan', 15, 45, -30, '2-√3'], ['tan', 105, 60, 45, '-2-√3']]);
+      const p = b > 0 ? '+' : '−', n = b > 0 ? '−' : '+', B = Math.abs(b), br = v => sgn(v) ? `({${v}})` : `{${v}}`, w = d => deg ? `${d}°` : `{${radStr(d)}}`, frac = (x, y) => `<mfrac><mrow>${tx(x)}</mrow><mrow>${tx(y)}</mrow></mfrac>`;
+      const form = fn === 'sin' ? `sin(A ${p} B) = sin A cos B ${p} cos A sin B` : fn === 'cos' ? `cos(A ${p} B) = cos A cos B ${n} sin A sin B` : '', put = fn === 'sin' ? `${br(V[a].sin)} · ${br(V[B].cos)} ${p} ${br(V[a].cos)} · ${br(V[B].sin)}` : `${br(V[a].cos)} · ${br(V[B].cos)} ${n} ${br(V[a].sin)} · ${br(V[B].sin)}`;
+      return { ask: 'Find the exact value.', eq: fn + ang(D, deg), dom: '', lead: fn + ang(D, deg), expect: { kind: 'val', v: ans }, steps: [`Split the angle into two you know: ${mt(`${w(D)} = ${w(a)} ${p} ${w(B)}`)}.`,
+        fn === 'tan' ? `Use <math>${tx(`tan(A ${p} B) =`)}${frac(`tan A ${p} tan B`, `1 ${n} tan A tan B`)}</math>.` : `Use ${mt(form)}.`, `Put in the values: ${fn === 'tan' ? `<math>${frac(`${br(V[a].tan)} ${p} ${br(V[B].tan)}`, `1 ${n} ${br(V[a].tan)} · ${br(V[B].tan)}`)}</math>` : mt(put)}.`, `${fn === 'tan' ? 'Multiply out and rationalise' : 'Put it over 4'}: ${m(ans)}.`] };
+    }
+    for (;;) {
+      const f = pick1(FN), g = pick1(FN), a = pick1(slant), b = pick1(slant), x = surd(V[a][f]), y = surd(V[b][g]); if (a === b || t === 'sum' && x.k !== y.k) continue;
+      const mul = t === 'mul', neg = !mul && Math.random() < 0.5, ans = mul ? root(x.n * y.n, x.k * y.k, x.d * y.d) : root(2 * x.n * y.d + (neg ? -1 : 1) * y.n * x.d, x.k, x.d * y.d), br = v => sgn(v) ? `({${v}})` : `{${v}}`;
+      const eq = mul ? `${f}${ang(a, deg)} · ${g}${ang(b, deg)}` : `2 ${f}${ang(a, deg)} ${neg ? '−' : '+'} ${g}${ang(b, deg)}`;
+      return { ask: 'Find the exact value.', eq, dom: '', lead: '', marks: 2, expect: { kind: 'val', v: ans }, steps: [`${mt(`${f}${ang(a, deg)} = {${V[a][f]}}`)}. ${refStep(f, V[a][f], deg)}`.replace('The reference angle is', 'Its reference angle is'), `${mt(`${g}${ang(b, deg)} = {${V[b][g]}}`)}.`, `${mul ? 'Multiply' : 'Put them together'}: ${mt(`${mul ? '' : '2 · '}${br(V[a][f])} ${mul ? '·' : neg ? '−' : '+'} ${br(V[b][g])} = {${ans}}`)}.`] };
+    }
+  } }
+};
+function paperQ(topic) {
+  const id = topic === 'mix' ? pick1(Object.keys(PAPER)) : topic, q = PAPER[id].make();
+  return { topic: id, marks: PAPER[id].marks, lead: 'x', ...q, steps: q.steps.map(tidy), sig: q.eq + '|' + q.dom + '|' + q.ask };
+}
+const paperAnswer = q => q.expect.kind === 'set' ? q.expect.vs.map(v => q.expect.deg ? `<mn>${v}°</mn>` : mlVal(v)).join('<mo>,</mo><mspace width=".3em"></mspace>') : mlVal(q.expect.v);
 /* ============ 10. SOUND ============ */
 let AC = null;
 function tone(f, at, len, type = 'triangle', vol = 0.13, to) {
@@ -1429,7 +1826,7 @@ function bossSVG(id, mood = 'idle') {
 /* ============ 13. HOME ============ */
 function home() {
   stopSession();
-  document.body.classList.remove('playing'); sendCard();
+  document.body.classList.remove('playing'); theme(); sendCard();
   const w = nextWorld(), ri = rankIdx(S.xp), lo = RANKS[ri][0], hi = RANKS[ri + 1], today = S.daily.scores[dayStr()];
   const worlds = [1, 2, 3, 4, 5].map(i => {
     const n = S.world[i].length, pc = Math.round(accuracy(i) * 100), lit = WORLDS[i].angles.filter(isLit).length;
@@ -1444,15 +1841,19 @@ function home() {
   <div class="legend"><span>${mini(0)}dark</span><span>${mini(3)}3 of 5 facts known</span><span>${mini(5)}lit</span><span>${mini(6)}lit, needs a refresh</span></div></section>
   <section class="col modes"><h2>Modes</h2>
   ${ticket('daily', 'Daily challenge', today !== undefined ? `Done today: ${today} out of 10` : '10 questions, the same set all day', today !== undefined ? '✓' : '10', 'daily')}
-  ${ticket('friends', 'Friends and 1v1', A.friends ? 'Who answers faster?' : 'Add a friend and race them', (n => n ? n : 'vs')(A.friends))}
+  ${ticket('friends', 'Friends and 1v1', A.friends ? leaguePlace() || 'Weekly league, and who answers faster' : 'Add a friend and race them', (n => n ? n : 'vs')(A.friends))}
   ${ticket('learn', 'Learn', 'Explore the circle and its tricks', '17')}
   ${ticket('practice', 'Practice', 'Pick a topic. No timer, no lives', '∞')}
+  ${ticket('mistakes', 'My mistakes', missed().length ? 'The values you miss most' : 'Nothing to fix right now', missed().length || '✓')}
+  ${ticket('paper', 'Exam-style questions', 'Equations and identities, with solutions', 'x = ?')}
   ${ticket('night', 'Night bosses', 'Answer before they strike', nightDone() + '/5')}
   ${ticket('speed', 'Speed run', S.best.speed ? `Personal best: ${S.best.speed}` : 'As many as you can', '60 s')}
   ${ticket('exam', 'Exam', S.best.exam !== null ? `Best: ${S.best.exam} out of 20` : '6 minutes, no help', '20')}
   ${ticket('progress', 'Progress', 'Every fact, angle by angle', litCount() + '/17')}</section></main>`;
   $('.play').focus({ preventScroll: true });
+  if (!frozeSaid && !played(dayStr()) && streaks().frozen.has(yesterday())) { frozeSaid = true; toast(`You missed yesterday, but a freeze saved your <b>${streakNow()}-day streak</b>.`, 5000); }
 }
+let frozeSaid = false;
 const mini = n => `<svg viewBox="-10 -10 20 20" aria-hidden="true"><g class="bulb${n >= 5 ? ' lit' : ''}${n === 6 ? ' fade' : ''}">${bulbInner(n >= 5 ? 0 : n).replace(/<circle class="halo".*?\/>/, '')}</g></svg>`;
 
 /* ============ 14. SESSIONS ============ */
@@ -1501,13 +1902,16 @@ function playScreen() {
   <main class="${fight ? 'hasboss' + (G.timed || G.duel ? ' timed' : '') + (G.duel ? ' duel' : '') : ''}"><div class="stage">${fight ? '<div class="boss"></div>' : ''}${ringHTML({ core: '<div class="question"><div class="fit"></div></div>' })}
   <div class="console"><div class="entry"><input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-label="Your answer"><button class="btn" data-do="check">Check</button></div>
   <div class="note"></div><div class="keys">${[1, 2, 3].map(digit).join('')}<button data-k="√" aria-label="square root">√</button><button data-k="π" aria-label="pi">π</button>${[4, 5, 6].map(digit).join('')}<button data-k="/" aria-label="fraction bar">/</button><button data-k="−" aria-label="minus">−</button>${[7, 8, 9].map(digit).join('')}<button data-k="," aria-label="comma">,</button><button data-k="back" aria-label="delete">⌫</button>${digit(0)}<button class="word" data-k="undefined">undefined</button>${G.quiet || G.duel ? '' : '<button class="word hintbtn" data-do="hint">Hint</button>'}<button class="btn go" data-do="check">Check</button></div><div class="fb" hidden></div></div></div></main>`;
+  wireInput();
+  if (G.mode === 'boss') boss('idle');
+}
+function wireInput() {
   inp = $('#in');
   if (touchQ.matches) inp.inputMode = 'none';
   inp.addEventListener('input', () => { if (G.phase === 'ask') { G.armed = true; if (!G.quiet && G.mode !== 'speed') $('.note').textContent = ''; draw(); if (G.mode === 'speed') startClock(); } });
   inp.addEventListener('beforeinput', e => { if (G.phase === 'ok') next(); else if (G.phase !== 'ask' || G.q.click) e.preventDefault(); });
   inp.addEventListener('keydown', onKey);
   inp.addEventListener('blur', e => { if (!e.relatedTarget) setTimeout(() => { if (inp && !dlg.open && document.activeElement === document.body) inp.focus({ preventScroll: true }); }, 0); });
-  if (G.mode === 'boss') boss('idle');
 }
 function onKey(e) {
   if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) act(); return; }
@@ -1578,6 +1982,7 @@ function next() {
   draw(); head(); inp.focus({ preventScroll: true });
 }
 function draw() {
+  if (G.paper) return paperDraw();
   const box = $('.fit'); box.style.transform = '';
   box.innerHTML = questionHTML(G.q, G.q.click ? '' : preview(G.q.expect, inp.value));
   fit(box);
@@ -1590,11 +1995,13 @@ function fit(box) {
 const rim = () => $$('.dot').forEach((d, i) => d.classList.toggle('on', !G.quiet && i < G.combo));
 function note(html) { $('.note').innerHTML = html; live.textContent = $('.note').textContent; }
 function showHint() {
+  if (G && G.paper) return paperHint();
   if (!G || G.quiet || G.duel || G.phase !== 'ask') return;
   if (!G.hinted) sound('hint');
   G.hinted = true; note(hint(G.q)); inp.focus({ preventScroll: true });
 }
 function act() {
+  if (G.paper) return paperAct();
   if (G.late && Date.now() - G.late < 700) return;              // an Enter that came just too late must not skip the answer
   if (G.phase !== 'ask') return G.duel ? undefined : next();
   if (G.q.click) { if (G.cursor !== null) return clickPoint(G.cursor); return; }
@@ -1628,7 +2035,7 @@ function judge(right, r, typed) {
     G.ok++; if (!G.hinted) G.combo++;
     G.bestCombo = Math.max(G.bestCombo, G.combo);
     gain = G.quiet ? 10 : (G.hinted ? 4 : (q.kind === 'rv' || q.kind === 'pc' ? 15 : 10)) * multiplier(G.combo);
-    S.xp += gain; G.xp += gain;
+    gainXP(gain); G.xp += gain;
   } else { G.combo = 0; G.misses.push({ key: q.key, typed, clicked: r.clicked, partial: r.partial }); }
   award(won); save();
   if (!G.quiet) {
@@ -1708,13 +2115,13 @@ function finish(timeUp) {
   if (g.mode === 'boss') {
     const B = BOSS[g.w], win = g.lives > 0; art = bossSVG(g.w, win ? 'hit' : 'gloat'); snd = win ? 'win' : 'lose';
     title = win ? `${B.name} is beaten!` : `${B.name} wins this one`; score = `${g.ok}/${g.done}`; line = `“${win ? B.win : B.lose}”`;
-    if (win) { S.bosses[g.w] = (S.bosses[g.w] || 0) + 1; const prize = g.timed ? 100 : 50; S.xp += prize; g.xp += prize; if (g.lives === 3) award(['boss']); if (nightDone() === 5) award(['night']); }
+    if (win) { S.bosses[g.w] = (S.bosses[g.w] || 0) + 1; const prize = g.timed ? 100 : 50; gainXP(prize); g.xp += prize; if (g.lives === 3) award(['boss']); if (nightDone() === 5) award(['night']); }
     if (win && g.timed && g.w < 10) extra = `<button class="btn ghost" data-boss="${g.w + 1}">Next: ${BOSS[g.w + 1].name}</button>`;
     if (win && g.w < 5) extra = `<button class="btn ghost" data-world="${g.w + 1}">World ${g.w + 1}: ${WORLDS[g.w + 1].name}</button>`;
   }
   if (g.mode === 'duel') {
     const d = g.duel, r = duelResult(g), t = tally(d.mine.r, d.theirs.r), n = cleanName(d.card.name) || 'A player'; again = '';
-    if (r) { count(d.u, r); if (r === 'w') { S.xp += 50; g.xp += 50; award(['duel']); } }
+    if (r) { count(d.u, r); if (r === 'w') { gainXP(50); g.xp += 50; award(['duel']); } }
     const v = S.vs[d.u] || { w: 0, l: 0 };
     art = `<div class="versus${r === 'w' ? ' won' : r === 'l' ? ' lost' : ''}">${avatar(S.me, 'xl')}<span>vs</span>${avatar(d.card, 'xl')}</div>`;
     title = { w: 'You win!', l: `${safe(n)} wins`, d: 'A draw!' }[r] || 'Duel stopped'; score = `${t.me} : ${t.foe}`; snd = r === 'w' || r === 'd' ? 'win' : 'lose';
@@ -1723,14 +2130,14 @@ function finish(timeUp) {
     if (d.dirty || d.sending) flushSide(g);
   }
   if (g.mode === 'practice') { title = 'Practice done'; score = `${g.ok}/${g.done}`; line = `${esc(g.name)}: ${Math.round(g.ok / g.done * 100)}% right.`; }
-  if (g.mode === 'drill') { title = 'All fixed'; score = g.opt.keys.length; line = `${g.opt.keys.length === 1 ? 'That mistake is' : 'Those mistakes are'} answered right twice in a row.`; again = ''; }
+  if (g.mode === 'drill') { title = 'All fixed'; score = g.opt.keys.length; line = `${g.opt.keys.length === 1 ? 'That mistake is' : 'Those mistakes are'} answered right twice in a row.`; again = ''; if (g.opt.back) extra = '<button class="btn" data-go="mistakes">Back to my mistakes</button>'; }
   save();
   const w = g.w, opt = g.opt, keys = [...new Set(g.misses.map(x => x.key))];
   stopSession(); document.body.classList.remove('playing');
   sound(snd); (g.later || []).forEach(f => f());
   const seen = new Set(), rows = g.misses.filter(x => !seen.has(x.key) && seen.add(x.key)).map(x => { const q = makeQ(x.key); return `<div class="miss"><div class="eq">${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid(x)}</p></div>`; }).join('');
   app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="grow"></div>${muteBtn()}</header><main class="page${g.duel ? ' afterduel' : ''}"><div class="big">${art}<h1>${title}</h1><div class="score">${score}</div><p>${line}</p><p>+${g.xp} XP${g.bestCombo > 2 && g.mode !== 'exam' ? `, best combo ${g.bestCombo}` : ''}</p></div>
-  <div class="row">${g.duel ? extra : ''}${g.mode !== 'drill' && keys.length ? `<button class="btn${g.duel ? ' ghost' : ''}" id="fix">Practise my mistakes</button>` : ''}${again ? `<button class="btn ${keys.length ? 'ghost' : ''}" id="again">${g.mode === 'boss' && g.lives <= 0 ? 'Rematch' : 'Go again'}</button>` : ''}${g.duel ? '' : extra}<button class="btn ${again || g.duel || keys.length && g.mode !== 'drill' ? 'ghost' : ''}" data-do="leave">Back to the wheel</button></div>
+  <div class="row">${g.duel ? extra : ''}${g.mode !== 'drill' && keys.length ? `<button class="btn${g.duel ? ' ghost' : ''}" id="fix">Practise my mistakes</button>` : ''}${again ? `<button class="btn ${keys.length ? 'ghost' : ''}" id="again">${g.mode === 'boss' && g.lives <= 0 ? 'Rematch' : 'Go again'}</button>` : ''}${g.duel ? '' : extra}<button class="btn ${again || g.duel || g.opt.back || keys.length && g.mode !== 'drill' ? 'ghost' : ''}" data-do="leave">Back to the wheel</button></div>
   ${rows && g.mode !== 'drill' ? `<h2>${keys.length === 1 ? 'Your mistake' : `Your ${keys.length} mistakes`}</h2>${rows}` : ''}</main>`;
   if ($('#fix')) $('#fix').onclick = () => start('drill', { keys });
   if ($('#rematch')) $('#rematch').onclick = () => challenge(g.duel.u, opt.set);
@@ -1752,6 +2159,106 @@ function nightScreen() {
   stopSession(); document.body.classList.remove('playing');
   app.innerHTML = `${pageTop('Night bosses', `${nightDone()} of 5 beaten`)}<main class="page"><h1>Answer before they strike</h1><p class="tip">Every question has a clock. Run out of time or miss, and you lose one of your 3 lights. Answer in the first half of the time to hit twice. At half health the boss gets angry and the clock runs shorter.</p><div class="pick">${Object.keys(NIGHT).map(i => `<button class="card nightcard" data-boss="${i}">${bossSVG(i, S.bosses[i] ? 'hit' : 'idle')}<span class="t"><b>${BOSS[i].name}</b><small>${NIGHT[i].skill}</small><small class="tag">${S.bosses[i] ? `✓ Beaten${S.bosses[i] > 1 ? ` ${S.bosses[i]} times` : ''}` : `${NIGHT[i].hp} health`}</small></span></button>`).join('')}</div></main>`;
   scrollTo(0, 0); $('.pick button').focus({ preventScroll: true });
+}
+
+/* ============ 15c. MY MISTAKES ============ */
+// Questions you missed and have not made safe since, the most missed first.
+const missed = () => Object.keys(S.items).filter(k => ALL_KEYS.includes(k) && S.items[k].w > 0 && S.items[k].b < 3).sort((a, b) => S.items[b].w - S.items[a].w || S.items[a].b - S.items[b].b || S.items[b].t - S.items[a].t);
+function mistakesScreen() {
+  stopSession(); document.body.classList.remove('playing');
+  const all = missed(), top = all.slice(0, 10), rest = all.slice(10, 40), fixed = Object.values(S.items).filter(x => x.w > 0 && x.b >= 3).length, card = (k, open) => {
+    const q = makeQ(k), it = S.items[k];
+    return `<div class="miss"><div class="eq">${solved(q)}</div>${open ? `<p>${explain(q)}</p>` : ''}<p class="you">Missed ${it.w === 1 ? 'once' : it.w + ' times'}, ${it.r ? `right ${it.r === 1 ? 'once' : it.r + ' times'}` : 'not right yet'}</p></div>`;
+  };
+  app.innerHTML = `${pageTop('My mistakes', all.length ? `${all.length} to fix` : 'All clear')}<main class="page mistakes">${all.length ? `<h1>The ${top.length === 1 ? 'one' : top.length} you miss most</h1><p class="tip">The practice goes on until each of these is right twice in a row. After a few right answers without a hint, a value leaves this page.${fixed ? ` Fixed so far: ${fixed}.` : ''}</p><div class="row left"><button class="btn" id="fixtop">Practise ${top.length === 1 ? 'it' : 'these ' + top.length}</button></div>${top.map(k => card(k, true)).join('')}${rest.length ? `<details><summary>Show ${rest.length} more</summary>${rest.map(k => card(k)).join('')}</details>` : ''}`
+    : `<div class="big"><h1>Nothing to fix</h1><p>${fixed ? `You fixed ${fixed === 1 ? 'your only mistake' : `all ${fixed} mistakes`}.` : 'Values you get wrong will be collected here.'}</p><div class="row"><button class="btn" data-go="practice">Practise something</button></div></div>`}</main>`;
+  if ($('#fixtop')) $('#fixtop').onclick = () => start('drill', { keys: top, back: true });
+  scrollTo(0, 0); const b = $('main .btn'); if (b) b.focus({ preventScroll: true });
+}
+
+/* ============ 15d. EXAM-STYLE QUESTIONS ============ */
+function paperScreen() {
+  stopSession(); document.body.classList.remove('playing');
+  const n = id => S.paper[id] || { r: 0, w: 0 }, tick = (id, t, sub, stub) => `<button class="card ticket" data-paper="${id}"><span class="t"><b>${t}</b><small>${sub}</small></span><span class="stub">${stub}</span></button>`;
+  app.innerHTML = `${pageTop('Exam-style questions', 'No timer, full solutions')}<main class="page"><h1>What do you want to solve?</h1><p class="tip">These are longer, so take a pen and paper. Every question is new. The hint button shows the solution one step at a time.</p><div class="pick">${tick('mix', 'A bit of everything', 'All six kinds, mixed', '∞')}${Object.entries(PAPER).map(([id, p]) => { const x = n(id); return tick(id, p.name, `For example: ${p.sub}`, x.r + x.w ? `${x.r}/${x.r + x.w}<br><small>right</small>` : `[${p.marks}]`); }).join('')}</div></main>`;
+  scrollTo(0, 0); $('.pick button').focus({ preventScroll: true });
+}
+function startPaper(topic) {
+  stopSession();
+  G = { mode: 'paper', paper: true, opt: {}, topic, name: topic === 'mix' ? 'A bit of everything' : PAPER[topic].name, i: 0, ok: 0, done: 0, got: 0, of: 0, xp: 0, combo: 0, misses: [], old: [] };
+  document.body.classList.add('playing');
+  const k = (x, t = x, l = '') => `<button data-k="${x}"${l ? ` aria-label="${l}"` : ''}>${t}</button>`;
+  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Stop and see my result">${ICON.back}</button><div class="title grow"></div><div class="stat"></div>${muteBtn()}</header>
+  <main class="paper"><div class="stage"><section class="sheet"></section><div class="console"><div class="entry"><input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="90" aria-label="Your answer"><button class="btn" data-do="check">Check</button></div><div class="note"></div>
+  <div class="keys">${k(1)}${k(2)}${k(3)}${k('√', '√', 'square root')}${k('π', 'π', 'pi')}${k(4)}${k(5)}${k(6)}${k('/', '/', 'fraction bar')}${k('−', '−', 'minus')}${k(7)}${k(8)}${k(9)}${k(',', ',', 'comma')}${k('back', '⌫', 'delete')}${k('(')}${k(')')}${k(0)}${k('+')}<button class="word hintbtn" data-do="hint">Hint</button><button class="btn go" data-do="check">Check</button></div><div class="fb" hidden></div></div></div></main>`;
+  wireInput(); paperNext();
+}
+function paperHead() {
+  $('.title').innerHTML = `${esc(G.name)}<small>${G.done ? `${G.ok} right of ${G.done}` : 'Take your time'}</small>`;
+  $('.stat').innerHTML = G.done ? `${G.got}/${G.of}<small>marks</small>` : '';
+}
+function paperNext() {
+  let q; for (let i = 0; i < 40; i++) { q = paperQ(G.topic); if (!G.old.includes(q.sig)) break; }
+  G.old = [...G.old, q.sig].slice(-12); G.i++; G.q = q; G.phase = 'ask'; G.hints = 0;
+  const set = q.expect.kind === 'set';
+  $('.sheet').innerHTML = `<p class="no"><b>${G.i}.</b> ${q.ask}<span>[${q.marks} mark${q.marks === 1 ? '' : 's'}]</span></p><div class="eqbox"><math displaystyle="true">${tx(q.eq)}</math></div>${q.dom ? `<p class="dom">for ${mt(q.dom)}</p>` : ''}<div class="mine"></div><ol class="hints"></ol>`;
+  $('.fb').hidden = true; $('.note').textContent = ''; $('.keys').classList.remove('resting'); $('.entry').classList.remove('nudge'); inp.classList.remove('idle'); $('.stage').classList.remove('right');
+  $$('[data-do=check]').forEach(b => b.textContent = 'Check'); $('.hintbtn').disabled = false;
+  inp.value = ''; inp.placeholder = set ? 'All solutions, with commas' : 'Exact value'; paperDraw(); paperHead(); scrollTo(0, 0); inp.focus({ preventScroll: true });
+}
+function paperDraw() {
+  if (G.phase !== 'ask') return;
+  const box = $('.mine'); box.innerHTML = `<math displaystyle="true">${G.q.lead ? tx(G.q.lead) : ''}<mo>=</mo>${preview(G.q.expect, inp.value)}</math>`;
+  $$('.sheet .eqbox math, .sheet .mine math').forEach(x => { x.style.fontSize = ''; const w = x.getBoundingClientRect().width, max = $('.sheet').clientWidth - 36; if (w > max) x.style.fontSize = `${(max / w * 100).toFixed(1)}%`; });
+}
+function paperHint() {
+  if (G.phase !== 'ask') return;
+  const left = G.q.steps.length - 1 - G.hints; if (left < 1) return;
+  if (!G.hints) sound('hint');
+  $('.hints').insertAdjacentHTML('beforeend', `<li>${G.q.steps[G.hints++]}</li>`); live.textContent = $('.hints').lastChild.textContent;
+  if (left === 1) { $('.hintbtn').disabled = true; note('The last step is yours.'); }
+  inp.focus({ preventScroll: true });
+}
+function paperAct() {
+  if (G.phase !== 'ask') return paperNext();
+  const q = G.q; let r = check(q.expect, inp.value);
+  if (r.verdict === 'empty') return;
+  // 0.8 is as exact as 4/5
+  if (r.verdict === 'decimal' && q.expect.kind === 'val' && !/[√π]/.test(q.expect.v) && same(parse(inp.value.trim().replace(/^(-?\d+),(\d+)$/, '$1.$2')).val, parse(q.expect.v).val)) r = { verdict: 'right' };
+  if (/decimal|unit|unreadable/.test(r.verdict)) { note(r.msg); sound('nudge'); const e = $('.entry'); e.classList.remove('nudge'); void e.offsetWidth; e.classList.add('nudge'); return; }
+  const right = r.verdict === 'right', rank0 = rankIdx(S.xp), typed = inp.value, p = S.paper[q.topic] = S.paper[q.topic] || { r: 0, w: 0 };
+  G.phase = 'fb'; G.done++; G.of += q.marks; p[right ? 'r' : 'w']++; countDay();
+  const gain = right ? q.marks * (G.hints ? 5 : 10) : 0;
+  if (right) { G.ok++; G.got += q.marks; G.xp += gain; gainXP(gain); } else G.misses.push({ q, typed });
+  award([...(streakNow() >= 7 ? ['week'] : []), ...(Object.keys(PAPER).every(k => S.paper[k] && S.paper[k].r) ? ['paper'] : [])]); save();
+  if (rankIdx(S.xp) > rank0) toast(`New rank: <b>${RANKS[rankIdx(S.xp)][1]}</b>`);
+  sound(right ? 'right' : 'wrong', 3); $('.stage').classList.toggle('right', right); $('.hints').innerHTML = ''; $('.keys').classList.add('resting'); $('.note').textContent = '';
+  $('.mine').innerHTML = `<math displaystyle="true">${q.lead ? tx(q.lead) : ''}<mo>=</mo>${paperAnswer(q)}</math>`;
+  const fb = $('.fb'); fb.hidden = false;
+  fb.innerHTML = `<div class="ans"><b class="${right ? 'yes' : ''}">${right ? `✓ Correct, ${q.marks} marks, +${gain} XP` : r.partial ? 'Not all of them.' : 'Not quite.'}</b></div>${right ? '' : `<p class="you">You wrote <math>${preview(q.expect, typed)}</math></p>`}<h3>Solution</h3><ol class="steps">${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+  live.textContent = fb.textContent; $$('[data-do=check]').forEach(b => b.textContent = 'Next question'); $('.hintbtn').disabled = true;
+  inp.value = ''; inp.placeholder = touchQ.matches ? 'Read the solution' : 'Press Enter for the next one'; inp.classList.add('idle'); paperHead(); inp.focus({ preventScroll: true });
+}
+function paperEnd() {
+  const g = G; stopSession(); document.body.classList.remove('playing'); sound(g.got * 2 >= g.of ? 'win' : 'lose');
+  app.innerHTML = `${pageTop('Exam-style questions', esc(g.name))}<main class="page"><div class="big"><h1>${g.ok === g.done ? 'All correct' : 'Your result'}</h1><div class="score">${g.got}/${g.of}</div><p>marks, from ${g.done} question${g.done === 1 ? '' : 's'}</p><p>+${g.xp} XP</p></div><div class="row"><button class="btn" data-paper="${g.topic}">Keep going</button><button class="btn ghost" data-go="paper">Other questions</button><button class="btn ghost" data-do="leave">Back to the wheel</button></div>
+  ${g.misses.length ? `<h2>Look at ${g.misses.length === 1 ? 'this one' : 'these'} again</h2>${g.misses.map(({ q, typed }) => `<div class="miss"><p>${q.ask}</p><div class="eq">${mt(q.eq)}</div>${q.dom ? `<p class="you">for ${mt(q.dom)}</p>` : ''}<ol class="steps">${q.steps.map(s => `<li>${s}</li>`).join('')}</ol><p class="you">You wrote <math>${preview(q.expect, typed)}</math></p></div>`).join('')}` : ''}</main>`;
+  scrollTo(0, 0); $('.row .btn').focus({ preventScroll: true });
+}
+
+/* ============ 15e. ON THE PHONE ============ */
+let installer = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; });
+function phoneHelp() {
+  dlg.innerHTML = `<h2>Big Wheel on your phone</h2><p>It gets its own icon, opens like an app, and works without internet.</p>${installer ? '<div class="row left"><button class="btn" id="install">Install now</button></div>' : ''}<h3>iPhone or iPad</h3><ol class="steps"><li>Open the game in Safari.</li><li>Tap Share, then “Add to Home Screen”.</li><li>Open it from the new icon and sign in once. Without signing in, the icon starts from zero.</li></ol><h3>Android</h3><ol class="steps"><li>Open the game in Chrome.</li><li>Open the ⋮ menu and tap “Add to Home screen”.</li></ol><div class="row"><button class="btn ghost" id="copylink">Copy the link</button><button class="btn" data-do="close" autofocus>Done</button></div>`;
+  if ($('#install')) $('#install').onclick = async () => { const i = installer; installer = null; dlg.close(); i.prompt(); };
+  $('#copylink').onclick = async () => { try { await navigator.clipboard.writeText(SITE); toast('Link copied'); } catch (e) { toast(SITE, 8000); } };
+  if (!dlg.open) dlg.showModal();
+}
+if (location.protocol === 'https:' || location.hostname === '127.0.0.1') {   // the single file on a computer needs none of this
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l);
+  if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 /* ============ 16. LEARN ============ */
@@ -1791,14 +2298,15 @@ function progress() {
 function settings() {
   const paint = () => {
     dlg.innerHTML = `<h2>Settings</h2><h3>Question types</h3>${[1, 2, 3, 4, 5, 6].map(t => `<label class="switch"><input type="checkbox" data-type="${t}" ${S.set.types[t] ? 'checked' : ''}><span>${TYPE_NAMES[t]}<small>${TYPE_EXAMPLES[t]}</small></span></label>`).join('')}<p class="typenote">Used in the worlds, “Everything” practice, speed run and exam. An angle needs all its facts to light up, so switch them all on for the full wheel.</p>
-    <h3>Appearance</h3><div class="seg">${['auto', 'light', 'dark'].map(t => `<button data-theme="${t}" aria-pressed="${S.set.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
+    <h3>Design</h3><p style="margin-top:0">Now: ${STYLES[styleNow()].name}</p>${styleNow() === 'fair' ? shades() : ''}<button class="btn ghost" id="more" style="margin-top:8px">Choose a design</button>
     <div class="row"><button class="btn ghost" data-do="reset">Reset progress</button><button class="btn" data-do="close">Done</button></div>`;
     $$('[data-type]', dlg).forEach(c => c.onchange = () => {
       const t = c.dataset.type; S.set.types[t] = c.checked;
       if (!Object.values(S.set.types).some(Boolean)) { S.set.types[t] = true; c.checked = true; $('.typenote', dlg).textContent = 'At least one type has to stay on.'; }
       save();
     });
-    $$('button[data-theme]', dlg).forEach(b => b.onclick = () => { S.set.theme = b.dataset.theme; save(); theme(); paint(); $(`button[data-theme=${S.set.theme}]`, dlg).focus(); });
+    $$('[data-shade]', dlg).forEach(b => b.addEventListener('click', () => { paint(); $(`[data-shade=${S.set.theme}]`, dlg).focus(); }));
+    $('#more').onclick = () => { dlg.close(); profile(); $('#designs').scrollIntoView(); };
   };
   paint(); if (!dlg.open) dlg.showModal();
 }
@@ -1807,20 +2315,40 @@ function askReset() {
   if (!dlg.open) dlg.showModal();
   $('#wipe').onclick = () => { const { set, me } = S; S = fresh(); S.set = set; S.me = me; save(); dlg.close(); home(); toast('Progress reset. The wheel is dark again.'); };
 }
+/* Designs. The colours of each one are in the style sheet, these are only for the little previews: page, paper, ink, lamp, extra. */
+const STYLES = {
+  fair:      { name: 'Fairground', sub: 'The original, light or dark', c: ['#11232d', '#1a323d', '#f5f0de', '#ffca4b', '#c9452e'] },
+  blueprint: { name: 'Blueprint', sub: 'White lines on blue', dark: true, c: ['#1346a8', '#1346a8', '#ffffff', '#ffffff', '#8ff0ff'] },
+  metro:     { name: 'Underground map', sub: 'The circle is a metro line', c: ['#ffffff', '#ffffff', '#101820', '#ffd200', '#0019a8'] },
+  notebook:  { name: 'Exercise book', sub: 'Pen on squared paper', c: ['#fbfcfe', '#fbfcfe', '#1b3a8c', '#ffe14d', '#c8232c'] },
+  handheld:  { name: 'Handheld console', sub: 'Four greens and big pixels', c: ['#c4d6a0', '#d5e4b4', '#16301c', '#2f5d34', '#7d9c6a'] },
+  sticker:   { name: 'Stickers', sub: 'Loud, with thick outlines', c: ['#b9a7ff', '#ffffff', '#17102e', '#ffe03a', '#ff5c39'] },
+  quiet:     { name: 'Quiet', sub: 'Thin lines, one orange', c: ['#e9eeea', '#e9eeea', '#1f2d27', '#e8743b', '#e8743b'] }
+};
+const styleNow = () => STYLES[S.set.style] ? S.set.style : 'fair';
 function theme() {
-  const t = S.set.theme;
-  document.documentElement.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+  const t = S.set.theme, y = styleNow(), d = document.documentElement.dataset;
+  d.style = y;
+  d.theme = y !== 'fair' ? (STYLES[y].dark ? 'dark' : 'light') : t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+  const c = $('meta[name=theme-color]'); if (c) c.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
+const shades = () => `<div class="seg" role="group" aria-label="Light or dark">${['auto', 'light', 'dark'].map(t => `<button data-shade="${t}" aria-pressed="${S.set.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>`;
+function stylePic([bg, paper, ink, lamp, extra], id) {         // a tiny wheel in the colours of the design
+  const r = id === 'metro' ? 4.5 : 1.6, p = [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const [x, y] = pos(a, 24); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${a < 180 ? lamp : paper}" stroke="${ink}" stroke-width="1.4"/>`; }).join(''), grid = { blueprint: '#ffffff3d', notebook: '#cfdcf3' }[id];
+  let g = ''; if (grid) for (let i = -60; i <= 60; i += 10) g += `<path d="M${i} -36V36M-64 ${i / 2}H64" stroke="${grid}" stroke-width=".7"/>`;
+  return `<svg viewBox="-64 -36 128 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-64-36H64V36H-64z" fill="${bg}"/>${g}<circle r="24" fill="${paper}" stroke="${id === 'metro' ? lamp : ink}" stroke-width="${r}"/><path d="M0 0L17-17" stroke="${ink}" stroke-width="1.6"/><path d="M0 0H17" stroke="${extra}" stroke-width="3"/>${p}</svg>`;
+}
+const designs = () => `<div class="styles" role="group" aria-label="Design">${Object.entries(STYLES).map(([id, s]) => `<button data-look="${id}" aria-pressed="${styleNow() === id}">${stylePic(s.c, id)}<span><b>${s.name}</b><small>${s.sub}</small></span></button>`).join('')}</div><div class="shaderow"${styleNow() === 'fair' ? '' : ' hidden'}>${shades()}</div>`;
 
 /* ============ 17b. PROFILE ============ */
-const streakBtn = () => { const n = streakNow(), on = played(dayStr()); return `<button class="streak${on ? ' on' : ''}" data-go="profile" aria-label="Day streak: ${n}. ${on ? 'You practised today' : 'Not practised yet today'}" title="${on ? 'You practised today' : 'Answer one question today to keep the streak'}">${ICON.flame}<b>${n}</b></button>`; };
+const streakBtn = () => { const n = streakNow(), on = played(dayStr()); return `<button class="streak${on ? ' on' : ''}" data-go="profile" aria-label="Day streak: ${n}. ${on ? 'You practised today' : 'Not practised yet today'}" title="${on ? 'You practised today' : 'Answer one question today to keep the streak going'}">${ICON.flame}<b>${n}</b></button>`; };
 const untilMidnight = () => { const t = new Date(), e = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1), m = Math.max(1, Math.ceil((e - t) / 6e4)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
 const rankBar = xp => { const ri = rankIdx(xp), hi = RANKS[ri + 1], lo = RANKS[ri][0]; return `<span class="bar" style="display:block"><i style="width:${hi ? (xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span>`; };
 function calendar() {                                          // the last five weeks, Monday to Sunday
-  const today = dayStr(), wd = (new Date().getDay() + 6) % 7; let out = '';
+  const today = dayStr(), wd = (new Date().getDay() + 6) % 7, { frozen } = streaks(); let out = '';
   for (let i = -28 - wd; i < 7 - wd; i++) {
-    const d = stepDay(today, i), on = played(d), n = S.days[d] || 0, say = new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
-    out += `<i class="${on ? 'on' : ''}${i === 0 ? ' now' : ''}${i > 0 ? ' later' : ''}" title="${say}${on ? n ? `: ${n} answer${n === 1 ? '' : 's'}` : ': practised' : ''}">${+d.slice(8)}</i>`;
+    const d = stepDay(today, i), on = played(d), ice = frozen.has(d), n = S.days[d] || 0, say = new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    out += `<i class="${on ? 'on' : ''}${ice ? 'ice' : ''}${i === 0 ? ' now' : ''}${i > 0 ? ' later' : ''}" title="${say}${on ? n ? `: ${n} answer${n === 1 ? '' : 's'}` : ': practised' : ice ? ': frozen' : ''}">${+d.slice(8)}</i>`;
   }
   return `<div class="cal" role="img" aria-label="Days you practised in the last five weeks">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<b>${x}</b>`).join('')}${out}</div>`;
 }
@@ -1832,11 +2360,12 @@ function profile() {
   app.innerHTML = `${pageTop('My profile', signedIn() ? 'Saved online' : 'Saved on this device')}<main class="page me">
   <section class="idcard"><button class="avabtn" data-do="editme" aria-label="Change my picture and name">${avatar(S.me, 'xl')}<span>Edit</span></button><div class="grow"><h1>${safe(S.me.name) || 'Your name'}</h1><p><b>${RANKS[ri][1]}</b> · ${S.xp} XP</p>${rankBar(S.xp)}<p class="tip">${nx ? `${nx[0] - S.xp} XP until ${nx[1]}` : 'There is no higher rank.'}</p></div></section>
   ${signedIn() ? '' : `<section class="note2"><p>${A.uid ? 'You were signed out. Sign in again to keep saving online.' : 'Sign in to play with the same progress on your phone and computer, and to add friends.'}</p><button class="btn" data-do="signin">${A.uid ? 'Sign in' : 'Create account or sign in'}</button></section>`}
-  <h2>Day streak</h2><section class="streakbox"><div class="flamebig${on ? ' on' : ''}">${ICON.flame}<b>${n}</b><span>${n === 1 ? 'day' : 'days'} in a row</span></div><div class="grow">${calendar()}<p class="tip">${on ? 'Today counts already. The next day starts at midnight.' : n ? `Answer one question in the next ${untilMidnight()} to keep your streak.` : 'Answer one question to start a streak.'} Longest: ${streakBest()}.</p></div></section>
-  <h2>What I have done</h2><div class="stats">${stat(litCount() + '/17', 'angles lit')}${stat(r, 'right answers')}${stat(all ? Math.round(r / all * 100) + '%' : '–', 'of all answers right')}${stat(beaten + '/10', 'bosses beaten')}${stat(`${won} : ${lost}`, 'duels won and lost')}${stat(S.best.speed || '–', 'best speed run')}${stat(S.best.exam === null ? '–' : S.best.exam + '/20', 'best exam')}${stat(Object.keys(S.days).length, 'days practised')}</div>
+  <h2>Day streak</h2><section class="streakbox"><div class="flamebig${on ? ' on' : ''}">${ICON.flame}<b>${n}</b><span>${n === 1 ? 'day' : 'days'} in a row</span></div><div class="grow">${calendar()}<p class="tip">${on ? 'Today counts already. The next day starts at midnight.' : n ? `Answer one question in the next ${untilMidnight()} to keep your streak going.` : 'Answer one question to start a streak.'} Longest: ${streakBest()}.</p><p class="tip"><b>Streak freeze:</b> one missed day a week does not break your streak. This week’s freeze is ${streaks().ready ? 'ready' : 'used'}.</p></div></section>
+  <h2 id="designs">Design</h2>${designs()}
+  <h2>What I have done</h2><div class="stats">${stat(litCount() + '/17', 'angles lit')}${stat(r, 'right answers')}${stat(all ? Math.round(r / all * 100) + '%' : '–', 'of all answers right')}${stat(beaten + '/10', 'bosses beaten')}${stat(`${won} : ${lost}`, 'duels won and lost')}${stat(S.best.speed || '–', 'best speed run')}${stat(S.best.exam === null ? '–' : S.best.exam + '/20', 'best exam')}${stat(Object.keys(S.days).length, 'days practised')}${stat(Object.values(S.paper).reduce((a, x) => a + (x.r || 0), 0), 'exam-style solved')}${stat(S.week[weekOf(dayStr())] || 0, 'XP this week')}</div>
   <h2>Achievements, ${got} of ${Object.keys(ACH).length}</h2><div class="ach">${Object.entries(ACH).sort((a, b) => !!S.ach[b[0]] - !!S.ach[a[0]]).map(([k, [n, t]]) => `<div class="${S.ach[k] ? 'got' : ''}"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.5"/><path d="${STAR}"/></svg><span><b>${n}${S.ach[k] ? ' ✓' : ''}</b><small>${t}${S.ach[k] && when(S.ach[k]) ? `, ${when(S.ach[k])}` : ''}</small></span></div>`).join('')}</div>
   <h2>Ranks</h2><p style="line-height:1.9">${RANKS.map(([x, n], i) => i === ri ? `<b>${n}</b>` : i < ri ? `${n} ✓` : `<span style="color:var(--mute)">${n} (${x})</span>`).join(', ')}</p>
-  <div class="row"><button class="btn ghost" data-go="friends">Friends and 1v1</button><button class="btn ghost" data-go="progress">Angle by angle</button>${signedIn() ? '<button class="btn ghost" data-do="signin">Account</button>' : ''}</div></main>`;
+  <div class="row"><button class="btn ghost" data-go="friends">Friends and 1v1</button><button class="btn ghost" data-go="progress">Angle by angle</button>${standalone() ? '' : '<button class="btn ghost" data-do="phone">Put it on my phone</button>'}${signedIn() ? '<button class="btn ghost" data-do="signin">Account</button>' : ''}</div></main>`;
   scrollTo(0, 0);
 }
 // Any photo becomes a small square picture, made on this device.
@@ -1893,8 +2422,10 @@ function paintFriends(force) {
   const row = (l, btns, sub) => { const u = other(l), c = F.cards[u] || {}; return `<div class="card friend" data-u="${safe(u)}">${l.ok ? `<button class="who2" data-see="${safe(u)}">` : '<span class="who2">'}${avatar(c)}<span class="t"><b>${safe(nameOf(u))}</b><small>${sub(c, u)}</small></span>${l.ok ? '</button>' : '</span>'}${btns(l, c)}</div>`; };
   const asks = F.links.filter(l => !l.ok && l.by !== A.uid), sent = F.links.filter(l => !l.ok && l.by === A.uid), mine = friendsOf().sort((a, b) => (F.cards[other(b)].xp || 0) - (F.cards[other(a)].xp || 0));
   const about = (c, u) => { const v = S.vs[u]; return c.gone ? 'This account was deleted' : `${RANKS[rankIdx(+c.xp || 0)][1]}${cardStreak(c) ? `, ${+cardStreak(c)}-day streak` : ''}${v && v.w + v.l ? `<br>You ${v.w} : ${v.l} them` : ''}`; };
+  const table = league(), before = league(true), top = before[0].n ? before.filter(x => x.n === before[0].n) : [], who = x => x.me ? 'You' : safe(nameOf(x.u)), days = 7 - (new Date().getDay() + 6) % 7;
+  const ladder = mine.length ? `<h2>This week’s league</h2><ol class="league">${table.map(x => `<li class="${x.me ? 'me1' : ''}"><i>${table.findIndex(y => y.n === x.n) + 1}</i>${avatar(x.me ? S.me : x.c)}<b>${who(x)}</b><span>${x.n} XP</span></li>`).join('')}</ol><p class="tip">XP since Monday, from everything you play. ${days === 1 ? 'Ends tonight at midnight.' : `${days} days left.`}${top.length ? ` Last week: ${list(top.map(who))} won with ${top[0].n} XP.` : ''}</p>` : '';
   const html = `${asks.length ? `<h2>Wants to be your friend</h2>${asks.map(l => row(l, l => `<span class="acts"><button class="btn ghost" data-drop="${safe(l.id)}">No</button><button class="btn" data-yes="${safe(l.id)}">Accept</button></span>`, about)).join('')}` : ''}
-  <h2>Your friends</h2>${mine.length ? mine.map(l => row(l, (l, c) => c.gone ? `<button class="btn ghost" data-drop="${safe(l.id)}">Remove</button>` : `<button class="btn" data-duel="${safe(other(l))}">1v1</button>`, about)).join('') : '<p class="tip">Nobody here yet. Send a friend your code or invite link.</p>'}
+  ${ladder}<h2>Your friends</h2>${mine.length ? mine.map(l => row(l, (l, c) => c.gone ? `<button class="btn ghost" data-drop="${safe(l.id)}">Remove</button>` : `<button class="btn" data-duel="${safe(other(l))}">1v1</button>`, about)).join('') : '<p class="tip">Nobody here yet. Send a friend your code or invite link.</p>'}
   ${sent.length ? `<h2>Waiting for an answer</h2>${sent.map(l => row(l, l => `<button class="btn ghost" data-drop="${safe(l.id)}">Cancel</button>`, () => 'Request sent')).join('')}` : ''}
   <p class="tip">A 1v1 is live: you both get the same questions and ${LIGHTS} lights. In every round the faster right answer wins and the other one loses a light. Both of you need the game open.</p>`;
   if (box.now === html && !force) return;                      // nothing new: do not pull a button away from under a finger
@@ -1926,14 +2457,16 @@ function waitScreen(u, set) {
 /* ============ 18. EVENTS ============ */
 const DO = {
   mute(b) { S.set.mute = !S.set.mute; save(); b.outerHTML = muteBtn(); if (inp) inp.focus({ preventScroll: true }); else $('[data-do=mute]').focus(); sound('right', 2); },
-  settings, account: () => profile(), signin: () => account(), editme: editMe, leave: () => G && G.duel ? askQuit() : G && G.mode === 'practice' && G.done >= 5 ? finish() : home(), check: act, hint: showHint, reset: askReset, close: () => dlg.close()
+  settings, phone: phoneHelp, account: () => profile(), signin: () => account(), editme: editMe, leave: () => G && G.duel ? askQuit() : G && G.mode === 'practice' && G.done >= 5 ? finish() : G && G.paper ? (G.done ? paperEnd() : paperScreen()) : home(), check: act, hint: showHint, reset: askReset, close: () => dlg.close()
 };
-const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: practiceScreen, night: nightScreen, speed: () => start('speed'), exam: () => start('exam'), progress, profile: () => profile(), friends: () => friendsScreen() };
+const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: practiceScreen, night: nightScreen, speed: () => start('speed'), exam: () => start('exam'), mistakes: () => mistakesScreen(), paper: () => paperScreen(), progress, profile: () => profile(), friends: () => friendsScreen() };
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) {
     const s = b.dataset;
-    if (s.do) DO[s.do](b); else if (s.go) GO[s.go](); else if (s.world) start('world', { w: +s.world }); else if (s.boss) start('boss', { w: +s.boss }); else if (s.set) start('practice', { set: s.set });
+    if (s.do) DO[s.do](b); else if (s.go) GO[s.go](); else if (s.world) start('world', { w: +s.world }); else if (s.boss) start('boss', { w: +s.boss }); else if (s.set) start('practice', { set: s.set }); else if (s.paper) startPaper(s.paper);
+    else if (s.look) { S.set.style = s.look; save(); theme(); $$('[data-look]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.shaderow').hidden = s.look !== 'fair'; }
+    else if (s.shade) { S.set.theme = s.shade; save(); theme(); $$('[data-shade]').forEach(x => x.setAttribute('aria-pressed', x.dataset.shade === s.shade)); }
     else if (s.k) insert(s.k); else if (s.open) { L.open.add(s.open); learnPaint(); } else if ('twin' in s) { L.d = L.d ? 0 : 360; learnPaint(); } else if (s.drill) start('practice', { angle: +s.drill });
     return;
   }

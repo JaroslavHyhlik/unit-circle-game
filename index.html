@@ -90,7 +90,9 @@ header .grow{flex:1;min-width:0}
 .fb{margin-top:10px;background:var(--panel);border-radius:18px;padding:12px 18px;text-align:center}.fb .ans{font-size:1.45rem;margin:0 0 4px}.fb .ans b{font:700 1rem/1 var(--round);color:var(--bad)}.fb p{margin:4px 0;line-height:1.6;text-wrap:pretty}.fb .you{color:var(--mute);font-size:.95rem}
 .boss{display:flex;gap:12px;align-items:center;width:min(100%,560px);margin-bottom:6px}.boss>svg{width:84px;height:84px;flex:none}.boss.hit>svg{animation:shake .35s}.boss.gloat>svg{animation:hop .35s}@keyframes shake{20%{transform:translateX(-7px) rotate(-6deg)}60%{transform:translateX(7px) rotate(5deg)}}
 .bub{background:var(--panel);border-radius:14px;padding:7px 14px;flex:1;min-height:42px;font-weight:600;line-height:1.3}.boss .hp{display:flex;gap:4px;margin:6px 2px 0}.boss .hp i{flex:1;height:8px;border-radius:4px;background:var(--stripe)}.boss .hp i.off{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
-@media(min-width:1020px){.hasboss .stage{--off:340px}.boss{position:absolute;left:8px;top:12%;width:200px;flex-direction:column;text-align:center}.boss>svg{width:150px;height:150px}.boss>div{width:100%}}
+@media(min-width:1020px){.hasboss .stage,.timed .stage{--off:340px}.boss{position:absolute;left:8px;top:12%;width:200px;flex-direction:column;text-align:center}.boss>svg{width:150px;height:150px}.boss>div{width:100%}}
+.atk{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 2px 0}.atk i{display:block;height:100%;background:var(--lamp);transform-origin:left;transition:transform .1s linear}.atk.low i{background:var(--bad)}.boss.rage .bub{box-shadow:0 0 0 3px var(--bad)}.timed .stage{--off:431px}.touch .timed .stage{--off:468px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:16px 0}.pick .card{margin:0;min-height:84px}.pick .bar{margin-top:8px}.nightcard svg{width:84px;height:84px;flex:none}.nightcard:hover b{text-decoration:underline;text-underline-offset:3px}.tip{color:var(--mute);line-height:1.5;margin:8px 0}
 .lives{display:inline-flex;gap:4px;vertical-align:middle}.lives svg{width:18px;height:22px}
 /* results, learn, progress */
 .page{max-width:860px;margin:0 auto;padding:8px 18px 50px}.page h2{font-size:1.25rem;margin:28px 0 10px}
@@ -113,8 +115,9 @@ dialog .err{color:var(--bad);font-weight:600;min-height:1.4em}dialog .err.fine{c
 #toasts{position:fixed;left:0;right:0;top:20px;display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:9}.toast{font-size:.95rem;background:var(--lamp);color:var(--lampink);border-radius:14px;padding:9px 18px;font-weight:600;box-shadow:0 4px 14px #0004;animation:drop .25s ease-out;text-align:center;max-width:92vw}.toast b{font-family:var(--round)}@keyframes drop{from{transform:translateY(-30px);opacity:0}}
 @media(max-width:1019px){.home{grid-template-columns:minmax(0,1fr);max-width:620px;gap:14px}.home .mid{order:-1;--ring:min(100vw - 36px,calc(100dvh - 160px),520px)}.home .modes{order:0}.home .worlds{order:1}.learn{grid-template-columns:minmax(0,1fr);gap:10px;max-width:620px}}
 @media(max-width:600px){header{padding:8px 12px;gap:8px}.brand small{display:none}.rank .bar{width:auto}.stage{padding:0 8px 10px}.boss>svg{width:66px;height:66px}.fb{padding:10px 12px}.fb .ans{font-size:1.25rem}.pips i{width:7px;height:7px}.pips{gap:2px}.hidesm{display:none}}
-@media(max-width:430px){.brand{display:none}.rank{flex:1;min-width:0;text-align:left}.rank b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@media(max-height:700px){.touch.playing .awning{display:none}.touch .stage{--off:338px}.touch .hasboss .stage{--off:404px}.touch .keys button{height:39px}.touch .entry input{height:48px}.touch .boss>svg{width:52px;height:52px}.touch .note{margin:3px}.touch .console{margin-top:6px}}
+@media(max-width:430px){.timed .bub{font-size:.94rem;padding:6px 10px}.brand{display:none}.rank{flex:1;min-width:0;text-align:left}.rank b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-height:700px){.touch.playing .awning{display:none}.touch .stage{--off:338px}.touch .hasboss .stage{--off:404px}.touch .timed .stage{--off:420px}.touch .keys button{height:39px}.touch .entry input{height:48px}.touch .boss>svg{width:52px;height:52px}.touch .note{margin:3px}.touch .console{margin-top:6px}}
+@media(max-width:360px){.touch .timed .stage{--off:442px}}
 @media(max-height:720px) and (min-width:1020px){body:not(.touch) .stage{--off:350px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -668,6 +671,25 @@ const RANKS = [[0, 'Lost Tangent'], [200, 'Degree Dabbler'], [600, 'Right Angler
   [5000, 'Cosy Cosine'], [8000, 'Quadrant Hopper'], [12000, 'Root Canal Survivor'], [17000, 'Radian Royalty'], [24000, 'Hypotenuse Whisperer'], [33000, 'Grand Unit of the Circle']];
 const rankIdx = xp => RANKS.reduce((r, x, i) => xp >= x[0] ? i : r, 0);
 const multiplier = c => c >= 15 ? 5 : c >= 10 ? 4 : c >= 6 ? 3 : c >= 3 ? 2 : 1;
+// Practice sets and night bosses: which questions they ask. The night bosses always use their own types.
+const SETS = {
+  all:  { name: 'Everything', sub: 'All question types, mixed', on: () => true },
+  conv: { name: 'Degrees ↔ radians', sub: 'Convert both ways', on: k => /^(dr|rd):/.test(k) },
+  deg:  { name: 'sin, cos, tan of degrees', sub: 'For example: sin 150°', on: k => typeOf(k) === 1 },
+  rad:  { name: 'sin, cos, tan of radians', sub: 'For example: cos 5π/6', on: k => typeOf(k) === 2 }
+};
+const setKeys = id => { const own = ALL_KEYS.filter(SETS[id].on), on = id === 'all' ? own.filter(enabled) : own; return on.length ? on : own; };
+const NIGHT = {
+  6:  { set: SETS.conv.on, skill: 'Degrees ↔ radians', hp: 12 },
+  7:  { set: SETS.deg.on, skill: 'sin, cos, tan of degrees', hp: 12 },
+  8:  { set: SETS.rad.on, skill: 'sin, cos, tan of radians', hp: 12 },
+  9:  { set: k => typeOf(k) >= 5, skill: 'Backwards: find the angles and points', hp: 10 },
+  10: { set: () => true, skill: 'Everything at once', hp: 20, pace: 0.9 }
+};
+const nightDone = () => Object.keys(NIGHT).filter(i => S.bosses[i]).length;
+// Milliseconds to answer. Angry bosses hurry you, and typing on a phone takes a little longer.
+const timeFor = (q, w, rage, touch) => Math.round(1000 * ({ rv: 28, pc: 22, ck: 9 }[q.kind] || (q.unit === 'r' ? 15 : 14)) * (NIGHT[w].pace || 1) * (rage ? 0.75 : 1) * (touch ? 1.25 : 1));
+
 const ACH = {
   first:  ['First light', 'Light up your first angle'],
   q2:     ['Left turn', 'All sin, cos and tan of quadrant 2 without a mistake there'],
@@ -681,6 +703,7 @@ const ACH = {
   boss:   ['Untouched', 'Beat a boss without losing a life'],
   speed:  ['Twenty in sixty', '20 correct in one speed run'],
   exam:   ['Full marks', '20 out of 20 in the exam'],
+  night:  ['Night watch', 'Beat all five night bosses'],
   wheel:  ['Lights on', 'Light all 17 angles']
 };
 const areaOf = d => quad(d) || 'axes';
@@ -993,6 +1016,7 @@ function sound(name, n = 0) {
     if (name === 'nudge') tone(330, 0, 0.09, 'sine', 0.1);
     if (name === 'hint') { tone(620, 0, 0.09, 'sine', 0.08); tone(520, 0.07, 0.12, 'sine', 0.08); }
     if (name === 'lit') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.06, 0.22));
+    if (name === 'tick') tone(900, 0, 0.05, 'sine', 0.07);
     if (name === 'hit') { tone(160, 0, 0.12, 'square', 0.07, 70); tone(880, 0.05, 0.16); }
     if (name === 'win') [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.055, 0.2, 'triangle', 0.14));
     if (name === 'lose') [392, 330, 262].forEach((f, i) => tone(f, i * 0.1, 0.2, 'sine', 0.14));
@@ -1072,7 +1096,12 @@ const BOSS = {
   2: { name: 'Axel Crossways', intro: 'Four directions, one signpost. Lost already?', hit: ['Hey! You found my origin!', 'Straight along my axis. Rude.', 'I’m a cross, and now I am cross.', 'Zero respect. Correct, but zero respect.'], miss: ['Wrong way! They all look the same, don’t they?', 'Tan 90 sends its regards from nowhere.', 'I point, you wander. Lovely system.'], win: 'All right, all right. You know where you’re going.', lose: 'Turn left at zero. Or right. I forget.' },
   3: { name: 'Count Minus', intro: 'Good evening. I have come for your negative signs.', hit: ['You kept your minus? How uncivilised!', 'Ack! Correct signs! They burn!', 'I shall need a smaller cape.', 'My fangs! They’ve been simplified!'], miss: ['One sign for me. Delicious.', 'Cos is negative here, and so is my mood. Was.', 'You dropped something. I ate it.'], win: 'Curses. I am reduced to my absolute value.', lose: 'Your signs were exquisite. Do bring more.' },
   4: { name: 'Professor Undermole', intro: 'Welcome below the x-axis. Mind your head, and your sines.', hit: ['Daylight! Who let that in?', 'My tunnel! That was load-bearing!', 'Hmph. Someone has been digging.', 'Right between the quadrants!'], miss: ['It is terribly dark down here, isn’t it?', 'Sine is negative in my house. House rules.', 'I felt you go the wrong way. Through the floor.'], win: 'Very well. You may surface with honours.', lose: 'Stay a while. We have worms.' },
-  5: { name: 'The Great Revolvo', intro: 'The whole wheel, every angle, no safety rail. Hop on.', hit: ['My spokes! Do you know what spokes cost?', 'I’m getting dizzy, and I am a wheel!', 'That one went full circle.', 'Stop turning me! That’s my job!'], miss: ['Round and round you go!', 'You missed your cabin. Next one in 2π.', 'I’ve seen that mistake come around before.'], win: 'Lights on, then. The wheel is yours.', lose: 'The ride is over. The queue is over there.' }
+  5: { name: 'The Great Revolvo', intro: 'The whole wheel, every angle, no safety rail. Hop on.', hit: ['My spokes! Do you know what spokes cost?', 'I’m getting dizzy, and I am a wheel!', 'That one went full circle.', 'Stop turning me! That’s my job!'], miss: ['Round and round you go!', 'You missed your cabin. Next one in 2π.', 'I’ve seen that mistake come around before.'], win: 'Lights on, then. The wheel is yours.', lose: 'The ride is over. The queue is over there.' },
+  6: { name: 'Madame Tupie', intro: 'It is all pie to me. Quickly now, I am best served hot.', hit: ['My filling!', 'You converted my crust to crumbs!', 'Half a turn and half a pie, gone!', 'That was 180 degrees of rude.'], miss: ['Too cold! Next slice!', 'You mixed up your ingredients, dear.', 'Pi goes on top. Or was it the bottom?'], rage: 'Now I am boiling over!', win: 'Well baked. You may lick the spoon.', lose: 'Half-baked, I am afraid. Back in the oven.' },
+  7: { name: 'Sergeant Protractor', intro: 'Attention! Values, exact ones, on the double!', hit: ['Direct hit, recruit!', 'My tick marks! They were freshly painted!', 'Sir, ow, sir!', 'That was measured. Precisely.'], miss: ['Drop and give me √3 over 2!', 'Sloppy! Check your sign!', 'My grandmother is quicker, and she is a ruler!'], rage: 'Double time! Move, move, move!', win: 'At ease. You have earned your stripes.', lose: 'Dismissed! Same time tomorrow!' },
+  8: { name: 'Captain Arrrc', intro: 'I sail by radians only. Degrees walk the plank!', hit: ['Shiver me sines!', 'Ye hit me below the x-axis!', 'Me hat! It be worth 3.14 doubloons!', 'Arrr! Exact, ye scoundrel!'], miss: ['Overboard with ye!', 'Yer compass be spinnin’ the wrong way!', 'Another π over the side!'], rage: 'All hands! Fire the cannons!', win: 'Take the ship. Ye know the way around.', lose: 'To the brig, one full turn from here!' },
+  9: { name: 'Old Whoo', intro: 'I already have the answer. Whoo can find the angle?', hit: ['Hoo! Both of them!', 'You turned my question around!', 'My feathers! Ruffled!', 'Wise. Annoyingly wise.'], miss: ['There was another one. There usually is.', 'I can turn my head 270°. Can you?', 'Hoo-hoo. Not that branch.'], rage: 'The night is short! Faster!', win: 'You see in the dark. I am impressed.', lose: 'Sleep on it. I certainly will not.' },
+  10: { name: 'Lord Midnight', intro: 'Everything you know, before the clock strikes twelve.', hit: ['A cog! You broke a cog!', 'Impossible! You are ahead of time!', 'My hands! Both of them!', 'You strike like a clock.'], miss: ['Tick.', 'Tock.', 'Your time is mine now.'], rage: 'Eleven fifty-nine! Hurry!', win: 'The night is over. The wheel shines on.', lose: 'Bong. It is midnight, and you are late.' }
 };
 function bossSVG(id, mood = 'idle') {
   const ink = '#1c2b33', eye = (x, y, r = 8) => mood === 'hit' ? `<path d="M${x - 6} ${y - 6}l12 12m0-12l-12 12" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`
@@ -1084,8 +1113,13 @@ function bossSVG(id, mood = 'idle') {
     2: `<path d="M60 3l16 17h-7v27h28v-8l17 17-17 17v-8H71v44H49V65H23v8L6 56l17-17v8h28V20h-7z" fill="#5fb6d6" ${st}/><circle cx="60" cy="56" r="26" fill="#8fd3ea" ${st}/>${eye(50, 51)}${eye(71, 51)}${mouth(60, 67, 10)}<path d="M46 88l14 7 14-7v16l-14-7-14 7z" fill="#e4573d" ${st}/>`,
     3: `<path d="M60 26Q36 20 6 46q15 2 13 18 12-2 17 14l6 30h36l6-30q5-16 17-14-2-16 13-18Q84 20 60 26z" fill="#7a3b78" ${st}/><path d="M36 32l4-24 15 15M84 32L80 8 65 23" fill="#7a3b78" ${st}/><ellipse cx="60" cy="54" rx="29" ry="31" fill="#e8d3e6" ${st}/><path d="M39 38h16M65 38h16" stroke="${ink}" stroke-width="6"/>${eye(48, 52, 7)}${eye(72, 52, 7)}${mouth(60, 69)}<path d="M51 71l3 8 3-7M63 72l3 7 3-8" fill="#fff" stroke="${ink}" stroke-width="1.8"/>`,
     4: `<path d="M20 112Q14 34 60 32t40 80z" fill="#8a6a55" ${st}/><path d="M27 44Q30 12 60 12t33 32z" fill="#f7bd3f" ${st}/><path d="M22 45h76" ${st} stroke-linecap="round"/><circle cx="60" cy="27" r="8" fill="#fff6c9" ${st}/>${eye(44, 60, 7)}${eye(76, 60, 7)}<path d="M37 60a7 7 0 0 0 14 0zM69 60" fill="none"/><ellipse cx="60" cy="74" rx="13" ry="9" fill="#ee9aa2" ${st}/>${mouth(60, 90, 11)}<path d="M4 112q9-14 20-5 6-11 18-3 9-8 18 1 9-9 18-1 12-8 18 3 11-9 20 5z" fill="#54402f" ${st}/>`,
-    5: `<path d="M34 114l26-52 26 52" fill="none" ${st} stroke-width="7"/><circle cx="60" cy="62" r="42" fill="#e4573d" ${st}/><path d="M60 20v84M18 62h84M30 32l60 60M90 32l-60 60" stroke="#fff6df" stroke-width="4"/><circle cx="60" cy="62" r="29" fill="#fbe6c4" ${st}/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const [x, y] = pos(a, 42); return `<circle cx="${60 + x}" cy="${62 + y}" r="6" fill="#ffca4b" stroke="${ink}" stroke-width="2.5"/>`; }).join('')}<path d="M42 22V2h36v20M34 22h52" fill="#4d86a8" ${st} stroke-linecap="round"/><path d="M42 16h36" stroke="#e4573d" stroke-width="5"/>${eye(50, 55, 7)}${eye(71, 55, 7)}<path d="M60 69q-10-7-20 3 12 6 20-1 8 7 20 1-10-10-20-3z" fill="${ink}"/>${mouth(60, 78, 7)}`
-  }[id];
+    5: `<path d="M34 114l26-52 26 52" fill="none" ${st} stroke-width="7"/><circle cx="60" cy="62" r="42" fill="#e4573d" ${st}/><path d="M60 20v84M18 62h84M30 32l60 60M90 32l-60 60" stroke="#fff6df" stroke-width="4"/><circle cx="60" cy="62" r="29" fill="#fbe6c4" ${st}/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const [x, y] = pos(a, 42); return `<circle cx="${60 + x}" cy="${62 + y}" r="6" fill="#ffca4b" stroke="${ink}" stroke-width="2.5"/>`; }).join('')}<path d="M42 22V2h36v20M34 22h52" fill="#4d86a8" ${st} stroke-linecap="round"/><path d="M42 16h36" stroke="#e4573d" stroke-width="5"/>${eye(50, 55, 7)}${eye(71, 55, 7)}<path d="M60 69q-10-7-20 3 12 6 20-1 8 7 20 1-10-10-20-3z" fill="${ink}"/>${mouth(60, 78, 7)}`,
+    6: `<path d="M38 22q-7-8 0-16M60 18q-7-8 0-16M82 22q-7-8 0-16" fill="none" stroke="#9fb4bb" stroke-width="4" stroke-linecap="round"/><path d="M18 66l12 46h60l12-46z" fill="#9fb9c6" ${st}/><path d="M36 74l5 32M84 74l-5 32" stroke="${ink}" stroke-width="2.5"/><path d="M10 64Q14 26 60 26t50 38q-6 11-16 3-8 10-17 1-8 9-17 0-9 9-17 0-9 9-17-1-10 8-16-3z" fill="#e9ae5b" ${st}/><circle cx="60" cy="27" r="8" fill="#c23a4e" ${st}/>${eye(46, 50, 7)}${eye(74, 50, 7)}${mouth(60, 82)}`,
+    7: `<path d="M6 92a54 54 0 0 1 108 0z" fill="#7fb77e" ${st}/><path d="M6 92h108v12H6z" fill="#5f9a62" ${st}/>${[20, 40, 140, 160].map(a => { const [x, y] = pos(a, 50), [u, v] = pos(a, 41); return `<path d="M${60 + x} ${92 + y}L${60 + u} ${92 + v}" stroke="${ink}" stroke-width="3"/>`; }).join('')}<path d="M26 42q4-26 34-26t34 26z" fill="#4c6b3c" ${st}/><path d="M20 42h80q-8 9-40 9t-40-9z" fill="#33492a" ${st}/><path d="M60 21l3 6 6 1-4.500 4.500 1 6-5.500-3-5.500 3 1-6-4.500-4.500 6-1z" fill="#ffca4b"/><path d="M37 57l15 5M83 57l-15 5" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>${eye(46, 68, 7)}${eye(74, 68, 7)}${mouth(60, 82, 11)}`,
+    8: `<circle cx="60" cy="68" r="38" fill="#eab48a" ${st}/><path d="M25 78q4 36 35 36t35-36q-10 9-19 3-16-7-32 0-9 6-19-3z" fill="#a4482f" ${st}/><path d="M8 46Q20 10 60 10t52 36q-22-9-52-9T8 46z" fill="#2d4a63" ${st}/><path d="M48 21h25M55 21v11M66 21v11" stroke="#fff6df" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M26 48l66 16" stroke="${ink}" stroke-width="3"/><ellipse cx="76" cy="61" rx="11" ry="10" fill="${ink}"/>${eye(46, 61)}${mouth(60, 89, 10)}<circle cx="21" cy="78" r="5" fill="none" stroke="#e0a11b" stroke-width="3.500"/>`,
+    9: `<path d="M22 28L18 6l22 12M98 28l4-22-22 12" fill="#8b6f9c" ${st}/><path d="M60 14c34 0 42 26 42 52s-16 48-42 48-42-22-42-48 8-52 42-52z" fill="#8b6f9c" ${st}/><path d="M34 78q26-14 52 0-2 32-26 32T34 78z" fill="#d9c8e3" ${st}/><path d="M46 88q4 5 8 0M66 88q4 5 8 0M56 99q4 5 8 0" fill="none" stroke="${ink}" stroke-width="2.500"/><circle cx="43" cy="47" r="19" fill="#f4e7c6" ${st}/><circle cx="77" cy="47" r="19" fill="#f4e7c6" ${st}/>${eye(43, 47, 11)}${eye(77, 47, 11)}<path d="M53 60h14l-7 ${mood === 'gloat' ? 18 : 13}z" fill="#f7ad0a" ${st}/>`,
+    10: `<path d="M34 26L30 3l16 11L60 1l14 13L90 3l-4 23z" fill="#ffca4b" ${st}/><circle cx="60" cy="66" r="46" fill="#2b3a67" ${st}/><circle cx="60" cy="66" r="36" fill="#cfd9f2" ${st}/>${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => { const [x, y] = pos(a, 32), [u, v] = pos(a, a % 90 ? 29 : 26); return `<path d="M${(60 + x).toFixed(1)} ${(66 + y).toFixed(1)}L${(60 + u).toFixed(1)} ${(66 + v).toFixed(1)}" stroke="${ink}" stroke-width="2.500"/>`; }).join('')}<path d="M36 48l17 6M84 48l-17 6" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>${eye(47, 62, 7)}${eye(73, 62, 7)}<path d="M60 70L47 76M60 70l15 4" stroke="${ink}" stroke-width="3.500" stroke-linecap="round"/><circle cx="60" cy="70" r="3.500" fill="#e4573d" stroke="${ink}" stroke-width="2"/>${mouth(60, 84, 10)}`
+  }[id].replace(/(\.\d)00/g, '$1');
   return `<svg viewBox="0 0 120 118" aria-hidden="true">${art}</svg>`;
 }
 
@@ -1108,7 +1142,8 @@ function home() {
   <section class="col modes"><h2>Modes</h2>
   ${ticket('daily', 'Daily challenge', today !== undefined ? `Done today: ${today} out of 10` : '10 questions, the same set all day', st + '<br><small>day' + (st === 1 ? '' : 's') + '</small>', 'daily')}
   ${ticket('learn', 'Learn', 'Explore the circle and its tricks', '17')}
-  ${ticket('practice', 'Practice', 'Endless. No timer, no lives', '∞')}
+  ${ticket('practice', 'Practice', 'Pick a topic. No timer, no lives', '∞')}
+  ${ticket('night', 'Night bosses', 'Answer before they strike', nightDone() + '/5')}
   ${ticket('speed', 'Speed run', S.best.speed ? `Personal best: ${S.best.speed}` : 'As many as you can', '60 s')}
   ${ticket('exam', 'Exam', S.best.exam !== null ? `Best: ${S.best.exam} out of 20` : '6 minutes, no help', '20')}
   ${ticket('progress', 'Progress', 'Every fact, ranks and achievements', Object.keys(S.ach).length + '/' + Object.keys(ACH).length)}</section></main>`;
@@ -1125,8 +1160,8 @@ function start(mode, opt = {}) {
   G = { mode, opt, i: 0, combo: 0, bestCombo: 0, ok: 0, done: 0, xp: 0, misses: [], cursor: null, quiet: mode === 'exam' };
   const all = ALL_KEYS.filter(enabled);
   if (mode === 'world') { G.w = opt.w; G.told = worldDone(opt.w); G.deck = newDeck(worldKeys(opt.w)); G.name = `World ${opt.w}: ${WORLDS[opt.w].name}`; }
-  if (mode === 'boss') { G.w = opt.w; G.deck = newDeck(worldKeys(opt.w), { boss: true }); G.total = 10; G.lives = 3; G.name = BOSS[opt.w].name; G.line = BOSS[opt.w].intro; }
-  if (mode === 'practice') { const keys = opt.angle === undefined ? all : ALL_KEYS.filter(k => enabled(k) && anglesOf(k).includes(opt.angle)); G.deck = newDeck(keys.length ? keys : all); G.name = opt.angle === undefined ? 'Practice' : `Practice: ${opt.angle}°`; }
+  if (mode === 'boss') { G.w = opt.w; if (opt.w <= 5) G.deck = newDeck(worldKeys(opt.w), { boss: true }); G.lives = 3; G.name = BOSS[opt.w].name; G.line = BOSS[opt.w].intro; G.timed = opt.w > 5; if (G.timed) { G.hp = G.hpMax = NIGHT[opt.w].hp; G.deck = newDeck(ALL_KEYS.filter(NIGHT[opt.w].set), { boss: true }); G.seen = Date.now(); G.tick = setInterval(fightTick, 100); } else { G.total = G.hp = G.hpMax = 10; } }
+  if (mode === 'practice') { const keys = opt.angle === undefined ? setKeys(opt.set || 'all') : ALL_KEYS.filter(k => enabled(k) && anglesOf(k).includes(opt.angle)); G.deck = newDeck(keys.length ? keys : all); G.name = opt.angle === undefined ? SETS[opt.set || 'all'].name : `Practice: ${opt.angle}°`; }
   if (mode === 'drill') { const goal = {}; opt.keys.forEach(k => goal[k] = 2); G.deck = newDeck(opt.keys, { goal }); G.name = 'Fixing mistakes'; }
   if (mode === 'speed') { G.deck = newDeck(all); G.name = 'Speed run'; G.limit = 60000; }
   if (mode === 'daily') { G.keys = dailyKeys(dayStr()); G.day = dayStr(); G.total = 10; G.name = 'Daily challenge'; }
@@ -1134,6 +1169,19 @@ function start(mode, opt = {}) {
   playScreen();
   if (mode === 'exam') startClock();
   next();
+}
+// Night bosses: a clock for every question. It rests while you read an answer or look away from the game.
+function fightTick() {
+  const now = Date.now(), dt = Math.min(250, now - G.seen); G.seen = now;
+  if (!G.armed || G.phase !== 'ask' || document.hidden) return;
+  const s = Math.ceil(G.left / 1000); G.left -= dt;
+  if (G.left <= 0) { G.late = now; return judge(false, { late: true }); }
+  if (Math.ceil(G.left / 1000) < s && s <= 4) sound('tick');
+  fightClock();
+}
+function fightClock() {
+  const i = $('.atk i'); if (!i) return;
+  const k = Math.max(0, G.left / G.time); i.style.transform = `scaleX(${k.toFixed(3)})`; i.parentNode.classList.toggle('low', k < 0.3); head();
 }
 function startClock() {
   if (G.end || !G.limit) return;
@@ -1144,12 +1192,12 @@ function playScreen() {
   document.body.classList.add('playing');
   const digit = d => `<button class="digit" data-k="${d}">${d}</button>`;
   app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Leave and go home">${ICON.back}</button><div class="title grow"></div><div class="stat"></div>${G.quiet ? '' : muteBtn()}</header>
-  <main class="${G.mode === 'boss' ? 'hasboss' : ''}"><div class="stage">${G.mode === 'boss' ? '<div class="boss"></div>' : ''}${ringHTML({ core: '<div class="question"><div class="fit"></div></div>' })}
+  <main class="${G.mode === 'boss' ? 'hasboss' + (G.timed ? ' timed' : '') : ''}"><div class="stage">${G.mode === 'boss' ? '<div class="boss"></div>' : ''}${ringHTML({ core: '<div class="question"><div class="fit"></div></div>' })}
   <div class="console"><div class="entry"><input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-label="Your answer"><button class="btn" data-do="check">Check</button></div>
   <div class="note"></div><div class="keys">${[1, 2, 3].map(digit).join('')}<button data-k="√" aria-label="square root">√</button><button data-k="π" aria-label="pi">π</button>${[4, 5, 6].map(digit).join('')}<button data-k="/" aria-label="fraction bar">/</button><button data-k="−" aria-label="minus">−</button>${[7, 8, 9].map(digit).join('')}<button data-k="," aria-label="comma">,</button><button class="digit" data-k="back" aria-label="delete">⌫</button>${digit(0)}<button class="word" data-k="undefined">undefined</button>${G.quiet ? '' : '<button class="word hintbtn" data-do="hint">Hint</button>'}</div><div class="fb" hidden></div></div></div></main>`;
   inp = $('#in');
   if (document.body.classList.contains('touch')) inp.inputMode = 'none';
-  inp.addEventListener('input', () => { if (G.phase === 'ask') { if (!G.quiet && G.mode !== 'speed') $('.note').textContent = ''; draw(); if (G.mode === 'speed') startClock(); } });
+  inp.addEventListener('input', () => { if (G.phase === 'ask') { G.armed = true; if (!G.quiet && G.mode !== 'speed') $('.note').textContent = ''; draw(); if (G.mode === 'speed') startClock(); } });
   inp.addEventListener('beforeinput', e => { if (G.phase === 'ok') next(); else if (G.phase !== 'ask' || G.q.click) e.preventDefault(); });
   inp.addEventListener('keydown', onKey);
   inp.addEventListener('blur', e => { if (!e.relatedTarget) setTimeout(() => { if (inp && !dlg.open && document.activeElement === document.body) inp.focus({ preventScroll: true }); }, 0); });
@@ -1161,7 +1209,7 @@ function onKey(e) {
   // typing never waits for an effect: the "beforeinput" handler moves on first, then the character lands
   if (G.phase === 'ask' && G.q.click) {
     const step = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[e.key];
-    if (step) { e.preventDefault(); const i = G.cursor === null ? (step > 0 ? -1 : 0) : POINTS.indexOf(G.cursor); G.cursor = POINTS[(i + step + 16) % 16]; $$('.bulb').forEach(b => b.classList.toggle('cursor', +b.dataset.a === G.cursor)); }
+    if (step) { e.preventDefault(); G.armed = true; const i = G.cursor === null ? (step > 0 ? -1 : 0) : POINTS.indexOf(G.cursor); G.cursor = POINTS[(i + step + 16) % 16]; $$('.bulb').forEach(b => b.classList.toggle('cursor', +b.dataset.a === G.cursor)); }
   }
 }
 function insert(k) {
@@ -1183,26 +1231,29 @@ function head() {
   if (G.mode === 'drill') sub = `${goalLeft(G.deck)} left to fix`;
   if (G.total) sub = `Question ${Math.min(G.i, G.total)} of ${G.total}`;
   if (G.mode === 'speed') sub = G.end ? `Best: ${S.best.speed}` : 'The clock starts when you do';
+  if (G.timed) sub = G.armed ? 'Fast answers hit twice' : 'The clock starts when you do';
   if (G.mode === 'boss') sub += ` <span class="lives" role="img" aria-label="${G.lives} lives left">${[0, 1, 2].map(i => ICON.life(i < G.lives)).join('')}</span>`;
   stat = G.limit ? `${clock}<small>${G.mode === 'speed' ? G.ok + ' correct' : 'left'}</small>` : `×${multiplier(G.combo)}${combo}`;
+  if (G.timed) stat = `${Math.max(0, Math.ceil(G.left / 1000))} s<small>${G.combo ? G.combo + ' in a row' : 'to answer'}</small>`;
   const T = `${esc(G.name)}<small>${sub}</small>`;
   if (G.headT !== T) $('.title').innerHTML = G.headT = T;
   if (G.headS !== stat) $('.stat').innerHTML = G.headS = stat;
 }
 function boss(mood) {
   const b = $('.boss'); if (!b) return;
-  b.className = 'boss ' + mood;
-  b.innerHTML = `${bossSVG(G.w, mood)}<div><div class="bub">${G.line}</div><div class="hp" role="img" aria-label="Boss health ${10 - G.ok} of 10">${Array.from({ length: 10 }, (_, i) => `<i class="${i < 10 - G.ok ? '' : 'off'}"></i>`).join('')}</div></div>`;
+  b.className = 'boss ' + mood + (G.rage ? ' rage' : '');
+  b.innerHTML = `${bossSVG(G.w, mood)}<div><div class="bub">${G.line}</div><div class="hp" role="img" aria-label="Boss health ${G.hp} of ${G.hpMax}">${Array.from({ length: G.hpMax }, (_, i) => `<i class="${i < G.hp ? '' : 'off'}"></i>`).join('')}</div>${G.timed ? '<div class="atk" aria-hidden="true"><i></i></div>' : ''}</div>`;
 }
 const pickLine = a => { const rest = a.filter(x => x !== G.line); return rest[randInt(0, rest.length - 1)]; };
 
 function next() {
   clearTimeout(G.wait);
-  if (G.mode === 'boss' && G.lives <= 0) return finish();
+  if (G.mode === 'boss' && (G.lives <= 0 || G.hp <= 0)) return finish();
   if (G.mode === 'drill' && goalLeft(G.deck) === 0) return finish();
   if (G.total && G.i >= G.total) return finish();
   const key = G.keys ? G.keys[G.i] : deckNext(G.deck);
   G.i++; G.q = makeQ(key); G.phase = 'ask'; G.hinted = false; G.cursor = null;
+  if (G.timed) { G.time = G.left = timeFor(G.q, G.w, G.rage, touchQ.matches); fightClock(); }
   const main = $('.stage'); main.classList.remove('right');
   $$('.xp').forEach(x => x.remove());
   $('.geo').innerHTML = ''; $('.lbls').innerHTML = ''; $('.question').hidden = false;
@@ -1233,6 +1284,7 @@ function showHint() {
   G.hinted = true; note(hint(G.q)); inp.focus({ preventScroll: true });
 }
 function act() {
+  if (G.late && Date.now() - G.late < 700) return;              // an Enter that came just too late must not skip the answer
   if (G.phase !== 'ask') return next();
   if (G.q.click) { if (G.cursor !== null) return clickPoint(G.cursor); return; }
   let r = check(G.q.expect, inp.value);
@@ -1250,6 +1302,7 @@ function act() {
 function clickPoint(d) {
   if (!G || G.phase !== 'ask' || !G.q.click) return;
   if (G.mode === 'speed') startClock();
+  G.armed = true;
   judge(d === G.q.expect.d, { clicked: d }, `${d}°`);
 }
 function judge(right, r, typed) {
@@ -1257,7 +1310,7 @@ function judge(right, r, typed) {
   G.done++;
   const lit = learn(q, right, G.hinted, r.missing);
   if (G.deck) deckResult(G.deck, q.key, right);
-  if (G.mode === 'world' || G.mode === 'boss') { S.world[G.w] = [...S.world[G.w], right].slice(-20); }
+  if (G.mode === 'world' || G.mode === 'boss' && !G.timed) { S.world[G.w] = [...S.world[G.w], right].slice(-20); }
   let won = trackSkills(q, right, G.hinted), gain = 0;
   if (right) {
     G.ok++; if (!G.hinted) G.combo++;
@@ -1274,13 +1327,20 @@ function judge(right, r, typed) {
   if (G.quiet) return next();
   head(); rim();
   live.textContent = right ? 'Correct' : '';
-  if (G.mode === 'boss') { if (!right) G.lives--; G.line = pickLine(right ? BOSS[G.w].hit : BOSS[G.w].miss); boss(right ? 'hit' : 'gloat'); head(); }
+  if (G.mode === 'boss') {
+    if (!right) G.lives--;
+    G.crit = G.timed && right && !G.hinted && G.left > G.time / 2;
+    if (right) G.hp = Math.max(0, G.hp - (G.crit ? 2 : 1));
+    G.line = pickLine(right ? BOSS[G.w].hit : BOSS[G.w].miss);
+    if (G.timed && !G.rage && G.hp <= G.hpMax / 2) { G.rage = true; G.line = BOSS[G.w].rage; }
+    boss(right ? 'hit' : 'gloat'); head(); if (G.timed) fightClock();
+  }
   if (right) {
     G.phase = 'ok';
     sound(lit.length ? 'lit' : G.mode === 'boss' ? 'hit' : 'right', G.combo);
     refreshBulbs(); q.angles.forEach(d => { const b = bulb(d); b.classList.remove('target'); b.classList.add('pop'); });
     $('.stage').classList.add('right');
-    $('.ring').insertAdjacentHTML('beforeend', `<div class="xp">✓ +${gain}${multiplier(G.combo) > 1 && !G.hinted ? ` (×${multiplier(G.combo)})` : ''}</div>`);
+    $('.ring').insertAdjacentHTML('beforeend', `<div class="xp">${G.crit ? 'Double hit! ' : '✓ '}+${gain}${multiplier(G.combo) > 1 && !G.hinted ? ` (×${multiplier(G.combo)})` : ''}</div>`);
     $('.note').textContent = '';
     G.wait = setTimeout(next, G.mode === 'speed' ? 180 : HOLD);
     return;
@@ -1292,7 +1352,7 @@ function judge(right, r, typed) {
   geometry(q.angles, { fn: q.fn, clicked: r.clicked === undefined ? null : r.clicked });
   $('.keys').hidden = true; $('.note').hidden = true;
   const fb = $('.fb'); fb.hidden = false;
-  fb.innerHTML = `<div class="ans"><b>${r.partial ? 'Not all of them.' : 'Not quite.'}</b> ${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid({ typed, clicked: r.clicked, key: q.key })}</p>`;
+  fb.innerHTML = `<div class="ans"><b>${r.late ? 'Too slow!' : r.partial ? 'Not all of them.' : 'Not quite.'}</b> ${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid({ typed, clicked: r.clicked, key: q.key })}</p>`;
   live.textContent = fb.textContent;
   $('[data-do=check]').textContent = 'Next';
   inp.value = ''; inp.placeholder = touchQ.matches ? 'Tap Next to go on' : 'Press Enter for the next one'; inp.classList.add('idle'); inp.focus({ preventScroll: true });
@@ -1311,7 +1371,7 @@ function award(ids) {
 
 /* ============ 15. RESULTS ============ */
 function finish(timeUp) {
-  const g = G; clearInterval(g.tick); clearTimeout(g.wait);
+  const g = G; clearInterval(g.tick); clearTimeout(g.wait); g.quiet = true;  // hold back pop-ups until the result is on screen
   let title = '', score = '', line = '', art = '', again = g.mode, extra = '', snd = 'win';
   if (g.mode === 'exam') {
     if (timeUp) for (let i = g.done; i < 20; i++) g.misses.push({ key: g.keys[i] });
@@ -1335,9 +1395,11 @@ function finish(timeUp) {
   if (g.mode === 'boss') {
     const B = BOSS[g.w], win = g.lives > 0; art = bossSVG(g.w, win ? 'hit' : 'gloat'); snd = win ? 'win' : 'lose';
     title = win ? `${B.name} is beaten!` : `${B.name} wins this one`; score = `${g.ok}/${g.done}`; line = `“${win ? B.win : B.lose}”`;
-    if (win) { S.bosses[g.w] = (S.bosses[g.w] || 0) + 1; S.xp += 50; g.xp += 50; if (g.lives === 3) award(['boss']); }
+    if (win) { S.bosses[g.w] = (S.bosses[g.w] || 0) + 1; const prize = g.timed ? 100 : 50; S.xp += prize; g.xp += prize; if (g.lives === 3) award(['boss']); if (nightDone() === 5) award(['night']); }
+    if (win && g.timed && g.w < 10) extra = `<button class="btn ghost" data-boss="${g.w + 1}">Next: ${BOSS[g.w + 1].name}</button>`;
     if (win && g.w < 5) extra = `<button class="btn ghost" data-world="${g.w + 1}">World ${g.w + 1}: ${WORLDS[g.w + 1].name}</button>`;
   }
+  if (g.mode === 'practice') { title = 'Practice done'; score = `${g.ok}/${g.done}`; line = `${esc(g.name)}: ${Math.round(g.ok / g.done * 100)}% right.`; }
   if (g.mode === 'drill') { title = 'All fixed'; score = g.opt.keys.length; line = `${g.opt.keys.length === 1 ? 'That mistake is' : 'Those mistakes are'} answered right twice in a row.`; again = ''; }
   save();
   const w = g.w, opt = g.opt, keys = [...new Set(g.misses.map(x => x.key))];
@@ -1350,6 +1412,22 @@ function finish(timeUp) {
   if ($('#fix')) $('#fix').onclick = () => start('drill', { keys });
   if ($('#again')) $('#again').onclick = () => start(g.mode, { ...opt, w });
   scrollTo(0, 0); $('.row .btn').focus({ preventScroll: true });
+}
+
+/* ============ 15b. PRACTICE SETS AND NIGHT BOSSES ============ */
+const pageTop = (title, sub) => `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="title grow">${title}<small>${sub}</small></div>${muteBtn()}</header>`;
+function practiceScreen() {
+  stopSession(); document.body.classList.remove('playing');
+  app.innerHTML = `${pageTop('Practice', 'No timer, no lives')}<main class="page"><h1>What do you want to practise?</h1><div class="pick">${Object.keys(SETS).map(id => {
+    const keys = setKeys(id), known = keys.filter(k => S.items[k] && S.items[k].b >= 3).length;
+    return `<button class="card ticket" data-set="${id}"><span class="t"><b>${SETS[id].name}</b><small>${SETS[id].sub}</small><span class="bar" style="display:block"><i style="width:${known / keys.length * 100}%"></i></span></span><span class="stub">${known}/${keys.length}<br><small>known</small></span></button>`;
+  }).join('')}</div><p class="tip">Questions you miss come back sooner. Three right answers in a row, without a hint, make a question known. Leave with the arrow to see your score.</p></main>`;
+  scrollTo(0, 0); $('.pick button').focus({ preventScroll: true });
+}
+function nightScreen() {
+  stopSession(); document.body.classList.remove('playing');
+  app.innerHTML = `${pageTop('Night bosses', `${nightDone()} of 5 beaten`)}<main class="page"><h1>Answer before they strike</h1><p class="tip">Every question has a clock. Run out of time or miss, and you lose one of your 3 lights. Answer in the first half of the time to hit twice. At half health the boss gets angry and the clock runs shorter.</p><div class="pick">${Object.keys(NIGHT).map(i => `<button class="card nightcard" data-boss="${i}">${bossSVG(i, S.bosses[i] ? 'hit' : 'idle')}<span class="t"><b>${BOSS[i].name}</b><small>${NIGHT[i].skill}</small><small class="tag">${S.bosses[i] ? `✓ Beaten${S.bosses[i] > 1 ? ` ${S.bosses[i]} times` : ''}` : `${NIGHT[i].hp} health`}</small></span></button>`).join('')}</div></main>`;
+  scrollTo(0, 0); $('.pick button').focus({ preventScroll: true });
 }
 
 /* ============ 16. LEARN ============ */
@@ -1391,7 +1469,7 @@ function progress() {
 }
 function settings() {
   const paint = () => {
-    dlg.innerHTML = `<h2>Settings</h2><h3>Question types</h3>${[1, 2, 3, 4, 5, 6].map(t => `<label class="switch"><input type="checkbox" data-type="${t}" ${S.set.types[t] ? 'checked' : ''}><span>${TYPE_NAMES[t]}<small>${TYPE_EXAMPLES[t]}</small></span></label>`).join('')}<p class="typenote">Used everywhere except the daily challenge. An angle needs all its facts to light up, so switch them all on for the full wheel.</p>
+    dlg.innerHTML = `<h2>Settings</h2><h3>Question types</h3>${[1, 2, 3, 4, 5, 6].map(t => `<label class="switch"><input type="checkbox" data-type="${t}" ${S.set.types[t] ? 'checked' : ''}><span>${TYPE_NAMES[t]}<small>${TYPE_EXAMPLES[t]}</small></span></label>`).join('')}<p class="typenote">Used in the worlds, “Everything” practice, speed run and exam. An angle needs all its facts to light up, so switch them all on for the full wheel.</p>
     <h3>Appearance</h3><div class="seg">${['auto', 'light', 'dark'].map(t => `<button data-theme="${t}" aria-pressed="${S.set.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
     <div class="row"><button class="btn ghost" data-do="reset">Reset progress</button><button class="btn" data-do="close">Done</button></div>`;
     $$('[data-type]', dlg).forEach(c => c.onchange = () => {
@@ -1416,14 +1494,14 @@ function theme() {
 /* ============ 18. EVENTS ============ */
 const DO = {
   mute(b) { S.set.mute = !S.set.mute; save(); b.outerHTML = muteBtn(); if (inp) inp.focus({ preventScroll: true }); else $('[data-do=mute]').focus(); sound('right', 2); },
-  settings, account: () => account(), leave: home, check: act, hint: showHint, reset: askReset, close: () => dlg.close()
+  settings, account: () => account(), leave: () => G && G.mode === 'practice' && G.done >= 5 ? finish() : home(), check: act, hint: showHint, reset: askReset, close: () => dlg.close()
 };
-const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: () => start('practice'), speed: () => start('speed'), exam: () => start('exam'), progress };
+const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: practiceScreen, night: nightScreen, speed: () => start('speed'), exam: () => start('exam'), progress };
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) {
     const s = b.dataset;
-    if (s.do) DO[s.do](b); else if (s.go) GO[s.go](); else if (s.world) start('world', { w: +s.world }); else if (s.boss) start('boss', { w: +s.boss });
+    if (s.do) DO[s.do](b); else if (s.go) GO[s.go](); else if (s.world) start('world', { w: +s.world }); else if (s.boss) start('boss', { w: +s.boss }); else if (s.set) start('practice', { set: s.set });
     else if (s.k) insert(s.k); else if (s.open) { L.open.add(s.open); learnPaint(); } else if ('twin' in s) { L.d = L.d ? 0 : 360; learnPaint(); } else if (s.drill) start('practice', { angle: +s.drill });
     return;
   }

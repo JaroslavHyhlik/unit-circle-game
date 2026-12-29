@@ -70,7 +70,7 @@ header .grow{flex:1;min-width:0}
 /* play */
 .playing header{padding-bottom:4px}
 .stage{--off:340px;--ring:min(94vw,calc(100dvh - var(--off)),600px);position:relative;max-width:1100px;margin:0 auto;padding:0 12px 16px;display:flex;flex-direction:column;align-items:center}
-.touch .stage{--off:372px}.hasboss .stage{--off:415px}.touch .hasboss .stage{--off:452px}
+.low .stage{--off:372px}.hasboss .stage{--off:415px}.low .hasboss .stage{--off:452px}
 .title{font-family:var(--round);line-height:1.2}.title small{display:block;font:500 .86rem/1.3 var(--text);color:var(--mute)}
 .stat{text-align:right;font:700 1.15rem/1.1 var(--round);font-variant-numeric:tabular-nums}.stat small{display:block;font:500 .82rem/1.3 var(--text);color:var(--mute)}
 .pips{display:flex;gap:3px;align-items:center}.pips i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mute)}.pips i.y{background:var(--lamp);box-shadow:none}.pips i.n{background:linear-gradient(var(--bad),var(--bad)) center/100% 3px no-repeat;box-shadow:none}
@@ -86,12 +86,12 @@ header .grow{flex:1;min-width:0}
 .entry input.idle{caret-color:transparent}
 .note{min-height:26px;margin:6px 4px;text-align:center;font-size:.98rem;line-height:1.35}
 .keys{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.keys button{min-width:52px;height:46px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);font:500 1.3rem/1 var(--math);padding:0 12px}.keys button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.keys button:active{background:var(--lamp);color:var(--lampink)}.keys .word{font:600 1rem/1 var(--text)}
-.touch .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.touch .keys button{min-width:0;height:43px;padding:0}.touch .keys .word{grid-column:4/6;grid-row:4}.touch .keys .hintbtn{grid-column:1/3}.touch .keys [data-k="0"]{grid-column:3;grid-row:4}.digit{display:none}.touch .digit{display:block}
+.low .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.low .keys button{min-width:0;height:43px;padding:0}.low .keys .word{grid-column:4/6;grid-row:4}.low .keys .hintbtn{grid-column:1/3}.low .keys [data-k="0"]{grid-column:3;grid-row:4}
 .fb{margin-top:10px;background:var(--panel);border-radius:18px;padding:12px 18px;text-align:center}.fb .ans{font-size:1.45rem;margin:0 0 4px}.fb .ans b{font:700 1rem/1 var(--round);color:var(--bad)}.fb p{margin:4px 0;line-height:1.6;text-wrap:pretty}.fb .you{color:var(--mute);font-size:.95rem}
 .boss{display:flex;gap:12px;align-items:center;width:min(100%,560px);margin-bottom:6px}.boss>svg{width:84px;height:84px;flex:none}.boss.hit>svg{animation:shake .35s}.boss.gloat>svg{animation:hop .35s}@keyframes shake{20%{transform:translateX(-7px) rotate(-6deg)}60%{transform:translateX(7px) rotate(5deg)}}
 .bub{background:var(--panel);border-radius:14px;padding:7px 14px;flex:1;min-height:42px;font-weight:600;line-height:1.3}.boss .hp{display:flex;gap:4px;margin:6px 2px 0}.boss .hp i{flex:1;height:8px;border-radius:4px;background:var(--stripe)}.boss .hp i.off{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
 @media(min-width:1020px){.hasboss .stage,.timed .stage{--off:340px}.boss{position:absolute;left:8px;top:12%;width:200px;flex-direction:column;text-align:center}.boss>svg{width:150px;height:150px}.boss>div{width:100%}}
-.atk{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 2px 0}.atk i{display:block;height:100%;background:var(--lamp);transform-origin:left;transition:transform .1s linear}.atk.low i{background:var(--bad)}.boss.rage .bub{box-shadow:0 0 0 3px var(--bad)}.timed .stage{--off:431px}.touch .timed .stage{--off:468px}
+.atk{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 2px 0}.atk i{display:block;height:100%;background:var(--lamp);transform-origin:left;transition:transform .1s linear}.atk.low i{background:var(--bad)}.boss.rage .bub{box-shadow:0 0 0 3px var(--bad)}.timed .stage{--off:431px}.low .timed .stage{--off:468px}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:16px 0}.pick .card{margin:0;min-height:84px}.pick .bar{margin-top:8px}.nightcard svg{width:84px;height:84px;flex:none}.nightcard:hover b{text-decoration:underline;text-underline-offset:3px}.tip{color:var(--mute);line-height:1.5;margin:8px 0}
 .lives{display:inline-flex;gap:4px;vertical-align:middle}.lives svg{width:18px;height:22px}
 /* results, learn, progress */
@@ -113,12 +113,32 @@ dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padd
 .acctform label{display:block;font-weight:600;margin-top:12px}.acctform input{display:block;width:100%;height:48px;margin-top:4px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem/1 var(--text)}.acctform input[hidden]{display:none}.acctform input:focus{outline:0;border-color:var(--cos)}
 dialog .err{color:var(--bad);font-weight:600;min-height:1.4em}dialog .err.fine{color:var(--good)}dialog .who{color:var(--ink);font-weight:700;overflow-wrap:anywhere}.link{display:block;margin:0 auto;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:underline}.seg+form{margin-top:4px}.btn:disabled,.link:disabled{opacity:.6}
 #toasts{position:fixed;left:0;right:0;top:20px;display:grid;justify-items:center;gap:8px;pointer-events:none;z-index:9}.toast{font-size:.95rem;background:var(--lamp);color:var(--lampink);border-radius:14px;padding:9px 18px;font-weight:600;box-shadow:0 4px 14px #0004;animation:drop .25s ease-out;text-align:center;max-width:92vw}.toast b{font-family:var(--round)}@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.keys .go{display:none}.low .keys.resting{display:none}
+@media(min-width:1020px){.wide .stage,.wide .hasboss .stage,.wide .timed .stage{--off:300px;--ring:min(calc(100vw - 530px),calc(100dvh - var(--off)),600px)}
+.wide .keys{position:absolute;right:8px;top:11%;width:236px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line)}.wide .keys button{min-width:0;height:50px;padding:0;background:var(--bg)}.wide .keys button:active{background:var(--lamp)}
+.wide .keys [data-k="7"]{grid-area:1/1}.wide .keys [data-k="8"]{grid-area:1/2}.wide .keys [data-k="9"]{grid-area:1/3}.wide .keys [data-k=back]{grid-area:1/4}.wide .keys [data-k="4"]{grid-area:2/1}.wide .keys [data-k="5"]{grid-area:2/2}.wide .keys [data-k="6"]{grid-area:2/3}.wide .keys [data-k="√"]{grid-area:2/4}.wide .keys [data-k="1"]{grid-area:3/1}.wide .keys [data-k="2"]{grid-area:3/2}.wide .keys [data-k="3"]{grid-area:3/3}.wide .keys [data-k="π"]{grid-area:3/4}.wide .keys [data-k="−"]{grid-area:4/1}.wide .keys [data-k="0"]{grid-area:4/2}.wide .keys [data-k=","]{grid-area:4/3}.wide .keys [data-k="/"]{grid-area:4/4}
+.wide .keys [data-k=undefined]{grid-area:5/1/6/4;font-size:.95rem}.wide .keys .hintbtn{grid-area:5/4;font-size:.9rem}.wide .keys .go{display:inline-flex;grid-area:6/1/7/5;height:54px;background:var(--btn);color:var(--btnink);font:700 1.1rem/1 var(--round);box-shadow:none;border-radius:14px}.wide .entry .btn{display:none}.wide .friends .entry .btn{display:inline-flex}.wide .keys.resting button:not(.go){opacity:.35;pointer-events:none}}
+/* profile, streak, friends */
+.ava{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);flex:none}.ava img{width:100%;height:100%;object-fit:cover}.ava svg{width:78%;height:78%}.ava b{font:700 1.25rem/1 var(--round);color:var(--ink)}.ava .noone{fill:none;stroke:var(--mute);stroke-width:2}.ava.xl{width:104px;height:104px}.ava.xl b{font-size:2.8rem}.acct .ava{width:100%;height:100%;box-shadow:none}
+.streak{display:flex;align-items:center;gap:3px;height:44px;padding:0 12px 0 8px;border-radius:22px;border:2px solid var(--line);background:var(--panel);flex:none;font:700 1.05rem/1 var(--round);font-variant-numeric:tabular-nums}.streak:hover{border-color:var(--ink)}.flame{width:24px;height:24px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linejoin:round}.on .flame{fill:var(--lamp);stroke:var(--stripe)}
+.idcard{display:flex;gap:22px;align-items:center;background:var(--panel);border-radius:22px;padding:20px 24px}.idcard h1{font-size:clamp(1.4rem,5vw,2rem);overflow-wrap:anywhere}.idcard p{margin:4px 0}.grow{flex:1;min-width:0}.avabtn{position:relative;border-radius:50%;flex:none}.avabtn span:last-child{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);font:700 .82rem/1 var(--round);padding:6px 12px;border-radius:12px}
+.note2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;padding:14px 20px;border-radius:18px;box-shadow:inset 0 0 0 2px var(--lamp)}.note2 p{margin:0;flex:1 1 240px}
+.streakbox{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;background:var(--panel);border-radius:22px;padding:18px 24px}.streakbox .grow{flex:1 1 260px}.flamebig{display:grid;justify-items:center;min-width:120px;margin:0 auto}.flamebig svg{width:74px;height:74px;stroke-width:1.5}.flamebig b{font:700 3rem/1 var(--round)}.flamebig span{color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,40px));gap:6px;justify-content:space-between;text-align:center;max-width:380px}.cal b{font-size:.82rem;color:var(--mute)}.cal i{font:600 .88rem/32px var(--text);height:32px;border-radius:10px;color:var(--mute);background:var(--bg)}.cal .on{background:var(--lamp);color:var(--lampink)}.cal .now{outline:2px solid var(--ink);outline-offset:1px}.cal .later{opacity:.4}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stats div{background:var(--panel);border-radius:16px;padding:14px 10px;text-align:center}.stats b{display:block;font:700 1.6rem/1.1 var(--round);font-variant-numeric:tabular-nums}.stats small{color:var(--mute);line-height:1.3;display:block;margin-top:4px}dialog .stats{grid-template-columns:repeat(3,1fr)}dialog .stats div{background:var(--bg);padding:10px 4px}dialog .stats b{font-size:1.25rem}
+.picrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.acctform .file{display:inline-flex;margin:0;position:relative;overflow:hidden;font-weight:700}.acctform .file input{position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}.file:focus-within{outline:3px solid var(--cos)}.picrow .link{margin:0}.faces{display:grid;grid-template-columns:repeat(5,minmax(0,56px));justify-content:space-between;gap:8px;margin-top:12px;justify-items:center}.faces button{border-radius:50%}.faces button{width:100%}.faces .ava{width:100%;height:auto;aspect-ratio:1}.faces [aria-pressed=true] .ava{box-shadow:inset 0 0 0 4px var(--lamp)}
+.addbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 26px;background:var(--panel);border-radius:22px;padding:18px 24px}.addbox h2{margin:0 0 8px;font-size:1.05rem}.code{font:700 1.9rem/1.2 var(--round);letter-spacing:.06em}.row.left{justify-content:flex-start;margin:10px 0 0}.friends .entry input{height:48px;font:600 1.1rem/1 var(--text);background:var(--bg);text-align:left;text-transform:uppercase}.friends .entry input::placeholder{text-transform:none}.friends .entry .btn{min-width:76px}.err{color:var(--bad);font-weight:600;min-height:1.4em;margin:6px 0 0}
+.friend .who2{display:flex;flex:1;min-width:0;gap:12px;align-items:center;text-align:left}.friend .ava{width:52px;height:52px}.friend b{overflow-wrap:anywhere}.friend .btn{flex:none}.acts{display:flex;gap:6px}button.who2:hover b{text-decoration:underline;text-underline-offset:3px}
+.invite{text-align:center}.invite h2{margin:12px 0 4px;overflow-wrap:anywhere}.topics{display:grid;gap:8px;margin:12px 0 4px}
+.versus{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:14px}.versus>span:not(.ava){font:700 1.3rem/1 var(--round);color:var(--mute)}.versus.won .ava:first-child,.versus.lost .ava:last-child{box-shadow:0 0 0 5px var(--lamp)}.versus.wait .ava:last-child{animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.07)}}
+.foe>.ava{width:84px;height:84px}.foe>.ava b{font-size:2.2rem}.foe .bub b{font-family:var(--round)}.foe .bub span{color:var(--mute)}.foe .lives{margin-top:6px}.foe.hit>.ava{animation:shake .35s}.foe.gloat>.ava{animation:hop .35s}.foe>div{flex:1;min-width:0}.low .foe .bub{min-height:0;padding:5px 12px}.duel .keys.resting .go{opacity:.35}.count3{font:700 calc(var(--ring)*.3)/1 var(--round);color:var(--lamp)}.fb .yes{color:var(--good)}@media(min-width:1020px){.foe>.ava{width:140px;height:140px}.foe>.ava b{font-size:3.6rem}.foe .bub b{display:block}}
 @media(max-width:1019px){.home{grid-template-columns:minmax(0,1fr);max-width:620px;gap:14px}.home .mid{order:-1;--ring:min(100vw - 36px,calc(100dvh - 160px),520px)}.home .modes{order:0}.home .worlds{order:1}.learn{grid-template-columns:minmax(0,1fr);gap:10px;max-width:620px}}
-@media(max-width:600px){header{padding:8px 12px;gap:8px}.brand small{display:none}.rank .bar{width:auto}.stage{padding:0 8px 10px}.boss>svg{width:66px;height:66px}.fb{padding:10px 12px}.fb .ans{font-size:1.25rem}.pips i{width:7px;height:7px}.pips{gap:2px}.hidesm{display:none}}
+@media(max-width:600px){.idcard{padding:18px 16px;gap:16px}.ava.xl{width:84px;height:84px}.streakbox,.addbox{padding:16px}.foe>.ava{width:60px;height:60px}.foe>.ava b{font-size:1.6rem}.streak{padding:0 9px 0 5px}.acts{flex-direction:column-reverse}header{padding:8px 12px;gap:8px}.brand small{display:none}.rank .bar{width:auto}.stage{padding:0 8px 10px}.boss>svg{width:66px;height:66px}.fb{padding:10px 12px}.fb .ans{font-size:1.25rem}.pips i{width:7px;height:7px}.pips{gap:2px}.hidesm{display:none}}
+@media(max-width:350px){header{gap:5px}.streak{padding:0 7px 0 3px;gap:1px}header .icon{width:40px;height:40px}}
 @media(max-width:430px){.timed .bub{font-size:.94rem;padding:6px 10px}.brand{display:none}.rank{flex:1;min-width:0;text-align:left}.rank b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@media(max-height:700px){.touch.playing .awning{display:none}.touch .stage{--off:338px}.touch .hasboss .stage{--off:404px}.touch .timed .stage{--off:420px}.touch .keys button{height:39px}.touch .entry input{height:48px}.touch .boss>svg{width:52px;height:52px}.touch .note{margin:3px}.touch .console{margin-top:6px}}
-@media(max-width:360px){.touch .timed .stage{--off:442px}}
-@media(max-height:720px) and (min-width:1020px){body:not(.touch) .stage{--off:350px}}
+@media(max-height:700px){.low.playing .awning{display:none}.low .stage{--off:338px}.low .hasboss .stage{--off:404px}.low .timed .stage{--off:420px}.low .keys button{height:39px}.low .entry input{height:48px}.low .boss>svg{width:52px;height:52px}.low .note{margin:3px}.low .console{margin-top:6px}}
+@media(max-width:360px){.low .timed .stage{--off:442px}.low .duel .stage{--off:416px}.duel .stat small{display:none}}
+@media(max-height:720px) and (min-width:1020px){body.wide .stage{--off:330px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -523,6 +543,7 @@ const fresh = () => ({
   world: { 1: [], 2: [], 3: [], 4: [], 5: [] }, bosses: {},
   best: { speed: 0, exam: null }, daily: { last: '', streak: 0, scores: {} },
   runs: { conv: 0, neg: 0, rev: 0, clean: 0, area: {} }, ach: {},
+  me: { name: '', pic: '' }, days: {}, vs: {},
   set: { types: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true }, mute: false, theme: 'auto' }, seen: 0
 });
 let S = fresh();
@@ -646,12 +667,19 @@ function sampleSet(n, rnd, on) {
 const dayStr = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 const yesterday = () => { const t = new Date(); t.setDate(t.getDate() - 1); return dayStr(t); };
 const dailyKeys = day => sampleSet(10, rng('wheel ' + day), () => true);
-const streakNow = () => S.daily.last === dayStr() || S.daily.last === yesterday() ? S.daily.streak : 0;
+// Day streak: every local day with at least one answer counts. A new day starts at midnight.
+const played = d => !!S.days[d] || S.daily.scores[d] !== undefined;
+const stepDay = (d, n) => { const t = new Date(d + 'T12:00'); t.setDate(t.getDate() + n); return dayStr(t); };
+function runTo(d) { let n = 0; while (played(d)) { n++; d = stepDay(d, -1); } return n; }
+const streakNow = () => runTo(played(dayStr()) ? dayStr() : yesterday());
+const streakBest = () => [...new Set([...Object.keys(S.days), ...Object.keys(S.daily.scores)])].reduce((b, d) => played(stepDay(d, 1)) ? b : Math.max(b, runTo(d)), 0);
 
 // Store one answer. Returns the angles that just lit up.
 function learn(q, right, hinted, missing) {
   const it = S.items[q.key] = S.items[q.key] || { b: 0, r: 0, w: 0, t: 0 };
   it.t = Date.now();
+  S.days[dayStr()] = (S.days[dayStr()] || 0) + 1;
+  const old = Object.keys(S.days); if (old.length > 1500) delete S.days[old.sort()[0]];
   if (right) { it.r++; if (!hinted) it.b = Math.min(5, it.b + 1); } else { it.w++; it.b = it.b >= 4 ? 1 : 0; }
   S.carry = S.carry.filter(k => k !== q.key);
   if (!right) S.carry = [...S.carry, q.key].slice(-30);
@@ -704,6 +732,8 @@ const ACH = {
   speed:  ['Twenty in sixty', '20 correct in one speed run'],
   exam:   ['Full marks', '20 out of 20 in the exam'],
   night:  ['Night watch', 'Beat all five night bosses'],
+  week:   ['Seven suns', 'Practise 7 days in a row'],
+  duel:   ['Head to head', 'Win a 1v1 against a friend'],
   wheel:  ['Lights on', 'Light all 17 angles']
 };
 const areaOf = d => quad(d) || 'axes';
@@ -721,6 +751,7 @@ function trackSkills(q, right, hinted) {
     const need = a === 'axes' ? 15 : 9, name = a === 'axes' ? 'axes' : 'q' + a;
     if (set.length >= need && ACH[name]) won.push(name);
   }
+  if (streakNow() >= 7) won.push('week');
   if (litCount() >= 1) won.push('first');
   if (litCount() === 17) won.push('wheel');
   return won;
@@ -769,6 +800,9 @@ function merge3(b, l, r) {
     best: { speed: pick(b.best.speed, l.best.speed, r.best.speed, max), exam: pick(b.best.exam, l.best.exam, r.best.exam, max) },
     runs: { ...map(b.runs, l.runs, r.runs, max), area: map(b.runs.area, l.runs.area, r.runs.area, max) },
     ach: map(b.ach, l.ach, r.ach, (L, R) => !L || !R ? L || R : L < R ? L : R),
+    me: pick(b.me, l.me, r.me, (L, R) => R && (R.name || R.pic) ? R : L) || fresh().me,
+    days: map(b.days, l.days, r.days, add),
+    vs: map(b.vs, l.vs, r.vs, (L, R, B) => { const o = {}; for (const k of ['w', 'l', 'd']) o[k] = add(L && L[k], R && R[k], B && B[k]); return o; }),
     set: { types: map(b.set.types, l.set.types, r.set.types, (L, R) => L) }
   };
   if (!Object.values(out.set.types).some(Boolean)) out.set.types = { ...l.set.types };
@@ -884,7 +918,7 @@ async function exchange(pull) {
   }
   throw { code: 'busy' };
 }
-const redraw = () => { if (!G && $('.home')) { const f = document.activeElement; home(); if (dlg.open && f) f.focus({ preventScroll: true }); } };
+const redraw = () => { if (!G && $('.me')) { if (!dlg.open) { const y = scrollY; profile(); scrollTo(0, y); } } else if (!G && $('.home')) { const f = document.activeElement; home(); if (dlg.open && f) f.focus({ preventScroll: true }); } };
 function mark(s) {
   syncState = s;
   const b = $('[data-do=account]'); if (b) b.outerHTML = acctBtn();
@@ -897,8 +931,8 @@ const syncText = () => ({ busy: 'Saving…', net: 'You are offline. Your answers
 const safe = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const acctBtn = () => {
   const bad = A.uid && !A.rt || syncState === 'net' || syncState === 'fail';
-  const t = signedIn() ? 'Account: ' + (bad ? 'not saved online yet' : 'signed in') : A.uid ? 'Account: sign in again' : 'Sign in to save your progress on all your devices';
-  return `<button class="icon acct${A.uid ? bad ? ' warn' : ' in' : ''}" data-do="account" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></button>`;
+  const t = signedIn() ? 'My profile: ' + (bad ? 'not saved online yet' : 'signed in') : A.uid ? 'My profile: sign in again' : 'My profile';
+  return `<button class="icon acct${A.uid ? bad ? ' warn' : ' in' : ''}" data-do="account" aria-label="${t}" title="${t}">${S.me.pic ? avatar(S.me) : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>'}</button>`;
 };
 const SAY = {
   EMAIL_EXISTS: 'This email already has an account. Choose “Sign in” instead.', INVALID_EMAIL: 'That email address does not look right.', MISSING_EMAIL: 'Type your email first.',
@@ -929,7 +963,7 @@ function account(mode) {
       const email = $('#email').value.trim(), password = $('#pass').value;
       if (!email) throw { code: 'MISSING_EMAIL' }; if (!password) throw { code: 'MISSING_PASSWORD' }; if (isNew && password.length < 6) throw { code: 'WEAK_PASSWORD' };
       const r = await post(isNew ? 'signUp' : 'signInWithPassword', { email, password, returnSecureToken: true });
-      await signIn(r); const ok = await sync(true); dlg.close(); home();
+      await signIn(r); const ok = await sync(true); dlg.close(); if (pendingAdd) friendsScreen(); else if ($('.me')) profile(); else home();
       toast(ok ? `${isNew ? 'Account created' : 'Signed in'}. Your progress is saved online.` : 'Signed in. Your progress will be saved online soon.', 4000);
     });
     if ($('#forgot')) $('#forgot').onclick = async e => {
@@ -972,7 +1006,7 @@ async function signOut() {
   mark('');
 }
 function deleteForm() {
-  dlg.innerHTML = `<h2>Delete your account?</h2><p>This deletes ${safe(A.email)} and its online save for good. The progress on this device stays here.</p>
+  dlg.innerHTML = `<h2>Delete your account?</h2><p>This deletes ${safe(A.email)} and its online save for good. Your friends and your player card go too. The progress on this device stays here.</p>
   <form class="acctform" novalidate><input type="email" name="email" autocomplete="username" hidden><label>Password<input id="pass" type="password" autocomplete="current-password" required></label><p class="err" role="alert"></p>
   <div class="row"><button type="button" class="btn ghost" data-do="close">Keep my account</button><button type="submit" class="btn danger">Delete account</button></div></form>`;
   $('[name=email]', dlg).value = A.email; $('#pass').focus();
@@ -981,6 +1015,7 @@ function deleteForm() {
     const r = await post('signInWithPassword', { email: A.email, password: $('#pass').value, returnSecureToken: true });
     if (r.localId !== A.uid) throw { code: 'INVALID_LOGIN_CREDENTIALS' };
     await locked(async () => {
+      await leaveFriends(r.localId, r.idToken);
       try { await call(`${STOREDB}/${docName(r.localId)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + r.idToken } }); } catch (e) { if (e.http !== 404) throw e; }
       await post('delete', { idToken: r.idToken });
       reload(); clearTimeout(syncTimer); A = guest(); tok = null; keep();
@@ -996,6 +1031,273 @@ function startSync() {
   addEventListener('online', () => sync(true));
   setInterval(() => { if (document.visibilityState === 'visible' && (syncState === 'net' || syncState === 'fail')) sync(true); }, 30000);
   sync(true);
+}
+
+/* ============ 9c. FRIENDS AND 1v1 DUELS ============ */
+// Online there are: players/{uid} (name, picture, XP, streak), codes/{friend code} -> uid,
+// links/{uid_uid} (a friendship, asked by one side and accepted by the other) and duels/{id} (one live game).
+const SITE = 'https://jaroslavhyhlik.github.io/unit-circle-game/';
+const ROOT = `projects/${FB.project}/databases/(default)/documents`;
+const toF = v => typeof v === 'string' ? { stringValue: v } : typeof v === 'number' ? { integerValue: String(Math.round(v)) } : typeof v === 'boolean' ? { booleanValue: v } : { arrayValue: { values: v.map(toF) } };
+const unF = v => 'integerValue' in v ? +v.integerValue : v.arrayValue ? (v.arrayValue.values || []).map(unF) : 'booleanValue' in v ? v.booleanValue : v.stringValue;
+const undoc = d => { const o = { id: d.name.split('/').pop(), up: Date.parse(d.updateTime) }; for (const k in d.fields) o[k] = unF(d.fields[k]); return o; };
+async function api(path, opt = {}) {
+  for (let go = 0; ; go++) {
+    const t = await token();
+    try { return await call(`${STOREDB}/${ROOT}${path}`, { cache: 'no-store', ...opt, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' } }); }
+    catch (e) { if (e.http === 401 && !go) { tok = null; continue; } throw e; }
+  }
+}
+const getDoc = async path => { try { return undoc(await api('/' + path)); } catch (e) { if (e.http === 404) return null; throw e; } };
+const setW = (path, data, { mask, exists } = {}) => {
+  const fields = {}; for (const k in data) fields[k] = toF(data[k]);
+  return { update: { name: `${ROOT}/${path}`, fields }, ...(mask ? { updateMask: { fieldPaths: mask } } : {}), ...(exists === undefined ? {} : { currentDocument: { exists } }) };
+};
+const delW = path => ({ delete: `${ROOT}/${path}` });
+const commit = (writes, keepalive) => api(':commit', { method: 'POST', keepalive: !!keepalive, body: JSON.stringify({ writes }) });
+async function find(coll, field, op, value) {                  // also says how old each document is, by the server's clock
+  const r = await api(':runQuery', { method: 'POST', body: JSON.stringify({ structuredQuery: { from: [{ collectionId: coll }], where: { fieldFilter: { field: { fieldPath: field }, op, value: toF(value) } }, limit: 60 } }) });
+  return r.filter(x => x.document).map(x => { const d = undoc(x.document); d.age = Date.parse(x.readTime) - d.up; return d; });
+}
+const codeOf = c => String(c && c.code || '');
+const netSay = e => { const c = codeOf(e); if (!c) console.error(e); return c === 'net' ? SAY.net : /RESOURCE_EXHAUSTED|429/.test(c) ? 'Too much traffic today. Friends will work again tomorrow.' : /PERMISSION|403/.test(c) ? 'That is not allowed right now.' : 'That did not work. Try again in a moment.'; };
+
+/* Pictures: a small photo, one of the characters, or the first letter. Other people's data is checked before it is shown. */
+const okPic = p => typeof p === 'string' && (/^b:([1-9]|10)$/.test(p) || p.length < 30000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p));
+function avatar(c, cls = '') {
+  const p = c && okPic(c.pic) ? c.pic : '', n = String(c && c.name || '').trim();
+  return `<span class="ava ${cls}" aria-hidden="true">${p[0] === 'b' ? bossSVG(+p.slice(2)) : p ? `<img src="${p}" alt="">` : n ? `<b>${safe([...n][0].toUpperCase())}</b>` : '<svg viewBox="0 0 24 24" class="noone"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>'}</span>`;
+}
+const cleanName = n => String(n).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+
+let F = { uid: null, links: [], cards: {}, ready: false }, pendingAdd = null;
+const friendsOf = () => F.links.filter(l => l.ok), other = l => l.m.find(x => x !== A.uid);
+const linkId = (a, b) => [a, b].sort().join('_');
+const nameOf = u => cleanName(F.cards[u] && F.cards[u].name || '') || 'A player';
+const lastDay = () => played(dayStr()) ? dayStr() : played(yesterday()) ? yesterday() : '';
+const myCard = () => ({ name: S.me.name, pic: S.me.pic, code: A.code, xp: S.xp, streak: streakNow(), day: lastDay(), lit: litCount() });
+const cardStreak = c => c.day === dayStr() || c.day === yesterday() ? c.streak : 0;
+const setA = o => { reload(); Object.assign(A, o); put(ACCT, A); };
+async function joinFriends() {                                 // the first visit makes a friend code and a player card
+  if (A.code) return;
+  const uid = A.uid, had = await getDoc('players/' + uid);
+  if (had) { if (A.uid === uid) setA({ code: had.code, card: '' }); return; }
+  for (let go = 0; go < 4; go++) {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = [...crypto.getRandomValues(new Uint8Array(8))].map(x => abc[x % 32]).join('');
+    try { await commit([setW('codes/' + code, { uid }, { exists: false }), setW('players/' + uid, { ...myCard(), code })]); if (A.uid === uid) setA({ code, card: '' }); return; }
+    catch (e) { if (e.http !== 409) throw e; }
+  }
+  throw { code: 'busy' };
+}
+let cardBusy = false;
+async function sendCard() {                                    // keeps what friends see up to date
+  if (cardBusy || !signedIn() || !A.code || !S.me.name) return;
+  const c = myCard(), s = stable(c); if (A.card === s) return;
+  cardBusy = true;
+  try { await commit([setW('players/' + A.uid, c)]); setA({ card: s }); } catch (e) { /* next time */ }
+  cardBusy = false;
+}
+async function loadFriends() {
+  const uid = A.uid; if (F.uid !== uid) F = { uid, links: [], cards: {}, ready: false };
+  const links = await find('links', 'm', 'ARRAY_CONTAINS', uid);
+  const cards = {}; await Promise.all(links.map(async l => { const u = other(l); cards[u] = await getDoc('players/' + u).catch(() => F.cards[u]) || { gone: true, name: 'Deleted player' }; }));
+  if (A.uid !== uid) return;
+  F = { uid, links, cards, ready: true };
+  if ((A.friends || 0) !== friendsOf().length) setA({ friends: friendsOf().length });
+}
+async function addFriend(raw) {
+  const t = String(raw).toUpperCase(), code = (/ADD=([A-Z0-9]{8})/.exec(t) || [])[1] || t.replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 8) throw { say: 'A friend code has 8 letters and numbers.' };
+  if (code === A.code) throw { say: 'That is your own code. Send it to a friend.' };
+  const c = await getDoc('codes/' + code); if (!c) throw { say: 'Nobody has this code. Check it and try again.' };
+  const had = F.links.find(l => l.m.includes(c.uid));
+  if (had && had.ok) throw { say: `You and ${nameOf(c.uid)} are already friends.` };
+  if (had && had.by === A.uid) throw { say: 'You already asked. They still have to accept.' };
+  if (had) { await commit([setW('links/' + had.id, { ok: true }, { mask: ['ok'], exists: true })]); }
+  else {
+    try { await commit([setW('links/' + linkId(A.uid, c.uid), { m: [A.uid, c.uid].sort(), by: A.uid, ok: false }, { exists: false })]); }
+    catch (e) { if (e.http !== 409 && e.http !== 403) throw e; throw { say: 'There is already a request between you two. Look below.' }; }
+  }
+  await loadFriends();
+  return had ? `You and <b>${safe(nameOf(c.uid))}</b> are friends now.` : `Request sent to <b>${safe(nameOf(c.uid))}</b>.`;
+}
+async function leaveFriends(uid, t) {                          // part of deleting the account
+  tok = t; tokEnd = Date.now() + 6e5;
+  const card = await getDoc('players/' + uid); if (!card) return;
+  const mine = (await Promise.all([find('links', 'm', 'ARRAY_CONTAINS', uid), find('duels', 'a', 'EQUAL', uid), find('duels', 'b', 'EQUAL', uid)])).map((l, i) => l.map(d => delW((i ? 'duels/' : 'links/') + d.id))).flat();
+  await commit([...mine, delW('codes/' + card.code), delW('players/' + uid)]);
+}
+
+/* Duel rules. r = [right, milliseconds] for every round. Both devices work out the same result from the same two lists.
+   Faster right answer wins the round and the other side loses a light. If nobody is right, both lose one. */
+const LIGHTS = 5;
+function tally(mine, theirs) {
+  let me = LIGHTS, foe = LIGHTS; const rounds = [];
+  for (let i = 0; i < Math.min(mine.length, theirs.length) && me > 0 && foe > 0; i++) {
+    const [a, s] = mine[i], [b, t] = theirs[i];
+    const w = a && b ? (s < t ? 1 : s > t ? -1 : 0) : a ? 1 : b ? -1 : 2;    // 1 I win, -1 they win, 0 same time, 2 both wrong
+    if (w === -1 || w === 2) me--; if (w === 1 || w === 2) foe--;
+    rounds.push(w);
+  }
+  return { me, foe, rounds, over: me <= 0 || foe <= 0 };
+}
+const duelTime = q => Math.round(1250 * ({ rv: 28, pc: 22, ck: 9 }[q.kind] || 15));
+const duelKeys = set => { const out = [], own = ALL_KEYS.filter(SETS[set].on); while (out.length < 30) { const pool = sampleSet(10, Math.random, t => own.some(k => typeOf(k) === t)); pool.forEach(k => { if (k !== out[out.length - 1]) out.push(k); }); } return out.slice(0, 30); };
+const readSide = s => {                                        // the other player's list, never trusted blindly
+  try { const o = JSON.parse(s); return { n: +o.n || 0, end: ['quit', 'left'].includes(o.end) ? o.end : '', r: (Array.isArray(o.r) ? o.r : []).slice(0, 40).map(x => [x[0] ? 1 : 0, Math.max(0, Math.min(1e6, +x[1] || 0))]) }; } catch (e) { return { n: 0, end: '', r: [] }; }
+};
+const DUEL = {
+  POLL: 900, BEAT: 5000, AWAY: 20000, WAIT: 180000, SHOW: 3000,
+  host: null, asked: new Set()
+};
+async function challenge(u, set) {
+  const uid = A.uid, id = Array.from(crypto.getRandomValues(new Uint8Array(10)), x => x.toString(16).padStart(2, '0')).join(''), keys = duelKeys(set), h = DUEL.host = { id, u, set, t0: Date.now(), n: 0 };
+  waitScreen(u, set);
+  try {
+    const old = await find('duels', 'a', 'EQUAL', uid);         // clear away my finished games
+    await commit([...old.map(d => delW('duels/' + d.id)), setW('duels/' + id, { a: uid, b: u, set, keys: keys.join(' '), st: 'wait', sa: '{"n":0,"r":[]}', sb: '' }, { exists: false })]);
+    h.made = true;
+    for (let i = 1; DUEL.host === h; i++) {
+      await new Promise(r => setTimeout(r, 1200));
+      if (DUEL.host !== h) break;
+      let d; try { d = await getDoc('duels/' + id); } catch (e) { if (codeOf(e) === 'net') continue; throw e; }
+      if (DUEL.host !== h) break;
+      if (!d || d.st === 'no') { DUEL.host = null; toast(`${safe(nameOf(u))} can’t play right now.`, 4000); return friendsScreen(); }
+      if (d.st === 'on') { DUEL.host = null; return startDuel(d, 'a'); }
+      if (Date.now() - h.t0 > DUEL.WAIT) { cancelWait(); toast(`${safe(nameOf(u))} did not answer.`, 4000); return friendsScreen(); }
+      if (i % 5 === 0) await commit([setW('duels/' + id, { sa: JSON.stringify({ n: ++h.n, r: [] }) }, { mask: ['sa'], exists: true })]).catch(() => {});
+      if (i % 3 === 0) {                                       // both asked at the same moment: one of the two games goes on
+        const back = (await find('duels', 'b', 'EQUAL', uid).catch(() => [])).find(x => x.a === u && x.st === 'wait' && x.age < 30000);
+        if (back && u < uid && DUEL.host === h) { cancelWait(); return acceptDuel(back); }
+      }
+    }
+    if (h.stop) commit([delW('duels/' + id)]).catch(() => {});
+  } catch (e) { if (DUEL.host === h) { DUEL.host = null; if (h.made) commit([delW('duels/' + id)]).catch(() => {}); toast(netSay(e), 4000); friendsScreen(); } }
+}
+function cancelWait() { const h = DUEL.host; DUEL.host = null; if (h) { h.stop = true; if (h.made) commit([delW('duels/' + h.id)], true).catch(() => {}); } }
+async function acceptDuel(d) {
+  try { await commit([setW('duels/' + d.id, { st: 'on', sb: '{"n":0,"r":[]}' }, { mask: ['st', 'sb'], exists: true })]); d.st = 'on'; startDuel(d, 'b'); }
+  catch (e) { toast(codeOf(e) === 'net' ? SAY.net : 'That game is already over.', 4000); if (!$('.friends')) return; friendsScreen(); }
+}
+// Looks for an invitation: often on the friends page and after a duel, now and then elsewhere, never during a timed game.
+let lookAt = 0, looking = false;
+async function look() {
+  if (looking || !signedIn() || !A.friends || document.hidden || DUEL.host || G && (G.timed || G.quiet || G.mode === 'speed' || G.mode === 'duel')) return;
+  const now = Date.now(); if (now - lookAt < ($('.friends, .afterduel') ? 4000 : 15000)) return;
+  lookAt = now; looking = true;
+  try {
+    const all = await find('duels', 'b', 'EQUAL', A.uid), d = all.find(x => x.st === 'wait' && x.age < 40000 && !DUEL.asked.has(x.id));
+    const dead = all.filter(x => x.age > 6e5); if (dead.length) commit(dead.map(x => delW('duels/' + x.id))).catch(() => {});
+    const open = $('.invite', dlg); if (open && !all.some(x => x.id === open.dataset.id && x.st === 'wait')) { dlg.close(); toast('The invitation was taken back.'); }
+    if (d && !dlg.open && !DUEL.host) {
+      if (!F.cards[d.a]) await loadFriends();
+      if (G && G.mode === 'duel' || dlg.open) { /* busy again */ } else if (G) { DUEL.asked.add(d.id); setTimeout(() => DUEL.asked.delete(d.id), 25000); toast(`<b>${safe(nameOf(d.a))}</b> wants a 1v1. Go back to the wheel to answer.`, 5000); } else invite(d);
+    }
+  } catch (e) { /* try again later */ }
+  looking = false;
+}
+function invite(d) {
+  dlg.innerHTML = `<div class="invite" data-id="${safe(d.id)}">${avatar(F.cards[d.a], 'xl')}<h2>${safe(nameOf(d.a))} wants a 1v1</h2><p>${esc((SETS[d.set] || SETS.all).name)}. ${LIGHTS} lights each, the faster right answer wins.</p><div class="row"><button class="btn ghost" id="inno">Not now</button><button class="btn" id="inyes" autofocus>Play</button></div></div>`;
+  dlg.showModal(); sound('lit'); DUEL.asked.add(d.id);       // asked once is enough
+  $('#inyes').onclick = () => { dlg.close(); acceptDuel(d); };
+  $('#inno').onclick = () => { dlg.close(); commit([setW('duels/' + d.id, { st: 'no' }, { mask: ['st'], exists: true })]).catch(() => {}); };
+}
+
+/* The live game. Every device times its own answers, so a slow connection does not cost you the round. */
+function startDuel(d, side) {
+  const u = side === 'a' ? d.b : d.a, keys = String(d.keys).split(' ').filter(k => ALL_KEYS.includes(k));
+  if (keys.length < 9) return toast('One of you has an older version of the game. Reload the page and try again.', 5000);
+  if (dlg.open) dlg.close(); if (G && G.duel) return;
+  start('duel', { keys, set: SETS[d.set] ? d.set : 'all', duel: { id: d.id, side: 's' + side, u, card: F.cards[u] || { name: 'A player' }, mine: { n: 0, r: [] }, theirs: { n: 0, end: '', r: [] }, raw: null, heard: Date.now(), polled: Date.now(), seen: Date.now(), beat: 0, round: 0, dirty: true } });
+}
+function duelTick() {
+  const g = G, d = g.duel, now = Date.now(), gap = now - d.seen; d.seen = now;
+  if (gap > 3000) { d.heard += gap; d.polled += gap; }         // this device was asleep, not the other one
+  if (g.phase === 'count') {
+    const s = Math.ceil((d.go - now) / 1000);
+    if (s <= 0) next(); else if (d.shown !== s) { d.shown = s; $('.fit').innerHTML = `<b class="count3">${s}</b>`; sound('tick'); }
+  } else if (g.phase === 'ask') {
+    const o = d.theirs.r[d.round], lim = o && o[0] ? Math.min(g.time, o[1]) : g.time, t = now - g.t0;
+    g.left = Math.max(0, lim - t); fightClock();
+    if (t >= lim) judge(false, { late: true, beaten: !!(o && o[0] && lim < g.time) });
+  } else if (g.phase === 'sent' && d.theirs.r[d.round]) settle();
+  else if (g.phase === 'shown' && now > d.until) { if (tally(d.mine.r, d.theirs.r).over) return endDuel(); d.round++; next(); }
+  if (G !== g) return;
+  if (now - d.beat > DUEL.BEAT) { d.beat = now; d.mine.n++; d.dirty = true; }
+  if (d.dirty && !d.sending) sendSide(g);
+  if (!d.polling && now - (d.asked || 0) > DUEL.POLL && g.phase !== 'shown') pollSide(g);
+  if (g.phase === 'shown') { d.polled = now; d.heard = Math.max(d.heard, now - DUEL.AWAY / 2); }
+  if (now - d.polled > DUEL.AWAY) return endDuel('lost');
+  if (now - d.heard > DUEL.AWAY && now - d.polled < DUEL.AWAY / 5) { d.mine.end = 'left'; sendSide(g); return endDuel('away'); }
+}
+async function sendSide(g) {
+  const d = g.duel; d.dirty = false; d.sending = true;
+  try { await commit([setW('duels/' + d.id, { [d.side]: JSON.stringify(d.mine) }, { mask: [d.side], exists: true })], true); } catch (e) { if (!e || e.http !== 404) d.dirty = true; }
+  d.sending = false;
+}
+async function flushSide(g) { for (let i = 0; i < 6; i++) { await new Promise(r => setTimeout(r, 700)); if (g.duel.sending) continue; if (!g.duel.dirty) return; await sendSide(g); } }
+async function pollSide(g) {
+  const d = g.duel; d.polling = true; d.asked = Date.now();
+  try {
+    const x = await getDoc('duels/' + d.id);
+    if (G === g) {
+      d.polled = Date.now();
+      if (!x) endDuel('gone');
+      else {
+        const s = x[d.side === 'sa' ? 'sb' : 'sa'];
+        if (s !== d.raw) { d.raw = s; d.heard = Date.now(); d.theirs = readSide(s); foePaint(); }
+        if (d.theirs.end && !tally(d.mine.r, d.theirs.r).over) endDuel(d.theirs.end === 'left' ? 'slept' : 'quit');
+      }
+    }
+  } catch (e) { /* the clock above notices a long silence */ }
+  d.polling = false;
+}
+function foePaint(mood) {
+  const b = $('.boss'); if (!b || !G || !G.duel) return;
+  const d = G.duel, t = tally(d.mine.r.slice(0, d.round + (G.phase === 'shown' ? 1 : 0)), d.theirs.r), done = d.theirs.r[d.round];
+  const say = G.phase === 'count' ? 'Get ready!' : G.phase === 'shown' ? G.line : done ? (done[0] ? 'Answered!' : 'Got it wrong') : 'Thinking…';
+  b.className = 'boss foe ' + (mood || '');
+  b.innerHTML = `${avatar(d.card, 'foeava')}<div><div class="bub"><b>${safe(cleanName(d.card.name) || 'A player')}</b> <span>${say}</span></div><div class="lives" role="img" aria-label="${t.foe} lights left">${Array.from({ length: LIGHTS }, (_, i) => ICON.life(i < t.foe)).join('')}</div><div class="atk" aria-hidden="true"><i></i></div></div>`;
+}
+const secs = ms => (ms / 1000).toFixed(1) + ' s';
+function duelAnswer(right, r) {                                // my answer for this round is fixed
+  const g = G, d = g.duel, ms = Math.max(1, Date.now() - g.t0);
+  d.mine.r[d.round] = [right ? 1 : 0, ms]; d.dirty = true; if (!d.sending) sendSide(g);
+  g.phase = 'sent'; g.mineSaid = { right, late: r.late, beaten: r.beaten, ms };
+  sound(right ? 'right' : 'wrong', g.combo);
+  $('.stage').classList.toggle('right', right); $('.keys').classList.add('resting'); inp.classList.add('idle'); inp.placeholder = '';
+  if (d.theirs.r[d.round]) return settle();
+  $('.note').innerHTML = `${right ? `<b>Right</b> in ${secs(ms)}.` : r.late ? 'Out of time.' : '<b>Not quite.</b>'} Waiting for ${safe(cleanName(d.card.name))}…`;
+}
+function settle() {
+  const g = G, d = g.duel, o = d.theirs.r[d.round], me = g.mineSaid, t = tally(d.mine.r, d.theirs.r), w = t.rounds[d.round], n = safe(cleanName(d.card.name) || 'A player');
+  g.phase = 'shown'; d.until = Date.now() + DUEL.SHOW; g.lives = t.me; g.line = { 1: 'Ouch!', '-1': 'Point for me!', 0: 'A tie!', 2: 'Oops, me too.' }[w];
+  const head2 = w === 1 ? (o[0] ? `<b class="yes">You were faster!</b> ${secs(me.ms)} against ${secs(o[1])}` : `<b class="yes">Your round!</b> ${n} missed it`)
+    : w === -1 ? (me.right ? `<b>Right, but ${n} was faster.</b> ${secs(o[1])} against ${secs(me.ms)}` : me.beaten ? `<b>${n} was faster.</b> ${secs(o[1])}` : `<b>${me.late ? 'Out of time.' : 'Not quite.'}</b> ${n} had it in ${secs(o[1])}`)
+    : w === 0 ? '<b class="yes">Same time!</b> Nobody loses a light' : '<b>Nobody got it.</b> You both lose a light';
+  $('.question').hidden = true; $('.ring').classList.remove('solo'); refreshBulbs(); geometry(g.q.angles, { fn: g.q.fn }); $('.note').hidden = true; $('.keys').classList.add('resting');
+  const fb = $('.fb'); fb.hidden = false; fb.innerHTML = `<p>${head2}</p><div class="ans">${solved(g.q)}</div>`; live.textContent = fb.textContent;
+  if (w !== 0) sound(w === 1 ? 'hit' : 'wrong');
+  foePaint(w === 1 || w === 2 ? 'hit' : w === -1 ? 'gloat' : ''); head();
+}
+function endDuel(why) { const g = G; if (!g || g.mode !== 'duel') return; g.why = why || ''; finish(); }
+// 'w' won, 'l' lost, 'd' draw, '' does not count
+function duelResult(g) {
+  const d = g.duel, t = tally(d.mine.r, d.theirs.r), began = d.theirs.r.length > 0;
+  if (!g.why || t.over) return t.me > t.foe ? 'w' : t.me < t.foe ? 'l' : 'd';
+  return g.why === 'slept' ? 'l' : g.why === 'lost' || !began ? '' : 'w';
+}
+function askQuit() {
+  dlg.innerHTML = '<h2>Leave the duel?</h2><p>The clock keeps running, and leaving counts as a loss.</p><div class="row"><button class="btn danger" id="quit">Leave</button><button class="btn" data-do="close" autofocus>Keep playing</button></div>';
+  dlg.showModal();
+  $('#quit').onclick = () => { dlg.close(); const g = G; if (g && g.mode === 'duel') { g.duel.mine.end = 'quit'; sendSide(g); if (g.duel.theirs.r.length) { count(g.duel.u, 'l'); save(); } } friendsScreen(); };
+}
+const count = (u, k) => { const v = S.vs[u] = S.vs[u] || { w: 0, l: 0, d: 0 }; v[k] = (v[k] || 0) + 1; };
+function startFriends() {
+  const grab = () => { const x = /[#&]add=([A-Za-z0-9]{8})/.exec(location.hash); if (!x) return false; pendingAdd = x[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search); return true; };
+  addEventListener('hashchange', () => { if (grab() && !G) friendsScreen(); });
+  setInterval(look, 1000);
+  return grab();
 }
 /* ============ 10. SOUND ============ */
 let AC = null;
@@ -1034,6 +1336,7 @@ const STAR = 'M0-4.6 1.35-1.5 4.6-1.4 2.1.75 2.95 4 0 2.1-2.95 4-2.1.75-4.6-1.4-
 const ICON = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
   gear: '<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" class="flame"><path d="M12 2.5c.6 3.7 5.8 5.9 5.8 11.5a5.8 5.8 0 0 1-11.6 0c0-2.5 1.3-4 2.3-5.2.3 1.5 1 2.3 1.9 2.6C10 8.5 10.3 5 12 2.500z"/></svg>',
   on: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
   off: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>',
   life: on => `<svg viewBox="0 0 18 22"><path d="M9 1.5a6.5 6.5 0 0 1 3.5 12v2.5h-7v-2.5A6.5 6.5 0 0 1 9 1.5z" fill="${on ? 'var(--lamp)' : 'none'}" stroke="currentColor" stroke-width="1.5"/><path d="M6 19h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>${on ? '' : '<path d="M3 3l12 12" stroke="currentColor" stroke-width="1.5"/>'}</svg>`
@@ -1126,8 +1429,8 @@ function bossSVG(id, mood = 'idle') {
 /* ============ 13. HOME ============ */
 function home() {
   stopSession();
-  document.body.className = document.body.classList.contains('touch') ? 'touch' : '';
-  const w = nextWorld(), ri = rankIdx(S.xp), lo = RANKS[ri][0], hi = RANKS[ri + 1], today = S.daily.scores[dayStr()], st = streakNow();
+  document.body.classList.remove('playing'); sendCard();
+  const w = nextWorld(), ri = rankIdx(S.xp), lo = RANKS[ri][0], hi = RANKS[ri + 1], today = S.daily.scores[dayStr()];
   const worlds = [1, 2, 3, 4, 5].map(i => {
     const n = S.world[i].length, pc = Math.round(accuracy(i) * 100), lit = WORLDS[i].angles.filter(isLit).length;
     return `<div class="card world${i === w ? ' next' : ''}"><button class="go" data-world="${i}"><span class="t"><b>${i}. ${WORLDS[i].name}</b><small>${lit} of ${WORLDS[i].angles.length} lit${n ? `, ${pc}% of last ${n}` : ''}</small>${i === w ? '<small class="tag">Recommended next</small>' : worldDone(i) ? '<small class="tag">✓ 90% reached</small>' : ''}</span></button>
@@ -1135,18 +1438,19 @@ function home() {
   }).join('');
   const ticket = (go, t, sub, stub, cls = '') => `<button class="card ticket ${cls}" data-go="${go}"><span class="t"><b>${t}</b><small>${sub}</small></span><span class="stub">${stub}</span></button>`;
   app.innerHTML = `<header><div class="brand grow">Big Wheel<small>The unit circle, by heart</small></div>
-  <button class="rank" data-go="progress" aria-label="Rank ${RANKS[ri][1]}, ${S.xp} XP. Open progress"><b>${RANKS[ri][1]}</b>${S.xp}${hi ? ` / ${hi[0]}` : ''} XP<span class="bar" style="display:block"><i style="width:${hi ? (S.xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span></button>${acctBtn()}${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
+  <button class="rank" data-go="profile" aria-label="Rank ${RANKS[ri][1]}, ${S.xp} XP. Open my profile"><b>${RANKS[ri][1]}</b>${S.xp}${hi ? ` / ${hi[0]}` : ''} XP<span class="bar" style="display:block"><i style="width:${hi ? (S.xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span></button>${streakBtn()}${acctBtn()}${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
   <main class="home"><section class="col worlds"><h2>Worlds</h2>${worlds}</section>
   <section class="mid"><h1 class="sr">Big Wheel: learn the unit circle by heart</h1>${ringHTML({ labels: true, cls: 'map', core: `<div class="count">${litCount()}<span> of 17 lit</span></div><p>${litCount() === 17 ? 'The whole wheel is glowing.' : litCount() ? 'Keep going, light them all.' : 'Light every angle on the wheel.'}</p><button class="btn play" data-world="${w}">Play</button><small>World ${w}: ${WORLDS[w].name}</small>` })}
   <div class="legend"><span>${mini(0)}dark</span><span>${mini(3)}3 of 5 facts known</span><span>${mini(5)}lit</span><span>${mini(6)}lit, needs a refresh</span></div></section>
   <section class="col modes"><h2>Modes</h2>
-  ${ticket('daily', 'Daily challenge', today !== undefined ? `Done today: ${today} out of 10` : '10 questions, the same set all day', st + '<br><small>day' + (st === 1 ? '' : 's') + '</small>', 'daily')}
+  ${ticket('daily', 'Daily challenge', today !== undefined ? `Done today: ${today} out of 10` : '10 questions, the same set all day', today !== undefined ? '✓' : '10', 'daily')}
+  ${ticket('friends', 'Friends and 1v1', A.friends ? 'Who answers faster?' : 'Add a friend and race them', (n => n ? n : 'vs')(A.friends))}
   ${ticket('learn', 'Learn', 'Explore the circle and its tricks', '17')}
   ${ticket('practice', 'Practice', 'Pick a topic. No timer, no lives', '∞')}
   ${ticket('night', 'Night bosses', 'Answer before they strike', nightDone() + '/5')}
   ${ticket('speed', 'Speed run', S.best.speed ? `Personal best: ${S.best.speed}` : 'As many as you can', '60 s')}
   ${ticket('exam', 'Exam', S.best.exam !== null ? `Best: ${S.best.exam} out of 20` : '6 minutes, no help', '20')}
-  ${ticket('progress', 'Progress', 'Every fact, ranks and achievements', Object.keys(S.ach).length + '/' + Object.keys(ACH).length)}</section></main>`;
+  ${ticket('progress', 'Progress', 'Every fact, angle by angle', litCount() + '/17')}</section></main>`;
   $('.play').focus({ preventScroll: true });
 }
 const mini = n => `<svg viewBox="-10 -10 20 20" aria-hidden="true"><g class="bulb${n >= 5 ? ' lit' : ''}${n === 6 ? ' fade' : ''}">${bulbInner(n >= 5 ? 0 : n).replace(/<circle class="halo".*?\/>/, '')}</g></svg>`;
@@ -1163,10 +1467,12 @@ function start(mode, opt = {}) {
   if (mode === 'boss') { G.w = opt.w; if (opt.w <= 5) G.deck = newDeck(worldKeys(opt.w), { boss: true }); G.lives = 3; G.name = BOSS[opt.w].name; G.line = BOSS[opt.w].intro; G.timed = opt.w > 5; if (G.timed) { G.hp = G.hpMax = NIGHT[opt.w].hp; G.deck = newDeck(ALL_KEYS.filter(NIGHT[opt.w].set), { boss: true }); G.seen = Date.now(); G.tick = setInterval(fightTick, 100); } else { G.total = G.hp = G.hpMax = 10; } }
   if (mode === 'practice') { const keys = opt.angle === undefined ? setKeys(opt.set || 'all') : ALL_KEYS.filter(k => enabled(k) && anglesOf(k).includes(opt.angle)); G.deck = newDeck(keys.length ? keys : all); G.name = opt.angle === undefined ? SETS[opt.set || 'all'].name : `Practice: ${opt.angle}°`; }
   if (mode === 'drill') { const goal = {}; opt.keys.forEach(k => goal[k] = 2); G.deck = newDeck(opt.keys, { goal }); G.name = 'Fixing mistakes'; }
+  if (mode === 'duel') { G.keys = opt.keys; G.duel = opt.duel; G.lives = LIGHTS; G.name = `1v1: ${SETS[opt.set].name}`; G.line = ''; G.w = 0; }
   if (mode === 'speed') { G.deck = newDeck(all); G.name = 'Speed run'; G.limit = 60000; }
   if (mode === 'daily') { G.keys = dailyKeys(dayStr()); G.day = dayStr(); G.total = 10; G.name = 'Daily challenge'; }
   if (mode === 'exam') { G.keys = sampleSet(20, Math.random, t => S.set.types[t]); G.total = 20; G.name = 'Exam'; G.limit = 360000; }
   playScreen();
+  if (mode === 'duel') { G.phase = 'count'; G.duel.go = Date.now() + 3000; $('.keys').classList.add('resting'); head(); foePaint(); inp.placeholder = 'Get ready'; inp.focus({ preventScroll: true }); G.tick = setInterval(duelTick, 100); return; }
   if (mode === 'exam') startClock();
   next();
 }
@@ -1190,13 +1496,13 @@ function startClock() {
 }
 function playScreen() {
   document.body.classList.add('playing');
-  const digit = d => `<button class="digit" data-k="${d}">${d}</button>`;
+  const digit = d => `<button data-k="${d}">${d}</button>`, fight = G.mode === 'boss' || G.mode === 'duel';
   app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Leave and go home">${ICON.back}</button><div class="title grow"></div><div class="stat"></div>${G.quiet ? '' : muteBtn()}</header>
-  <main class="${G.mode === 'boss' ? 'hasboss' + (G.timed ? ' timed' : '') : ''}"><div class="stage">${G.mode === 'boss' ? '<div class="boss"></div>' : ''}${ringHTML({ core: '<div class="question"><div class="fit"></div></div>' })}
+  <main class="${fight ? 'hasboss' + (G.timed || G.duel ? ' timed' : '') + (G.duel ? ' duel' : '') : ''}"><div class="stage">${fight ? '<div class="boss"></div>' : ''}${ringHTML({ core: '<div class="question"><div class="fit"></div></div>' })}
   <div class="console"><div class="entry"><input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-label="Your answer"><button class="btn" data-do="check">Check</button></div>
-  <div class="note"></div><div class="keys">${[1, 2, 3].map(digit).join('')}<button data-k="√" aria-label="square root">√</button><button data-k="π" aria-label="pi">π</button>${[4, 5, 6].map(digit).join('')}<button data-k="/" aria-label="fraction bar">/</button><button data-k="−" aria-label="minus">−</button>${[7, 8, 9].map(digit).join('')}<button data-k="," aria-label="comma">,</button><button class="digit" data-k="back" aria-label="delete">⌫</button>${digit(0)}<button class="word" data-k="undefined">undefined</button>${G.quiet ? '' : '<button class="word hintbtn" data-do="hint">Hint</button>'}</div><div class="fb" hidden></div></div></div></main>`;
+  <div class="note"></div><div class="keys">${[1, 2, 3].map(digit).join('')}<button data-k="√" aria-label="square root">√</button><button data-k="π" aria-label="pi">π</button>${[4, 5, 6].map(digit).join('')}<button data-k="/" aria-label="fraction bar">/</button><button data-k="−" aria-label="minus">−</button>${[7, 8, 9].map(digit).join('')}<button data-k="," aria-label="comma">,</button><button data-k="back" aria-label="delete">⌫</button>${digit(0)}<button class="word" data-k="undefined">undefined</button>${G.quiet || G.duel ? '' : '<button class="word hintbtn" data-do="hint">Hint</button>'}<button class="btn go" data-do="check">Check</button></div><div class="fb" hidden></div></div></div></main>`;
   inp = $('#in');
-  if (document.body.classList.contains('touch')) inp.inputMode = 'none';
+  if (touchQ.matches) inp.inputMode = 'none';
   inp.addEventListener('input', () => { if (G.phase === 'ask') { G.armed = true; if (!G.quiet && G.mode !== 'speed') $('.note').textContent = ''; draw(); if (G.mode === 'speed') startClock(); } });
   inp.addEventListener('beforeinput', e => { if (G.phase === 'ok') next(); else if (G.phase !== 'ask' || G.q.click) e.preventDefault(); });
   inp.addEventListener('keydown', onKey);
@@ -1205,6 +1511,7 @@ function playScreen() {
 }
 function onKey(e) {
   if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) act(); return; }
+  if (e.key.length === 1) byPad = false;
   if (e.key === '?') { e.preventDefault(); showHint(); return; }
   // typing never waits for an effect: the "beforeinput" handler moves on first, then the character lands
   if (G.phase === 'ask' && G.q.click) {
@@ -1212,8 +1519,10 @@ function onKey(e) {
     if (step) { e.preventDefault(); G.armed = true; const i = G.cursor === null ? (step > 0 ? -1 : 0) : POINTS.indexOf(G.cursor); G.cursor = POINTS[(i + step + 16) % 16]; $$('.bulb').forEach(b => b.classList.toggle('cursor', +b.dataset.a === G.cursor)); }
   }
 }
+let byPad = false;                                             // answering with the on-screen keys: bosses give a little more time
 function insert(k) {
   if (!inp) return;
+  byPad = true;
   if (G.phase === 'ok') next();
   if (!G || G.phase !== 'ask' || G.q.click) return;
   const a = inp.selectionStart, b = inp.selectionEnd, v = inp.value;
@@ -1234,7 +1543,8 @@ function head() {
   if (G.timed) sub = G.armed ? 'Fast answers hit twice' : 'The clock starts when you do';
   if (G.mode === 'boss') sub += ` <span class="lives" role="img" aria-label="${G.lives} lives left">${[0, 1, 2].map(i => ICON.life(i < G.lives)).join('')}</span>`;
   stat = G.limit ? `${clock}<small>${G.mode === 'speed' ? G.ok + ' correct' : 'left'}</small>` : `×${multiplier(G.combo)}${combo}`;
-  if (G.timed) stat = `${Math.max(0, Math.ceil(G.left / 1000))} s<small>${G.combo ? G.combo + ' in a row' : 'to answer'}</small>`;
+  if (G.duel) { sub = G.phase === 'count' ? 'Same questions, the faster right answer wins' : 'Round ' + (G.duel.round + 1); sub += ` <span class="lives" role="img" aria-label="You have ${G.lives} lights left">${Array.from({ length: LIGHTS }, (_, i) => ICON.life(i < G.lives)).join('')}</span>`; }
+  if (G.timed || G.duel) stat = `${Math.max(0, Math.ceil((G.left || 0) / 1000))} s<small>${G.combo && !G.duel ? G.combo + ' in a row' : 'to answer'}</small>`;
   const T = `${esc(G.name)}<small>${sub}</small>`;
   if (G.headT !== T) $('.title').innerHTML = G.headT = T;
   if (G.headS !== stat) $('.stat').innerHTML = G.headS = stat;
@@ -1251,18 +1561,19 @@ function next() {
   if (G.mode === 'boss' && (G.lives <= 0 || G.hp <= 0)) return finish();
   if (G.mode === 'drill' && goalLeft(G.deck) === 0) return finish();
   if (G.total && G.i >= G.total) return finish();
-  const key = G.keys ? G.keys[G.i] : deckNext(G.deck);
+  const key = G.keys ? G.keys[G.i % G.keys.length] : deckNext(G.deck);
   G.i++; G.q = makeQ(key); G.phase = 'ask'; G.hinted = false; G.cursor = null;
-  if (G.timed) { G.time = G.left = timeFor(G.q, G.w, G.rage, touchQ.matches); fightClock(); }
+  if (G.timed) { G.time = G.left = timeFor(G.q, G.w, G.rage, touchQ.matches || byPad); fightClock(); }
+  if (G.duel) { G.time = G.left = duelTime(G.q); G.t0 = Date.now(); foePaint(); fightClock(); }
   const main = $('.stage'); main.classList.remove('right');
   $$('.xp').forEach(x => x.remove());
   $('.geo').innerHTML = ''; $('.lbls').innerHTML = ''; $('.question').hidden = false;
   refreshBulbs(); rim();
   if (G.q.kind === 'pa' || G.q.kind === 'pc') { bulb(G.q.angles[0]).classList.add('target'); const [a, b] = pos(G.q.angles[0], 89), [c, d] = pos(G.q.angles[0], 76); $('.geo').innerHTML = `<path class="r" d="M${a} ${b}L${c} ${d}"/>`; }
   $('.ring').classList.toggle('clicky', !!G.q.click); $('.ring').classList.toggle('solo', G.q.kind === 'pa' || G.q.kind === 'pc'); inp.classList.remove('idle'); $('.entry').classList.remove('nudge');
-  $('.fb').hidden = true; $('.keys').hidden = false; $('.note').hidden = false;
+  $('.fb').hidden = true; $('.keys').classList.remove('resting'); $('.note').hidden = false;
   if (!(G.mode === 'speed' && G.strip)) $('.note').textContent = ''; G.strip = false;
-  $('[data-do=check]').textContent = 'Check';
+  $$('[data-do=check]').forEach(b => b.textContent = 'Check');
   inp.value = ''; inp.placeholder = G.q.click ? (touchQ.matches ? 'Tap the point on the wheel' : 'Click the wheel, or use the arrow keys') : ({ pair: '(cos, sin)', set: 'separate with commas' }[G.q.expect.kind] || 'Type your answer');
   draw(); head(); inp.focus({ preventScroll: true });
 }
@@ -1273,19 +1584,19 @@ function draw() {
 }
 function fit(box) {
   const ring = $('.ring').clientWidth, need = Math.max(...[...box.querySelectorAll('math')].map(x => x.getBoundingClientRect().width), 1), h = box.scrollHeight;
-  const k = Math.min(1, ring * 0.72 / need, ring * 0.62 / h);
+  const k = Math.min(1, ring * 0.67 / need, ring * 0.62 / h);
   if (k < 1) box.style.transform = `scale(${k.toFixed(3)})`;
 }
 const rim = () => $$('.dot').forEach((d, i) => d.classList.toggle('on', !G.quiet && i < G.combo));
 function note(html) { $('.note').innerHTML = html; live.textContent = $('.note').textContent; }
 function showHint() {
-  if (!G || G.quiet || G.phase !== 'ask') return;
+  if (!G || G.quiet || G.duel || G.phase !== 'ask') return;
   if (!G.hinted) sound('hint');
   G.hinted = true; note(hint(G.q)); inp.focus({ preventScroll: true });
 }
 function act() {
   if (G.late && Date.now() - G.late < 700) return;              // an Enter that came just too late must not skip the answer
-  if (G.phase !== 'ask') return next();
+  if (G.phase !== 'ask') return G.duel ? undefined : next();
   if (G.q.click) { if (G.cursor !== null) return clickPoint(G.cursor); return; }
   let r = check(G.q.expect, inp.value);
   if (r.verdict === 'empty') return;
@@ -1307,6 +1618,7 @@ function clickPoint(d) {
 }
 function judge(right, r, typed) {
   const q = G.q, rank0 = rankIdx(S.xp);
+  if (r.beaten) return duelAnswer(false, r);                   // they were faster: that is no mistake of yours
   G.done++;
   const lit = learn(q, right, G.hinted, r.missing);
   if (G.deck) deckResult(G.deck, q.key, right);
@@ -1326,6 +1638,7 @@ function judge(right, r, typed) {
   }
   if (G.quiet) return next();
   head(); rim();
+  if (G.duel) return duelAnswer(right, r);
   live.textContent = right ? 'Correct' : '';
   if (G.mode === 'boss') {
     if (!right) G.lives--;
@@ -1350,11 +1663,11 @@ function judge(right, r, typed) {
   G.phase = 'fb';
   refreshBulbs(); $('.question').hidden = true; $('.ring').classList.remove('solo');
   geometry(q.angles, { fn: q.fn, clicked: r.clicked === undefined ? null : r.clicked });
-  $('.keys').hidden = true; $('.note').hidden = true;
+  $('.keys').classList.add('resting'); $('.note').hidden = true;
   const fb = $('.fb'); fb.hidden = false;
   fb.innerHTML = `<div class="ans"><b>${r.late ? 'Too slow!' : r.partial ? 'Not all of them.' : 'Not quite.'}</b> ${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid({ typed, clicked: r.clicked, key: q.key })}</p>`;
   live.textContent = fb.textContent;
-  $('[data-do=check]').textContent = 'Next';
+  $$('[data-do=check]').forEach(b => b.textContent = 'Next');
   inp.value = ''; inp.placeholder = touchQ.matches ? 'Tap Next to go on' : 'Press Enter for the next one'; inp.classList.add('idle'); inp.focus({ preventScroll: true });
 }
 const youSaid = x => x.typed === undefined ? 'Not answered in time.' : x.clicked !== undefined ? `You clicked ${x.clicked}°.` : `You wrote <math>${preview(makeQ(x.key).expect, x.typed)}</math>`;
@@ -1390,7 +1703,7 @@ function finish(timeUp) {
     if (first) { D.streak = D.last === yesterday() ? D.streak + 1 : 1; D.last = g.day; }
     D.scores[g.day] = Math.max(D.scores[g.day] || 0, g.ok);
     for (const k of Object.keys(D.scores).sort().slice(0, -60)) delete D.scores[k];
-    title = 'Daily challenge done'; score = `${g.ok}/10`; line = `Day streak: ${D.streak}. A new set arrives at midnight.`;
+    title = 'Daily challenge done'; score = `${g.ok}/10`; line = `Day streak: ${streakNow()}. A new set arrives at midnight.`;
   }
   if (g.mode === 'boss') {
     const B = BOSS[g.w], win = g.lives > 0; art = bossSVG(g.w, win ? 'hit' : 'gloat'); snd = win ? 'win' : 'lose';
@@ -1399,6 +1712,16 @@ function finish(timeUp) {
     if (win && g.timed && g.w < 10) extra = `<button class="btn ghost" data-boss="${g.w + 1}">Next: ${BOSS[g.w + 1].name}</button>`;
     if (win && g.w < 5) extra = `<button class="btn ghost" data-world="${g.w + 1}">World ${g.w + 1}: ${WORLDS[g.w + 1].name}</button>`;
   }
+  if (g.mode === 'duel') {
+    const d = g.duel, r = duelResult(g), t = tally(d.mine.r, d.theirs.r), n = cleanName(d.card.name) || 'A player'; again = '';
+    if (r) { count(d.u, r); if (r === 'w') { S.xp += 50; g.xp += 50; award(['duel']); } }
+    const v = S.vs[d.u] || { w: 0, l: 0 };
+    art = `<div class="versus${r === 'w' ? ' won' : r === 'l' ? ' lost' : ''}">${avatar(S.me, 'xl')}<span>vs</span>${avatar(d.card, 'xl')}</div>`;
+    title = { w: 'You win!', l: `${safe(n)} wins`, d: 'A draw!' }[r] || 'Duel stopped'; score = `${t.me} : ${t.foe}`; snd = r === 'w' || r === 'd' ? 'win' : 'lose';
+    line = ({ quit: `${safe(n)} left the game.`, gone: `${safe(n)} left the game.`, away: r ? `${safe(n)} lost the connection.` : `${safe(n)} did not show up. This one does not count.`, slept: 'You were away for too long.', lost: 'You lost the connection. This one does not count.' }[g.why] || 'The score shows the lights you each had left.') + (v.w + v.l ? ` All duels: ${v.w} won, ${v.l} lost.` : '');
+    extra = `<button class="btn" id="rematch">Rematch</button><button class="btn ghost" data-go="friends">Friends</button>`;
+    if (d.dirty || d.sending) flushSide(g);
+  }
   if (g.mode === 'practice') { title = 'Practice done'; score = `${g.ok}/${g.done}`; line = `${esc(g.name)}: ${Math.round(g.ok / g.done * 100)}% right.`; }
   if (g.mode === 'drill') { title = 'All fixed'; score = g.opt.keys.length; line = `${g.opt.keys.length === 1 ? 'That mistake is' : 'Those mistakes are'} answered right twice in a row.`; again = ''; }
   save();
@@ -1406,10 +1729,11 @@ function finish(timeUp) {
   stopSession(); document.body.classList.remove('playing');
   sound(snd); (g.later || []).forEach(f => f());
   const seen = new Set(), rows = g.misses.filter(x => !seen.has(x.key) && seen.add(x.key)).map(x => { const q = makeQ(x.key); return `<div class="miss"><div class="eq">${solved(q)}</div><p>${explain(q)}</p><p class="you">${youSaid(x)}</p></div>`; }).join('');
-  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="grow"></div>${muteBtn()}</header><main class="page"><div class="big">${art}<h1>${title}</h1><div class="score">${score}</div><p>${line}</p><p>+${g.xp} XP${g.bestCombo > 2 && g.mode !== 'exam' ? `, best combo ${g.bestCombo}` : ''}</p></div>
-  <div class="row">${g.mode !== 'drill' && keys.length ? '<button class="btn" id="fix">Practise my mistakes</button>' : ''}${again ? `<button class="btn ${keys.length ? 'ghost' : ''}" id="again">${g.mode === 'boss' && g.lives <= 0 ? 'Rematch' : 'Go again'}</button>` : ''}${extra}<button class="btn ${again || keys.length && g.mode !== 'drill' ? 'ghost' : ''}" data-do="leave">Back to the wheel</button></div>
+  app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="grow"></div>${muteBtn()}</header><main class="page${g.duel ? ' afterduel' : ''}"><div class="big">${art}<h1>${title}</h1><div class="score">${score}</div><p>${line}</p><p>+${g.xp} XP${g.bestCombo > 2 && g.mode !== 'exam' ? `, best combo ${g.bestCombo}` : ''}</p></div>
+  <div class="row">${g.duel ? extra : ''}${g.mode !== 'drill' && keys.length ? `<button class="btn${g.duel ? ' ghost' : ''}" id="fix">Practise my mistakes</button>` : ''}${again ? `<button class="btn ${keys.length ? 'ghost' : ''}" id="again">${g.mode === 'boss' && g.lives <= 0 ? 'Rematch' : 'Go again'}</button>` : ''}${g.duel ? '' : extra}<button class="btn ${again || g.duel || keys.length && g.mode !== 'drill' ? 'ghost' : ''}" data-do="leave">Back to the wheel</button></div>
   ${rows && g.mode !== 'drill' ? `<h2>${keys.length === 1 ? 'Your mistake' : `Your ${keys.length} mistakes`}</h2>${rows}` : ''}</main>`;
   if ($('#fix')) $('#fix').onclick = () => start('drill', { keys });
+  if ($('#rematch')) $('#rematch').onclick = () => challenge(g.duel.u, opt.set);
   if ($('#again')) $('#again').onclick = () => start(g.mode, { ...opt, w });
   scrollTo(0, 0); $('.row .btn').focus({ preventScroll: true });
 }
@@ -1457,14 +1781,11 @@ function learnPaint() {
 /* ============ 17. PROGRESS AND SETTINGS ============ */
 function progress() {
   stopSession(); document.body.classList.remove('playing');
-  const ri = rankIdx(S.xp), nx = RANKS[ri + 1], names = { rad: 'radians', sin: 'sin', cos: 'cos', tan: 'tan', place: 'position' };
+  const names = { rad: 'radians', sin: 'sin', cos: 'cos', tan: 'tan', place: 'position' };
   app.innerHTML = `<header><button class="icon" data-do="leave" aria-label="Go home">${ICON.back}</button><div class="title grow">Progress</div>${muteBtn()}<button class="icon" data-do="settings" aria-label="Settings">${ICON.gear}</button></header>
-  <main class="page"><div class="big"><h1>${RANKS[ri][1]}</h1><p>${S.xp} XP. ${nx ? `${nx[0] - S.xp} more until ${nx[1]}.` : 'There is no higher rank.'}</p></div>
-  <h2>What you know, angle by angle</h2><p style="color:var(--mute);margin:0 0 10px">Two right answers without a hint make a fact solid (✓). Five solid facts light the angle.</p>
+  <main class="page"><h1>What you know, angle by angle</h1><p style="color:var(--mute);margin:0 0 10px">Two right answers without a hint make a fact solid (✓). Five solid facts light the angle.</p>
   <div class="heatwrap"><table class="heat"><tr><th>Angle</th>${FACTS.map(f => `<th>${names[f]}</th>`).join('')}<th>Lit</th></tr>${ANGLES.map(d => `<tr><th>${d}°</th>${FACTS.map(f => { const n = factN(d, f); return `<td class="${n >= 2 ? 'ok' : 'no'}">${n >= 2 ? '✓' : n + '/2'}</td>`; }).join('')}<td>${isLit(d) ? (solidCount(d) < 5 ? '☆' : '★') : '·'}</td></tr>`).join('')}</table></div>
-  <h2>Achievements</h2><div class="ach">${Object.entries(ACH).map(([k, [n, t]]) => `<div class="${S.ach[k] ? 'got' : ''}"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.5"/><path d="${STAR}"/></svg><span><b>${n}${S.ach[k] ? ' ✓' : ''}</b><small>${t}</small></span></div>`).join('')}</div>
-  <h2>Ranks</h2><p style="line-height:1.9">${RANKS.map(([x, n], i) => i === ri ? `<b>${n}</b>` : i < ri ? `${n} ✓` : `<span style="color:var(--mute)">${n} (${x})</span>`).join(', ')}</p>
-  <div class="row"><button class="btn ghost" data-do="reset">Reset progress</button></div></main>`;
+  <div class="row"><button class="btn ghost" data-go="profile">My profile and achievements</button><button class="btn ghost" data-do="reset">Reset progress</button></div></main>`;
   scrollTo(0, 0);
 }
 function settings() {
@@ -1482,21 +1803,132 @@ function settings() {
   paint(); if (!dlg.open) dlg.showModal();
 }
 function askReset() {
-  dlg.innerHTML = `<h2>Reset all progress?</h2><p>This turns off every light and deletes your XP, bests, streak and achievements${signedIn() ? ', on all your devices' : ''}. It can’t be undone.</p><div class="row"><button class="btn ghost" data-do="close" autofocus>Keep my progress</button><button class="btn danger" id="wipe">Reset everything</button></div>`;
+  dlg.innerHTML = `<h2>Reset all progress?</h2><p>This turns off every light and deletes your XP, bests, streak, duels and achievements${signedIn() ? ', on all your devices' : ''}. It can’t be undone.</p><div class="row"><button class="btn ghost" data-do="close" autofocus>Keep my progress</button><button class="btn danger" id="wipe">Reset everything</button></div>`;
   if (!dlg.open) dlg.showModal();
-  $('#wipe').onclick = () => { const keep = S.set; S = fresh(); S.set = keep; save(); dlg.close(); home(); toast('Progress reset. The wheel is dark again.'); };
+  $('#wipe').onclick = () => { const { set, me } = S; S = fresh(); S.set = set; S.me = me; save(); dlg.close(); home(); toast('Progress reset. The wheel is dark again.'); };
 }
 function theme() {
   const t = S.set.theme;
   document.documentElement.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
 }
 
+/* ============ 17b. PROFILE ============ */
+const streakBtn = () => { const n = streakNow(), on = played(dayStr()); return `<button class="streak${on ? ' on' : ''}" data-go="profile" aria-label="Day streak: ${n}. ${on ? 'You practised today' : 'Not practised yet today'}" title="${on ? 'You practised today' : 'Answer one question today to keep the streak'}">${ICON.flame}<b>${n}</b></button>`; };
+const untilMidnight = () => { const t = new Date(), e = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1), m = Math.max(1, Math.ceil((e - t) / 6e4)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+const rankBar = xp => { const ri = rankIdx(xp), hi = RANKS[ri + 1], lo = RANKS[ri][0]; return `<span class="bar" style="display:block"><i style="width:${hi ? (xp - lo) / (hi[0] - lo) * 100 : 100}%"></i></span>`; };
+function calendar() {                                          // the last five weeks, Monday to Sunday
+  const today = dayStr(), wd = (new Date().getDay() + 6) % 7; let out = '';
+  for (let i = -28 - wd; i < 7 - wd; i++) {
+    const d = stepDay(today, i), on = played(d), n = S.days[d] || 0, say = new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    out += `<i class="${on ? 'on' : ''}${i === 0 ? ' now' : ''}${i > 0 ? ' later' : ''}" title="${say}${on ? n ? `: ${n} answer${n === 1 ? '' : 's'}` : ': practised' : ''}">${+d.slice(8)}</i>`;
+  }
+  return `<div class="cal" role="img" aria-label="Days you practised in the last five weeks">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<b>${x}</b>`).join('')}${out}</div>`;
+}
+function profile() {
+  stopSession(); document.body.classList.remove('playing');
+  const ri = rankIdx(S.xp), nx = RANKS[ri + 1], n = streakNow(), on = played(dayStr()), its = Object.values(S.items), r = its.reduce((a, x) => a + x.r, 0), all = its.reduce((a, x) => a + x.r + x.w, 0);
+  const won = Object.values(S.vs).reduce((a, v) => a + v.w, 0), lost = Object.values(S.vs).reduce((a, v) => a + v.l, 0), beaten = Object.keys(BOSS).filter(i => S.bosses[i]).length, got = Object.keys(S.ach).filter(k => ACH[k]).length;
+  const stat = (v, t) => `<div><b>${v}</b><small>${t}</small></div>`, when = d => /^\d{4}-/.test(d) ? new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  app.innerHTML = `${pageTop('My profile', signedIn() ? 'Saved online' : 'Saved on this device')}<main class="page me">
+  <section class="idcard"><button class="avabtn" data-do="editme" aria-label="Change my picture and name">${avatar(S.me, 'xl')}<span>Edit</span></button><div class="grow"><h1>${safe(S.me.name) || 'Your name'}</h1><p><b>${RANKS[ri][1]}</b> · ${S.xp} XP</p>${rankBar(S.xp)}<p class="tip">${nx ? `${nx[0] - S.xp} XP until ${nx[1]}` : 'There is no higher rank.'}</p></div></section>
+  ${signedIn() ? '' : `<section class="note2"><p>${A.uid ? 'You were signed out. Sign in again to keep saving online.' : 'Sign in to play with the same progress on your phone and computer, and to add friends.'}</p><button class="btn" data-do="signin">${A.uid ? 'Sign in' : 'Create account or sign in'}</button></section>`}
+  <h2>Day streak</h2><section class="streakbox"><div class="flamebig${on ? ' on' : ''}">${ICON.flame}<b>${n}</b><span>${n === 1 ? 'day' : 'days'} in a row</span></div><div class="grow">${calendar()}<p class="tip">${on ? 'Today counts already. The next day starts at midnight.' : n ? `Answer one question in the next ${untilMidnight()} to keep your streak.` : 'Answer one question to start a streak.'} Longest: ${streakBest()}.</p></div></section>
+  <h2>What I have done</h2><div class="stats">${stat(litCount() + '/17', 'angles lit')}${stat(r, 'right answers')}${stat(all ? Math.round(r / all * 100) + '%' : '–', 'of all answers right')}${stat(beaten + '/10', 'bosses beaten')}${stat(`${won} : ${lost}`, 'duels won and lost')}${stat(S.best.speed || '–', 'best speed run')}${stat(S.best.exam === null ? '–' : S.best.exam + '/20', 'best exam')}${stat(Object.keys(S.days).length, 'days practised')}</div>
+  <h2>Achievements, ${got} of ${Object.keys(ACH).length}</h2><div class="ach">${Object.entries(ACH).sort((a, b) => !!S.ach[b[0]] - !!S.ach[a[0]]).map(([k, [n, t]]) => `<div class="${S.ach[k] ? 'got' : ''}"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.5"/><path d="${STAR}"/></svg><span><b>${n}${S.ach[k] ? ' ✓' : ''}</b><small>${t}${S.ach[k] && when(S.ach[k]) ? `, ${when(S.ach[k])}` : ''}</small></span></div>`).join('')}</div>
+  <h2>Ranks</h2><p style="line-height:1.9">${RANKS.map(([x, n], i) => i === ri ? `<b>${n}</b>` : i < ri ? `${n} ✓` : `<span style="color:var(--mute)">${n} (${x})</span>`).join(', ')}</p>
+  <div class="row"><button class="btn ghost" data-go="friends">Friends and 1v1</button><button class="btn ghost" data-go="progress">Angle by angle</button>${signedIn() ? '<button class="btn ghost" data-do="signin">Account</button>' : ''}</div></main>`;
+  scrollTo(0, 0);
+}
+// Any photo becomes a small square picture, made on this device.
+const shrink = file => new Promise((ok, no) => {
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const c = document.createElement('canvas'), n = c.width = c.height = 160, s = Math.min(im.naturalWidth, im.naturalHeight), x = c.getContext('2d'); if (!s) return no(); x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, n, n); URL.revokeObjectURL(url); let q = .85, p; do { p = c.toDataURL('image/jpeg', q); q -= .15; } while (p.length > 28000 && q > .1); okPic(p) ? ok(p) : no(); };
+  im.onerror = () => { URL.revokeObjectURL(url); no(); };
+  im.src = url;
+});
+function editMe(then) {
+  let pic = S.me.pic; const first = typeof then === 'function';
+  dlg.innerHTML = `<h2>${first ? 'What should friends call you?' : 'My name and picture'}</h2><form class="acctform" novalidate><div class="picrow"><span id="pv"></span><label class="btn ghost file">Upload a photo<input type="file" id="file" accept="image/*"></label><button type="button" class="link" id="nopic">No picture</button></div>
+  <div class="faces" role="group" aria-label="Or pick a character">${Object.keys(BOSS).map(i => `<button type="button" data-face="b:${i}" aria-label="${BOSS[i].name}">${avatar({ pic: 'b:' + i })}</button>`).join('')}</div>
+  <label>Name<input id="myname" type="text" maxlength="20" autocomplete="nickname"></label><p>Your friends see your name, picture, rank and streak. They never see your email.</p><p class="err" role="alert"></p>
+  <div class="row"><button type="button" class="btn ghost" data-do="close">Cancel</button><button type="submit" class="btn">Save</button></div></form>`;
+  const paint = () => { $('#pv').innerHTML = avatar({ name: $('#myname').value || S.me.name, pic }, 'xl'); $$('[data-face]', dlg).forEach(b => b.setAttribute('aria-pressed', b.dataset.face === pic)); };
+  $('#myname').value = S.me.name; paint(); $('#myname').oninput = paint;
+  $$('[data-face]', dlg).forEach(b => b.onclick = () => { pic = b.dataset.face; paint(); });
+  $('#nopic').onclick = () => { pic = ''; paint(); };
+  $('#file').onchange = async e => { const f = e.target.files[0], err = $('.err', dlg); err.textContent = ''; if (!f) return; try { pic = await shrink(f); if ($('#pv')) paint(); } catch (x) { err.textContent = 'This picture can’t be opened. Try a JPG or PNG.'; } e.target.value = ''; };
+  $('.acctform', dlg).onsubmit = e => {
+    e.preventDefault(); const name = cleanName($('#myname').value);
+    if (first && !name) { $('.err', dlg).textContent = 'Type a name first.'; return $('#myname').focus(); }
+    S.me = { name, pic }; save(); dlg.close(); sendCard(); if (first) then(); else profile();
+  };
+  if (!dlg.open) dlg.showModal(); if (first) $('#myname').focus();
+}
+
+/* ============ 17c. FRIENDS SCREENS ============ */
+let friendTimer = 0;
+function friendsScreen() {
+  stopSession(); document.body.classList.remove('playing'); clearInterval(friendTimer);
+  const top = pageTop('Friends', 'Race them, 1 against 1'), page = html => { app.innerHTML = `${top}<main class="page friends">${html}</main>`; scrollTo(0, 0); };
+  if (!signedIn()) return page(`<div class="big"><h1>Play against your friends</h1><p>${pendingAdd ? 'Someone invited you. ' : ''}You need an account, so your friends can find you.</p><div class="row"><button class="btn" data-do="signin">Create account or sign in</button></div></div>`);
+  if (!S.me.name) { page('<div class="big"><h1>Almost there</h1><p>Friends need a name to see.</p><div class="row"><button class="btn" id="namebtn">Choose a name</button></div></div>'); $('#namebtn').onclick = () => editMe(friendsScreen); return editMe(friendsScreen); }
+  page(`<section class="addbox"><div><h2>Your friend code</h2><div class="code">${A.code ? codeHTML() : '········'}</div><div class="row left"><button class="btn ghost" id="copycode">Copy code</button><button class="btn ghost" id="share">${navigator.share && touchQ.matches ? 'Share invite link' : 'Copy invite link'}</button></div></div>
+  <form id="addform" novalidate><h2>Add a friend</h2><label class="sr" for="fcode">Friend code</label><div class="entry"><input id="fcode" type="text" placeholder="Their code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="90"><button class="btn" type="submit">Add</button></div><p class="err" role="alert"></p></form></section><div class="flist"><p class="tip">Loading…</p></div>`);
+  const copy2 = async (t, say) => { try { await navigator.clipboard.writeText(t); toast(say); } catch (e) { toast(safe(t), 8000); } };
+  $('#copycode').onclick = () => A.code && copy2(A.code, 'Code copied');
+  $('#share').onclick = () => { if (!A.code) return; const url = `${SITE}#add=${A.code}`; if (navigator.share && touchQ.matches) navigator.share({ title: 'Big Wheel', text: 'Play the unit circle against me!', url }).catch(() => {}); else copy2(url, 'Link copied'); };
+  const f = $('#addform'), err = $('.err', f), add = async raw => { const b = $('button', f); b.disabled = true; err.textContent = ''; try { await joinFriends(); const say = await addFriend(raw); $('#fcode') && ($('#fcode').value = ''); toast(say, 4000); paintFriends(); } catch (e) { err.textContent = e && e.say || netSay(e); } b.disabled = false; };
+  f.onsubmit = e => { e.preventDefault(); if ($('#fcode').value.trim() && !$('button', f).disabled) add($('#fcode').value); };
+  const pull = async first => {
+    if (!first && (document.hidden || dlg.open)) return;
+    try { await joinFriends(); if (!f.isConnected) return; $('.code').innerHTML = codeHTML(); await loadFriends(); if (!f.isConnected) return; paintFriends(); sendCard(); if (first && pendingAdd) { const c = pendingAdd; pendingAdd = null; $('#fcode').value = c; await add(c); } }
+    catch (e) { if (f.isConnected && !F.ready) $('.flist').innerHTML = `<p class="tip">${netSay(e)}</p>`; }
+  };
+  if (F.ready && F.uid === A.uid) paintFriends();
+  pull(true); friendTimer = setInterval(() => f.isConnected ? pull() : clearInterval(friendTimer), 20000);
+}
+const codeHTML = () => `${A.code.slice(0, 4)} ${A.code.slice(4)}`;
+function paintFriends(force) {
+  const box = $('.flist'); if (!box) return;
+  const row = (l, btns, sub) => { const u = other(l), c = F.cards[u] || {}; return `<div class="card friend" data-u="${safe(u)}">${l.ok ? `<button class="who2" data-see="${safe(u)}">` : '<span class="who2">'}${avatar(c)}<span class="t"><b>${safe(nameOf(u))}</b><small>${sub(c, u)}</small></span>${l.ok ? '</button>' : '</span>'}${btns(l, c)}</div>`; };
+  const asks = F.links.filter(l => !l.ok && l.by !== A.uid), sent = F.links.filter(l => !l.ok && l.by === A.uid), mine = friendsOf().sort((a, b) => (F.cards[other(b)].xp || 0) - (F.cards[other(a)].xp || 0));
+  const about = (c, u) => { const v = S.vs[u]; return c.gone ? 'This account was deleted' : `${RANKS[rankIdx(+c.xp || 0)][1]}${cardStreak(c) ? `, ${+cardStreak(c)}-day streak` : ''}${v && v.w + v.l ? `<br>You ${v.w} : ${v.l} them` : ''}`; };
+  const html = `${asks.length ? `<h2>Wants to be your friend</h2>${asks.map(l => row(l, l => `<span class="acts"><button class="btn ghost" data-drop="${safe(l.id)}">No</button><button class="btn" data-yes="${safe(l.id)}">Accept</button></span>`, about)).join('')}` : ''}
+  <h2>Your friends</h2>${mine.length ? mine.map(l => row(l, (l, c) => c.gone ? `<button class="btn ghost" data-drop="${safe(l.id)}">Remove</button>` : `<button class="btn" data-duel="${safe(other(l))}">1v1</button>`, about)).join('') : '<p class="tip">Nobody here yet. Send a friend your code or invite link.</p>'}
+  ${sent.length ? `<h2>Waiting for an answer</h2>${sent.map(l => row(l, l => `<button class="btn ghost" data-drop="${safe(l.id)}">Cancel</button>`, () => 'Request sent')).join('')}` : ''}
+  <p class="tip">A 1v1 is live: you both get the same questions and ${LIGHTS} lights. In every round the faster right answer wins and the other one loses a light. Both of you need the game open.</p>`;
+  if (box.now === html && !force) return;                      // nothing new: do not pull a button away from under a finger
+  box.innerHTML = box.now = html;
+  const act2 = (b, w, say) => async () => { b.disabled = true; try { await commit([w]); await loadFriends(); if (say) toast(say); } catch (e) { toast(netSay(e), 4000); } paintFriends(true); };
+  $$('[data-yes]', box).forEach(b => b.onclick = act2(b, setW('links/' + b.dataset.yes, { ok: true }, { mask: ['ok'], exists: true }), 'You are friends now.'));
+  $$('[data-drop]', box).forEach(b => b.onclick = act2(b, delW('links/' + b.dataset.drop)));
+  $$('[data-duel]', box).forEach(b => b.onclick = () => pickDuel(b.dataset.duel));
+  $$('[data-see]', box).forEach(b => b.onclick = () => seeFriend(b.dataset.see));
+}
+function pickDuel(u) {
+  dlg.innerHTML = `<h2>1v1 against ${safe(nameOf(u))}</h2><p>What do you want to play?</p><div class="topics">${Object.keys(SETS).map((id, i) => `<button class="btn ghost" data-topic="${id}"${i ? '' : ' autofocus'}>${SETS[id].name}</button>`).join('')}</div><button class="link" data-do="close">Cancel</button>`;
+  $$('[data-topic]', dlg).forEach(b => b.onclick = () => { dlg.close(); challenge(u, b.dataset.topic); });
+  if (!dlg.open) dlg.showModal();
+}
+function seeFriend(u) {
+  const c = F.cards[u] || {}, v = S.vs[u] || { w: 0, l: 0, d: 0 }, l = F.links.find(x => x.m.includes(u)); if (!l) return;
+  dlg.innerHTML = `<div class="invite">${avatar(c, 'xl')}<h2>${safe(nameOf(u))}</h2><p>${RANKS[rankIdx(+c.xp || 0)][1]}, ${+c.xp || 0} XP</p><div class="stats"><div><b>${+c.lit || 0}/17</b><small>angles lit</small></div><div><b>${+cardStreak(c) || 0}</b><small>day streak</small></div><div><b>${v.w} : ${v.l}</b><small>you against them</small></div></div><div class="row"><button class="btn ghost" data-do="close">Close</button>${c.gone ? '' : '<button class="btn" id="fight1" autofocus>1v1</button>'}</div><button class="link" id="unfriend">Remove friend</button></div>`;
+  if ($('#fight1')) $('#fight1').onclick = () => pickDuel(u);
+  $('#unfriend').onclick = async e => { const b = e.target; if (b.dataset.sure) { b.disabled = true; try { await commit([delW('links/' + l.id)]); await loadFriends(); dlg.close(); paintFriends(); } catch (x) { dlg.close(); toast(netSay(x), 4000); } } else { b.dataset.sure = 1; b.textContent = 'Press again to remove'; } };
+  if (!dlg.open) dlg.showModal();
+}
+function waitScreen(u, set) {
+  stopSession(); document.body.classList.remove('playing');
+  app.innerHTML = `<header><div class="title grow">1v1<small>${SETS[set].name}</small></div>${muteBtn()}</header><main class="page"><div class="big"><div class="versus wait">${avatar(S.me, 'xl')}<span>vs</span>${avatar(F.cards[u], 'xl')}</div><h1>Waiting for ${safe(nameOf(u))}</h1><p>Tell them to open Big Wheel. The invitation pops up there.</p><div class="row"><button class="btn ghost" id="nowait">Cancel</button></div></div></main>`;
+  $('#nowait').onclick = () => { cancelWait(); friendsScreen(); }; $('#nowait').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+
 /* ============ 18. EVENTS ============ */
 const DO = {
   mute(b) { S.set.mute = !S.set.mute; save(); b.outerHTML = muteBtn(); if (inp) inp.focus({ preventScroll: true }); else $('[data-do=mute]').focus(); sound('right', 2); },
-  settings, account: () => account(), leave: () => G && G.mode === 'practice' && G.done >= 5 ? finish() : home(), check: act, hint: showHint, reset: askReset, close: () => dlg.close()
+  settings, account: () => profile(), signin: () => account(), editme: editMe, leave: () => G && G.duel ? askQuit() : G && G.mode === 'practice' && G.done >= 5 ? finish() : home(), check: act, hint: showHint, reset: askReset, close: () => dlg.close()
 };
-const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: practiceScreen, night: nightScreen, speed: () => start('speed'), exam: () => start('exam'), progress };
+const GO = { daily: () => start('daily'), learn: () => learnScreen(), practice: practiceScreen, night: nightScreen, speed: () => start('speed'), exam: () => start('exam'), progress, profile: () => profile(), friends: () => friendsScreen() };
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) {
@@ -1525,9 +1957,13 @@ dlg.addEventListener('close', () => { if (!dlg.open) dlg.innerHTML = ''; if (inp
 addEventListener('resize', () => { if (G && G.phase === 'ask') draw(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
 const touchQ = matchMedia('(pointer: coarse)');
-const setTouch = () => { document.body.classList.toggle('touch', touchQ.matches); if (inp) inp.inputMode = touchQ.matches ? 'none' : 'text'; };
-touchQ.addEventListener('change', setTouch);
-load(); theme(); setTouch(); startSync(); home();
+// "wide": a calculator beside the wheel. "low": the keys sit under the answer.
+const wideQ = matchMedia('(min-width: 1020px)');
+const setTouch = () => { const wide = wideQ.matches && !touchQ.matches, c = document.body.classList; c.toggle('touch', touchQ.matches); c.toggle('wide', wide); c.toggle('low', !wide); if (inp) inp.inputMode = touchQ.matches ? 'none' : 'text'; };
+touchQ.addEventListener('change', setTouch); wideQ.addEventListener('change', setTouch);
+let today0 = dayStr();                                         // at midnight the streak and the daily challenge change
+setInterval(() => { if (dayStr() !== today0) { today0 = dayStr(); redraw(); } }, 20000);
+load(); theme(); setTouch(); startSync(); if (startFriends()) friendsScreen(); else home();
 </script>
 </body>
 </html>
